@@ -71,20 +71,22 @@
       ${champ("chauffage.materiau", "Colonnes de chauffage", "select", { pleine: true, options: matsCh })}
       ${champ("chauffage.depart", "Départ chauffage", "nombre", { unite: "°C" })}
       ${champ("chauffage.retour", "Retour chauffage", "nombre", { unite: "°C" })}
-    </div>`;
+    </div><p class="hint">Ces colonnes ne passent que dans les gaines où la case "Colonnes EF, ECS et chauffage" est cochée (cliquez l'en-tête de la gaine dans la grille) : elles alimentent alors les logements raccordés à cette gaine.</p>`;
     $("hypBat").innerHTML = `<div class="grid2">
-      ${champ("batiment.famille", "Famille (arrêté du 31 janvier 1986)", "select", { pleine: true, options: Object.entries(DON.FAMILLES).map(([k, f]) => [k, f.nom]) })}
+      ${champ("batiment.famille", "Famille (arrêté du 31 janvier 1986)", "select", { pleine: true, options: ["1", "2", "3A", "3B", "4"].filter(k => DON.FAMILLES[k]).map(k => [k, DON.FAMILLES[k].nom]) })}
       ${champ("batiment.hauteurEtage", "Hauteur d'étage", "nombre", { unite: "m", pas: 0.05 })}
       ${champ("encombrement.ecart", "Écart entre conduits", "nombre", { unite: "mm", aide: "ecart" })}
       ${champ("encombrement.jeu", "Jeu aux parois", "nombre", { unite: "mm", aide: "ecart" })}
+      ${champ("encombrement.isolantVmc", "Isolant VMC", "nombre", { unite: "mm", aide: "isolantVmc" })}
       ${champ("encombrement.isolantEcs", "Isolant ECS", "nombre", { unite: "mm", aide: "isolant" })}
       ${champ("encombrement.isolantBouclage", "Isolant bouclage", "nombre", { unite: "mm", aide: "isolant" })}
       ${champ("encombrement.isolantChauffage", "Isolant chauffage", "nombre", { unite: "mm", aide: "isolant" })}
       ${champ("encombrement.isolantEf", "Isolant EF", "nombre", { unite: "mm", aide: "isolant" })}
+      ${champ("encombrement.cloison", "Cloison entre compartiments", "nombre", { unite: "mm", aide: "cloison" })}
       ${champ("encombrement.rangees", "Rangées de conduits", "select", { options: [[0, "Au plus petit (1 à 3)"], [1, "Une rangée"], [2, "Deux rangées"], [3, "Trois rangées"]] })}
       ${champ("encombrement.profondeurMax", "Profondeur maximale", "nombre", { unite: "mm" })}
       ${champ("encombrement.largeurMax", "Largeur maximale", "nombre", { unite: "mm" })}
-    </div><p class="hint">Les écarts, jeux et isolants sont des valeurs de l'outil sans texte trouvé, à confirmer par l'équipe ; seul l'écart de 30 mm autour du gaz vient d'un texte (NF DTU 61.1 P2 § 5.3.3.2.1). Profondeur et largeur maximales : 0 pour ne rien imposer.</p>`;
+    </div><p class="hint">Les dimensions données sont intérieures et finies, isolants compris. Écarts, jeux, isolants et cloisons sont des valeurs de l'outil sans texte trouvé, à confirmer par l'équipe ; la gaine du gaz a des parois de 5 cm au moins (NF DTU 61.1 P5 § 7.1.3). Profondeur et largeur maximales : 0 pour ne rien imposer.</p>`;
     for (const id of ["hypVmc", "hypEvac", "hypEau", "hypBat"]) { CHARTE.poserAides($(id)); }
   }
   document.addEventListener("change", ev => {
@@ -168,9 +170,9 @@
     $("choixCage").innerHTML = projet.cages.map((c, i) => opt(i, c.nom, i === cageIdx)).join("");
     $("nomCage").value = cage().nom;
   }
-  function resumeCase(L) {
+  function resumeCase(L, g) {
     const P = projet.pieces;
-    return L.map((r, i) => `<span class="puce-case${r.alim ? " alim" : ""}" title="${r.alim ? "Logement alimenté par les colonnes de cette gaine" : ""}"><b>${esc(r.typo)}</b> ${esc((r.pieces || []).map(pid => (P[pid] || {}).court || pid).join("+") || "aucune pièce")}${r.alim ? ` ${CHARTE.ico("goutte", 11)}` : ""}</span>`).join("");
+    return L.map(r => { const a = r.alim || (g && g.colonnes); return `<span class="puce-case${a ? " alim" : ""}" title="${a ? "Logement alimenté en eau et en chauffage par les colonnes de cette gaine" : ""}"><b>${esc(r.typo)}</b> ${esc((r.pieces || []).map(pid => (P[pid] || {}).court || pid).join("+") || "aucune pièce")}${a ? ` ${CHARTE.ico("goutte", 11)}` : ""}</span>`; }).join("");
   }
   function rendreGrille() {
     rendreCages();
@@ -180,14 +182,14 @@
       const r = rc && rc.gaines.find(x => x.id === g.id);
       const v = r && r.reseaux.vmc;
       const choisi = sel && sel.type === "gaine" && sel.g === g.id;
-      return `<th class="tete-gaine${choisi ? " choisi" : ""}" data-gaine="${esc(g.id)}" tabindex="0" title="Propriétés de la gaine ${esc(g.nom)}">Gaine ${esc(g.nom)}${g.devoiement && g.devoiement.vers ? ` <span class="badge ambre" title="Dévoyée">dév.</span>` : ""}<small>${v ? `${fmt(v.qmax)} m³/h · Ø ${fmt(v.d)}` : "&nbsp;"}</small></th>`;
+      return `<th class="tete-gaine${choisi ? " choisi" : ""}" data-gaine="${esc(g.id)}" tabindex="0" title="Propriétés de la gaine ${esc(g.nom)}">Gaine ${esc(g.nom)}${g.colonnes ? ` <span title="Colonnes EF, ECS et chauffage">${CHARTE.ico("goutte", 11)}</span>` : ""}${g.devoiement && g.devoiement.vers ? ` <span class="badge ambre" title="Dévoyée">dév.</span>` : ""}<small>${v ? `${fmt(v.qmax)} m³/h · Ø ${fmt(v.d)}` : "&nbsp;"}</small></th>`;
     }).join("");
     const lignes = [];
     for (let e = n - 1; e >= 0; e--) {
       lignes.push(`<tr><th class="etage"><input type="text" value="${esc(c.etages[e])}" data-etage="${e}" aria-label="Nom de l'étage"><button type="button" class="bouton-icone petit" data-copier-etage="${e}" title="Recopier cet étage sur l'étage du dessus" aria-label="Recopier l'étage ${esc(c.etages[e])} sur l'étage du dessus"${e === n - 1 ? " disabled" : ""}>${CHARTE.ico("copier", 13)}</button></th>${c.gaines.map(g => {
         const L = ((c.cellules[g.id] || {})[e]) || [];
         const choisi = sel && sel.type === "case" && sel.g === g.id && sel.e === e;
-        return `<td class="case-gt${choisi ? " choisi" : ""}${L.length ? "" : " vide-gt"}" data-g="${esc(g.id)}" data-e="${e}" tabindex="0">${resumeCase(L)}</td>`;
+        return `<td class="case-gt${choisi ? " choisi" : ""}${L.length ? "" : " vide-gt"}" data-g="${esc(g.id)}" data-e="${e}" tabindex="0">${resumeCase(L, g)}</td>`;
       }).join("")}</tr>`);
     }
     const pied = c.gaines.map(g => {
@@ -196,6 +198,7 @@
       const t = [];
       for (const k of ["eu", "ev", "ep"]) if (r.reseaux[k]) t.push(`${G.RESEAUX[k].court} ${r.reseaux[k].dn}`);
       for (const k of ["ef", "ecs", "bouclage", "chauffage"]) if (r.reseaux[k]) t.push(`${G.RESEAUX[k].court} ${esc(r.reseaux[k].tube || "")}`);
+      for (const k of ["gaz", "elec", "cf"]) if (r.reseaux[k]) t.push(`+ ${G.RESEAUX[k].court}`);
       if (r.encombrement) t.push(`<b>${fmt(r.encombrement.l)} × ${fmt(r.encombrement.p)}</b>`);
       return `<td class="pied-gt">${t.join("<br>")}</td>`;
     }).join("");
@@ -284,7 +287,7 @@
             <div class="grid2"><div class="fld pleine"><label for="rcT${i}">Logement (typologie)</label><select id="rcT${i}" data-rc-typo="${i}">${optionsTypo(rc.typo)}</select></div></div>
             <span class="intitule">Pièces humides raccordées à cette gaine</span>
             <div class="puces-gt">${candidates.map(pid => `<button type="button" class="puce-choix" data-rc-piece="${esc(pid)}" aria-pressed="${(rc.pieces || []).includes(pid)}">${esc((P[pid] || {}).nom || pid)}</button>`).join("")}</div>
-            <label class="case" style="margin-top:8px"><input type="checkbox" data-rc-alim="${i}"${rc.alim ? " checked" : ""}> Logement alimenté par les colonnes de cette gaine (EF, ECS, chauffage)</label>
+            ${g.colonnes ? `<p class="hint" style="margin:6px 0 0">Alimenté en eau et en chauffage par les colonnes de cette gaine.</p>` : rc.alim ? `<label class="case" style="margin-top:8px"><input type="checkbox" data-rc-alim="${i}" checked> Alimenté par les colonnes de cette gaine</label>` : ""}
             <button type="button" class="btn sec petit" data-rc-suppr="${i}" data-ico="corbeille" style="margin-top:8px">Retirer ce logement</button>
           </div>`;
         }).join("")}
@@ -304,12 +307,14 @@
     el.innerHTML = `<div class="sel-bloc"><h3>Gaine ${esc(g.nom)} <span class="sel-de">propriétés</span></h3>
       <div class="grid2">
         <div class="fld"><label for="gNom">Nom</label><input type="text" id="gNom" data-gp="nom" value="${esc(g.nom)}"></div>
+        <div class="fld pleine"><label class="case"><input type="checkbox" id="gCol" data-gc="colonnes"${g.colonnes ? " checked" : ""}> <span data-aide="colonnes">Colonnes EF, ECS et chauffage : alimentent les logements raccordés</span></label></div>
         <div class="fld"><label for="gEp" data-aide="ep">Toiture raccordée (EP)</label><div class="ligne"><input type="number" id="gEp" min="0" step="1" data-gp="ep" value="${esc(g.ep || "")}"><span class="unite">m²</span></div></div>
         <div class="fld"><label for="gDevV" data-aide="devoiement">Dévoyée vers</label><select id="gDevV" data-dev="vers">${opt("", "Pas de dévoiement", !d.vers)}${autres.map(x => opt(x.id, "Gaine " + x.nom, d.vers === x.id)).join("")}</select></div>
         <div class="fld"><label for="gDevE">À l'étage</label><select id="gDevE" data-dev="etage"${d.vers ? "" : " disabled"}>${c.etages.map((n, i) => opt(i, n, Number(d.etage || 0) === i)).join("")}</select></div>
         <div class="fld"><label for="gGaz" data-aide="gaz">Gaz, Ø extérieur</label><div class="ligne"><input type="number" id="gGaz" min="0" step="1" data-gp="gaz" value="${esc(g.gaz || "")}"><span class="unite">mm</span></div></div>
         <div class="fld"><label for="gFum">Fumées, Ø extérieur</label><div class="ligne"><input type="number" id="gFum" min="0" step="1" data-gp="fumees" value="${esc(g.fumees || "")}"><span class="unite">mm</span></div></div>
-        <div class="fld pleine"><label for="gElL">Électricité, largeur × profondeur</label><div class="ligne"><input type="number" id="gElL" min="0" step="10" data-gr="elec.l" value="${esc(v(g.elec, "l"))}"><span class="unite">×</span><input type="number" min="0" step="10" data-gr="elec.p" value="${esc(v(g.elec, "p"))}" aria-label="Profondeur électricité"><span class="unite">mm</span></div></div>
+        <div class="fld pleine"><label for="gElC" data-aide="elec">Gaine électrique (colonne)</label><select id="gElC" data-ge="capacite">${opt("", "Aucune", !g.elec)}${Object.entries(DON.ELEC.capacites).map(([k, x]) => opt(k, x.nom, g.elec && (g.elec.capacite || "200") === k)).join("")}</select></div>
+        ${g.elec ? `<div class="fld pleine"><label for="gElL">Électricité, agrandir à (largeur × profondeur)</label><div class="ligne"><input type="number" id="gElL" min="0" step="10" data-gr="elec.l" value="${esc(v(g.elec, "l"))}"><span class="unite">×</span><input type="number" min="0" step="10" data-gr="elec.p" value="${esc(v(g.elec, "p"))}" aria-label="Profondeur électricité"><span class="unite">mm</span></div></div>` : ""}
         <div class="fld pleine"><label for="gCfL">Courants faibles, largeur × profondeur</label><div class="ligne"><input type="number" id="gCfL" min="0" step="10" data-gr="cf.l" value="${esc(v(g.cf, "l"))}"><span class="unite">×</span><input type="number" min="0" step="10" data-gr="cf.p" value="${esc(v(g.cf, "p"))}" aria-label="Profondeur courants faibles"><span class="unite">mm</span></div></div>
         <div class="fld pleine"><label for="gDimL">Gaine prévue au plan, largeur × profondeur intérieures</label><div class="ligne"><input type="number" id="gDimL" min="0" step="10" data-gr="dimensions.l" value="${esc(v(g.dimensions, "l"))}"><span class="unite">×</span><input type="number" min="0" step="10" data-gr="dimensions.p" value="${esc(v(g.dimensions, "p"))}" aria-label="Profondeur prévue"><span class="unite">mm</span></div></div>
       </div>
@@ -330,8 +335,10 @@
     if (R.fumees) L.push(["Fumées", `Ø ${fmt(R.fumees.de)} (saisi)`]);
     if (r.devoyee) L.push(["Dévoiement", `vers la gaine ${r.devoyee.vers} à ${r.devoyee.etage} (${r.devoyee.position}) : y passe ${r.devoyee.transmet}`]);
     if (r.recoit) L.push(["Reçoit", r.recoit.replace(/^ ; reçoit /, "")]);
+    if (R.elec) L.push(["Électricité", `gaine de colonne ${fmt(R.elec.l)} × ${fmt(R.elec.p)} mm, porte de ${fmt(R.elec.porte)} mm`]);
+    if (R.cf) L.push(["Courants faibles", `${fmt(R.cf.l)} × ${fmt(R.cf.p)} mm (saisi)`]);
     const E = r.encombrement;
-    return `<h3>Résultat</h3><dl class="det">${L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}${E ? `<dt>Encombrement</dt><dd><b>${fmt(E.l)} × ${fmt(E.p)} mm</b> (${E.rangees} rangée${E.rangees > 1 ? "s" : ""})</dd>` : ""}${r.controleDim ? `<dt>Gaine prévue</dt><dd>${r.controleDim.ok ? "suffisante" : "<b>trop petite</b>"}</dd>` : ""}</dl>${E ? `<div class="plan-gt">${PL.planGaine(r, { largeur: 300 })}</div>` : ""}`;
+    return `<h3>Résultat</h3><dl class="det">${L.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}${E ? `<dt>Encombrement</dt><dd><b>${fmt(E.l)} × ${fmt(E.p)} mm</b> intérieurs finis${E.compartiments.length > 1 ? `, ${E.compartiments.length} compartiments` : ""}</dd>` : ""}${(r.trappes || []).length ? `<dt>Accès</dt><dd>${r.trappes.map(x => esc(`${x.l && x.h ? `trappe ${fmt(x.l)} × ${fmt(x.h)}` : x.l ? `porte de ${fmt(x.l)}` : "accès"} ${x.ou}`)).join("<br>")}</dd>` : ""}${r.controleDim ? `<dt>Gaine prévue</dt><dd>${r.controleDim.ok ? "suffisante" : "<b>trop petite</b>"}</dd>` : ""}</dl>${E ? `<div class="plan-gt">${PL.planGaine(r, { largeur: 300 })}</div>` : ""}`;
   }
   $("panneauGT").addEventListener("click", ev => {
     const c = cage(); if (!sel) return;
@@ -374,9 +381,11 @@
       return;
     }
     const g = c.gaines.find(x => x.id === sel.g);
+    if (ev.target.dataset.gc) { g.colonnes = ev.target.checked; recalculer(); return; }
+    if (ev.target.dataset.ge) { g.elec = ev.target.value ? Object.assign({}, g.elec || {}, { capacite: ev.target.value }) : null; recalculer(); return; }
     const gp = ev.target.dataset.gp, gr = ev.target.dataset.gr, dv = ev.target.dataset.dev;
     if (gp) g[gp] = gp === "nom" ? (ev.target.value.trim() || g.nom) : Number(ev.target.value) || 0;
-    if (gr) { const [o, k] = gr.split("."); g[o] = g[o] || {}; g[o][k] = Number(ev.target.value) || 0; if (!g[o].l && !g[o].p) g[o] = null; }
+    if (gr) { const [o, k] = gr.split("."); g[o] = g[o] || {}; g[o][k] = Number(ev.target.value) || 0; if (!g[o].l && !g[o].p && !g[o].capacite) g[o] = null; }
     if (dv) { g.devoiement = g.devoiement || { vers: "", etage: 0 }; g.devoiement[dv] = dv === "etage" ? Number(ev.target.value) : ev.target.value; if (!g.devoiement.vers) g.devoiement = null; }
     recalculer();
   });
@@ -406,8 +415,12 @@
     $("tabGaines").innerHTML = `<thead><tr><th>Cage</th><th class="g">Gaine</th>${cols.map(k => `<th>${esc(G.RESEAUX[k].court)}</th>`).join("")}<th class="g">Encombrement (mm)</th><th>Prévue</th></tr></thead><tbody>${res.cages.map(x => x.gaines.map(g => `<tr class="clic" data-voir="${esc(g.id)}" data-cage="${esc(x.id)}"><td>${esc(x.nom)}</td><td class="g">${esc(g.nom)}${g.devoyee ? `<br><small>dévoyée vers ${esc(g.devoyee.vers)} à ${esc(g.devoyee.etage)} (${esc(g.devoyee.transmet)})</small>` : ""}</td>${cols.map(k => `<td>${cellule(g, k)}</td>`).join("")}<td class="g">${g.encombrement ? `${fmt(g.encombrement.l)} × ${fmt(g.encombrement.p)}` : "-"}</td><td>${g.controleDim ? (g.controleDim.ok ? "suffisante" : `<span class="badge ko">trop petite</span>`) : ""}</td></tr>`).join("")).join("")}</tbody>`;
     $("schemaColonne").innerHTML = rc ? PL.schemaColonne(c, rc, projet) : "";
     $("titreSchema").textContent = c.nom;
-    const echPlans = rc ? PL.echelleCommune(rc.gaines, 260) : null;
-    $("plansGT").innerHTML = rc ? rc.gaines.filter(g => g.encombrement).map(g => `<figure class="carte-plan">${PL.planGaine(g, { largeur: 260, titre: true, echelle: echPlans })}<figcaption>${g.conduits.map(x => esc(x.nom)).join(", ")}</figcaption></figure>`).join("") : "";
+    $("titrePlans").textContent = c.nom;
+    $("titreTrappes").textContent = c.nom;
+    const echPlans = rc ? PL.echelleCommune(rc.gaines, 300) : null;
+    $("plansGT").innerHTML = rc ? rc.gaines.filter(g => g.encombrement).map(g => `<figure class="carte-plan${PL.largeurPlan(g, echPlans, 300) > 300 ? " large" : ""}">${PL.planGaine(g, { largeur: 300, titre: true, echelle: echPlans })}<figcaption><span>${g.conduits.map(x => esc(x.nom)).join(", ")}</span><button type="button" class="btn sec petit" data-png="${esc(g.id)}" title="Enregistrer ce plan en image PNG">PNG</button></figcaption></figure>`).join("") : "";
+    const LT = rc ? lignesTrappes(rc.gaines) : [];
+    $("tabTrappes").innerHTML = LT.length ? `<thead><tr><th class="g">Gaines</th><th>Compartiment</th><th>Où</th><th>Dimensions (mm)</th><th>Pour</th><th>Coupe-feu</th><th>Source</th></tr></thead><tbody>${LT.map(l => `<tr><td class="g">${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td class="acces-gt">${esc(l[3])}</td><td>${esc(l[4])}</td><td><small>${esc(l[5])}</small></td><td><small>${esc(l[6])}</small></td></tr>`).join("")}</tbody>` : `<tbody><tr><td>Aucune gaine calculée dans cette cage.</td></tr></tbody>`;
     $("titreMetre").textContent = c.nom;
     $("tabMetre").innerHTML = rc && rc.metre.length ? `<thead><tr><th>Réseau</th><th class="g">Diamètre ou tube</th><th class="n">Étages</th><th class="n">Longueur (m)</th></tr></thead><tbody>${rc.metre.map(m => `<tr><td>${esc(G.RESEAUX[m.reseau].nom)}</td><td class="g">${esc(m.nom)}</td><td class="n">${m.etages}</td><td class="n">${fmt(m.longueur, 1)}</td></tr>`).join("")}</tbody>` : "";
     $("detailVmc").innerHTML = rc ? rc.gaines.filter(g => g.reseaux.vmc).map(g => {
@@ -418,6 +431,56 @@
     $("hypotheses").innerHTML = res.hypotheses.map(h => `<li>${esc(h)}</li>`).join("");
     $("controles").innerHTML = res.controles.map(h => `<li>${esc(h)}</li>`).join("");
   }
+  /* Accès et trappes d'une liste de gaines, les accès identiques regroupés :
+     [gaines, compartiment, où, dimensions, pour, coupe-feu, source] */
+  const NOM_COMP = { fluides: "Fluides", gaz: "Gaz", elec: "Électricité", cf: "Courants faibles" };
+  function dimAcces(t) {
+    if (t.l && t.h) return `${fmt(t.l)} × ${fmt(t.h)}${t.propose ? " (proposée)" : ""}`;
+    if (t.l) return `porte de ${fmt(t.l)}`;
+    return "sans dimension fixée";
+  }
+  function lignesTrappes(gaines) {
+    const groupes = new Map();
+    for (const g of gaines) for (const t of g.trappes || []) {
+      const l = [NOM_COMP[t.comp] || t.comp, t.ou, dimAcces(t), t.objet, t.cf || "", t.source || ""];
+      const k = l.join("|");
+      if (!groupes.has(k)) groupes.set(k, { gaines: [], l });
+      groupes.get(k).gaines.push(g.nom);
+    }
+    return [...groupes.values()].map(x => [x.gaines.join(", "), ...x.l]);
+  }
+  /* Image PNG d'un dessin SVG : couleurs du thème remplacées par l'encre noire sur fond blanc,
+     rendu trois fois plus fin que l'écran. */
+  function enregistrerPng(svg, nom) {
+    const s = svg.replace(/currentColor/g, "#222").replace(/var\(--papier,\s*#fff\)/g, "#fff");
+    const m = s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+    if (!m) return;
+    const w = Number(m[1]), h = Number(m[2]), k = 3;
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      cv.toBlob(b => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b); a.download = nom.replace(/[\\/:*?"<>|]+/g, "_") + ".png";
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }, "image/png");
+    };
+    img.onerror = () => message("Image impossible à produire dans ce navigateur.");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  }
+  const nomFichier = suite => [projet.affaire.projet, suite].filter(Boolean).join(" - ");
+  $("plansGT").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-png]"); if (!b) return;
+    const g = resGaine(b.dataset.png); if (!g) return;
+    enregistrerPng(PL.planGaine(g, { largeur: 420, titre: true, encre: "#222" }), nomFichier(`${cage().nom} - gaine ${g.nom}`));
+  });
+  $("bPngSchema").addEventListener("click", () => {
+    const rc = resCage(); if (!rc) return;
+    enregistrerPng(PL.schemaColonne(cage(), rc, projet, { encre: "#222" }), nomFichier(`${cage().nom} - schéma de colonne`));
+  });
   $("tabGaines").addEventListener("click", ev => {
     const tr = ev.target.closest("[data-voir]"); if (!tr) return;
     cageIdx = projet.cages.findIndex(x => x.id === tr.dataset.cage); sel = { type: "gaine", g: tr.dataset.voir };
@@ -469,6 +532,25 @@
   }
 
   /* ------------------------------------------------------------------ note de calcul */
+  /* Plans d'une cage dans la note ou le rapport, tous à la même échelle : trois par figure ; une
+     gaine plus large que sa case (compartiments gaz, électricité) a sa figure, à la même échelle. */
+  function figuresPlans(n, plans) {
+    const B = 260, tot = 3 * B + 20, ech = PL.echelleCommune(plans, B);
+    const lots = []; let lot = [];
+    for (const g of plans) {
+      if (PL.largeurPlan(g, ech, B) > B) { if (lot.length) lots.push(lot); lots.push([g]); lot = []; }
+      else { lot.push(g); if (lot.length === 3) { lots.push(lot); lot = []; } }
+    }
+    if (lot.length) lots.push(lot);
+    for (const L of lots) {
+      const W = PL.largeurPlan(L[0], ech, B);
+      const dessin = g => PL.planGaine(g, { largeur: B, titre: true, encre: "#333", echelle: ech });
+      n.figureSvg(L.length === 1 && W > B
+        ? `<div style="width:${Math.min(100, W / tot * 100).toFixed(1)}%">${dessin(L[0])}</div>`
+        : `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start">${L.map(g => `<div>${dessin(g)}</div>`).join("")}</div>`,
+        `${L.length > 1 ? `Gaines ${L.map(g => g.nom).join(", ")}` : `Gaine ${L[0].nom}`} : vues en plan à la même échelle, cotes intérieures finies en mm, face d'accès en magenta, isolants hachurés`);
+    }
+  }
   function construireNote() {
     const a = NB.affaireParDefaut(projet.affaire);
     const n = new NoteB27(a, "Dimensionnement des gaines techniques des logements", "gaines techniques");
@@ -488,7 +570,7 @@
       if (!rc) continue;
       n.titre1(c.nom, true);
       n.titre2("Schéma de colonne");
-      n.figureSvg(PL.schemaColonne(c, rc, projet, { encre: "#333", colonne: Math.max(56, Math.min(92, Math.floor(640 / Math.max(1, c.gaines.length)))) }), `${c.nom} : étages en lignes, gaines en colonnes ; en tête, débit maximal VMC et diamètre ; en pied, chutes et encombrement`);
+      n.figureSvg(PL.schemaColonne(c, rc, projet, { encre: "#333", largeurMax: Math.max(56, Math.min(96, Math.floor(560 / Math.max(1, c.gaines.length)))) }), `${c.nom} : étages en lignes, gaines en colonnes de largeur représentative (pas à l'échelle) ; réseaux en unifilaire, piquages à chaque niveau, trappes en magenta ; en tête, débit maximal VMC et diamètre ; en pied, diamètres et encombrement`);
       n.titre2("Résultats par gaine");
       const cols = G.ORDRE.filter(k => rc.gaines.some(g => g.reseaux[k]));
       n.tableau(["Gaine", ...cols.map(k => G.RESEAUX[k].court), "Encombrement (mm)"], rc.gaines.map(g => [g.nom, ...cols.map(k => cellule(g, k).replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/(DN|Ø) /g, "$1 ")), g.encombrement ? `${fmt(g.encombrement.l)} × ${fmt(g.encombrement.p)}` : "-"]));
@@ -502,11 +584,11 @@
         n.titre2("Encombrement et plans des gaines");
         n.tableau(["Gaine", "Conduits", "Encombrement (mm)", "Rangées", "Gaine prévue"], plans.map(g => [g.nom, g.conduits.map(x => x.nom).join(", "), `${fmt(g.encombrement.l)} × ${fmt(g.encombrement.p)}`, String(g.encombrement.rangees), g.controleDim ? `${fmt(g.controleDim.l)} × ${fmt(g.controleDim.p)} : ${g.controleDim.ok ? "suffisante" : "trop petite"}` : "-"]));
         // trois plans par figure, à la même échelle d'affichage que dans la page
-        const ech = PL.echelleCommune(plans, 260);
-        for (let i = 0; i < plans.length; i += 3) {
-          const lot = plans.slice(i, i + 3);
-          n.figureSvg(`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start">${lot.map(g => `<div>${PL.planGaine(g, { largeur: 260, titre: true, encre: "#333", echelle: ech })}</div>`).join("")}</div>`,
-            `${lot.length > 1 ? `Gaines ${lot.map(g => g.nom).join(", ")}` : `Gaine ${lot[0].nom}`} : vues en plan à la même échelle, cotes intérieures en mm, face d'accès en bas`);
+        figuresPlans(n, plans);
+        const LT = lignesTrappes(plans);
+        if (LT.length) {
+          n.titre2("Accès et trappes");
+          n.tableau(["Gaines", "Compartiment", "Où", "Dimensions (mm)", "Pour", "Source"], LT.map(l => [l[0], l[1], l[2], l[3], l[4], l[6]]));
         }
       }
       if (rc.metre.length) {
@@ -524,6 +606,86 @@
     return n;
   }
   $("bNote").addEventListener("click", () => { if (!res) { message("Rien à mettre dans la note."); return; } construireNote().ouvrir(); });
+
+  /* ------------------------------------------------------------------ rapport pour l'architecte
+     Ce que l'architecte reporte sur ses plans : dimensions intérieures finies de chaque gaine,
+     compartiments, faces d'accès, trappes et portes, plans cotés et schéma de colonne. Les débits et
+     les diamètres restent dans la note de calcul. */
+  function texteCompartiments(E) {
+    if (!E || !E.compartiments || E.compartiments.length < 2) return "un seul (fluides)";
+    return E.compartiments.map(c => `${(NOM_COMP[c.type] || c.type).toLowerCase()} ${fmt(c.l)} × ${fmt(c.p)}`).join(" ; ");
+  }
+  function construireRapport() {
+    const a = NB.affaireParDefaut(projet.affaire);
+    const n = new NoteB27(a, "Gaines techniques des logements : réservations à reporter sur les plans", "réservations des gaines techniques");
+    n.numero = ""; n.doctype = "NOTE TECHNIQUE";
+    const H = projet.hypotheses, E = H.encombrement, r = res;
+    const toutes = r.cages.flatMap(c => c.gaines).filter(g => g.encombrement);
+    const maxi = toutes.slice().sort((x, y) => y.encombrement.surface - x.encombrement.surface)[0];
+    const eau = toutes.some(g => g.reseaux.ef || g.reseaux.ecs);
+    n.titre1("Objet");
+    n.para(`Cette note donne les gaines techniques des logements à réserver sur les plans${a.phase ? `, au stade ${a.phase}` : ""} : dimensions intérieures de chaque gaine, compartiments, face d'accès, trappes et portes, avec le plan coté de chaque gaine et le schéma de colonne de chaque cage.`);
+    n.para("Les dimensions sont intérieures et finies : isolants des conduits et jeux de pose compris, cloisons entre compartiments comprises, parois extérieures de la gaine en plus. Ce sont des minimums : une gaine plus petite ne reçoit pas ses réseaux.");
+    n.chiffresCles([
+      [String(toutes.length), toutes.length > 1 ? "gaines" : "gaine", "à réserver sur les plans"],
+      ...(maxi ? [[`${fmt(maxi.encombrement.l)} × ${fmt(maxi.encombrement.p)}`, "mm", `plus grande gaine : gaine ${maxi.nom}`]] : []),
+      ...(eau ? [[`${fmt(DON.TRAPPE.l)} × ${fmt(DON.TRAPPE.h)}`, "mm", "trappe minimale à chaque étage où passent des colonnes d'eau"]] : [])
+    ]);
+    n.encadre("Pour chaque gaine : ses dimensions intérieures (largeur le long de la face d'accès × profondeur), sa face d'accès, dessinée en magenta sur les plans, et les trappes ou portes du tableau des accès.", "À reporter sur les plans", "info");
+    const erreurs = r.alertes.filter(x => x.niveau === "erreur");
+    if (erreurs.length) n.encadre(erreurs.map(x => x.texte).join(" "), "À régler avant de reporter", "info");
+    for (const c of projet.cages) {
+      const rc = r.cages.find(x => x.id === c.id);
+      if (!rc) continue;
+      const plans = rc.gaines.filter(g => g.encombrement);
+      if (!plans.length) continue;
+      n.titre1(c.nom, true);
+      n.titre2("Dimensions des gaines");
+      // la colonne de la gaine dessinée n'apparaît que si l'architecte en a donné au moins une
+      const dessinees = plans.some(g => g.controleDim);
+      n.tableau(["Gaine", "Dimensions intérieures (mm)", "Compartiments (mm)", "Réseaux", ...(dessinees ? ["Gaine dessinée"] : [])], plans.map(g => [
+        g.nom, `${fmt(g.encombrement.l)} × ${fmt(g.encombrement.p)}`, texteCompartiments(g.encombrement),
+        G.ORDRE.filter(k => g.reseaux[k]).map(k => G.RESEAUX[k].court).join(", "),
+        ...(dessinees ? [g.controleDim ? `${fmt(g.controleDim.l)} × ${fmt(g.controleDim.p)} : ${g.controleDim.ok ? "suffisante" : "**trop petite**"}` : "-"] : [])
+      ]));
+      n.titre2("Plans des gaines");
+      figuresPlans(n, plans);
+      const LT = lignesTrappes(plans);
+      if (LT.length) {
+        n.titre2("Accès, trappes et portes");
+        n.tableau(["Gaines", "Compartiment", "Où", "Dimensions (mm)", "Pour", "Coupe-feu"], LT.map(l => l.slice(0, 6)));
+        n.note("Dimensions minimales, largeur × hauteur. \"Proposée\" : taille choisie par l'outil, aucun texte ne la fixe. Trappes des colonnes d'eau : NF DTU 60.1 P1-1-1 (décembre 2012), § 5.6. Le degré coupe-feu ne vaut que si la gaine est elle-même coupe-feu (arrêté du 31 janvier 1986, art. 48).");
+      }
+      n.titre2("Schéma de colonne");
+      n.figureSvg(PL.schemaColonne(c, rc, projet, { encre: "#333", largeurMax: Math.max(56, Math.min(96, Math.floor(560 / Math.max(1, c.gaines.length)))) }), `${c.nom} : une colonne par gaine, largeur représentative de son encombrement (pas à l'échelle), réseaux en unifilaire, piquages à chaque niveau, trappes en magenta`);
+    }
+    n.titre1("Prescriptions", true);
+    n.puces(r.controles);
+    n.titre1("Hypothèses");
+    const fam = (DON.FAMILLES[H.batiment.famille] || {}).nom;
+    n.puces([
+      `Conduits rangés parallèlement à la face d'accès : ${fmt(E.ecart)} mm entre conduits, ${fmt(E.jeu)} mm aux parois, valeurs de l'outil sans texte qui les fixe.`,
+      `Isolants comptés dans les dimensions : VMC ${fmt(E.isolantVmc)} mm, ECS ${fmt(E.isolantEcs)} mm, bouclage ${fmt(E.isolantBouclage)} mm, chauffage ${fmt(E.isolantChauffage)} mm, eau froide ${fmt(E.isolantEf)} mm.`,
+      `Cloison de ${fmt(E.cloison)} mm entre compartiments ; la gaine du gaz a des parois de 5 cm au moins (NF DTU 61.1 P5, juin 2010, § 7.1.3), la gaine électrique est séparée des fluides par une paroi EI 60 (NF C 14-100, juillet 2021, § 7.2.1).`,
+      ...(fam ? [`Bâtiment d'habitation de la ${fam} (arrêté du 31 janvier 1986 modifié).`] : []),
+      "Débits, diamètres et métrés : voir la note de calcul des gaines techniques."
+    ]);
+    n.titre1("Sources");
+    n.puces([
+      "NF DTU 60.1 P1-1-1 (décembre 2012) : § 5.6 trappes d'accès aux raccords, § 6.4.1 vannes d'arrêt, § 6.4.3 purgeurs",
+      "NF DTU 60.1 P1-1-2 (décembre 2012) : § 5.3 accès aux raccords démontables des évacuations",
+      "NF DTU 60.33 P1-1 (octobre 2007) : § 4.3.2.2 chutes en PVC dans une gaine sans trappe",
+      "NF DTU 68.3 P1-1-2 (juin 2013) : § 7.4.5.1 trappe au pied du collecteur VMC",
+      "NF DTU 61.1 P3 et P5 (juin 2010) : gaine réservée au gaz, parois, accès et ventilation",
+      "NF C 14-100 (juillet 2021) : § 7.2.1 et 7.3.2, tableau 18, gaine de colonne électrique",
+      "Arrêté du 31 janvier 1986 modifié : art. 47 et 48, gaines et trappes"
+    ]);
+    return n;
+  }
+  for (const id of ["bRapport", "bRapport2"]) $(id).addEventListener("click", () => {
+    if (!res || !res.cages.some(c => c.gaines.some(g => g.encombrement))) { message("Aucune gaine calculée : rien à mettre dans le rapport."); return; }
+    construireRapport().ouvrir();
+  });
 
   function synthese() {
     if (!res) return "";
@@ -551,13 +713,17 @@
     ["NF DTU 60.11 P1-1 (août 2013)", "colonnes d'eau froide et d'eau chaude (moteur de la Calculette Eau froide)"],
     ["Guide COSTIC 2021", "bouclage : méthode des pertes et tubes de retour (repris de la Calculette ECS et Bouclage)"],
     ["Guide RAGE Circuits hydrauliques (2015) et NF DTU 65.16 P1-1", "colonnes de chauffage (moteur de la Calculette Chauffage et eau glacée)"],
-    ["NF DTU 61.1 P2 (juin 2010)", "§ 5.3.3.2.1 : 30 mm entre une tuyauterie de gaz et une autre canalisation"],
-    ["Arrêté du 31 janvier 1986 modifié", "protection contre l'incendie des bâtiments d'habitation, art. 47 et 48 (coffrages et gaines)"]
+    ["NF DTU 61.1 P3 et P5 (juin 2010)", "gaz : gaine réservée (P3 § 4.3.1.2.1 ; P5 § 7.2.1), parois de 5 cm au moins (P5 § 7.1.3), accès (§ 7.1.4), ventilation (§ 7.2.3.1)"],
+    ["NF C 14-100 (juillet 2021)", "gaine de colonne électrique : § 7.2.1 paroi EI 60, § 7.3.2 dimensions et porte, tableau 18"],
+    ["NF DTU 60.1 P1-1-1 (décembre 2012)", "§ 5.6 raccords démontables accessibles par trappe ou panneau de 0,40 × 0,60 m au moins, § 6.4.1 vannes, § 6.4.3 purgeurs"],
+    ["NF DTU 60.1 P1-1-2 (décembre 2012) et NF DTU 60.33 P1-1 (octobre 2007)", "accès aux raccords démontables des chutes (§ 5.3) ; chutes en PVC collé sans trappe (§ 4.3.2.2)"],
+    ["Arrêté du 31 janvier 1986 modifié", "protection contre l'incendie des bâtiments d'habitation, art. 47 et 48 (coffrages, gaines et trappes)"]
   ];
   const APROPOS = {
-    versions: [{ v: "1", date: "2026-12-04", titre: "Première version", texte: "Remplace la calculette Excel de schéma de colonne (version 3.06 de 2011) : grille étages × gaines, tous les réseaux d'une gaine de logement, VMC autoréglable ou hygroréglable selon l'avis technique choisi, encombrement et plan de chaque gaine, note de calcul et pilotage par une IA." }],
+    versions: [{ v: "2", date: "2026-12-05", titre: "Pour l'architecte", texte: "Gaines en compartiments (fluides, gaz, électricité, courants faibles), dimensions intérieures finies isolants compris, face d'accès en magenta avec trappes et portes cotées, tableau des accès, colonnes d'eau et de chauffage portées par la gaine choisie, schéma de colonne en unifilaire avec piquages, images PNG et rapport pour l'architecte." },
+      { v: "1", date: "2026-12-04", titre: "Première version", texte: "Remplace la calculette Excel de schéma de colonne (version 3.06 de 2011) : grille étages × gaines, tous les réseaux d'une gaine de logement, VMC autoréglable ou hygroréglable selon l'avis technique choisi, encombrement et plan de chaque gaine, note de calcul et pilotage par une IA." }],
     outil: [["Calcul", "dans le navigateur, rien n'est envoyé"], ["Avis techniques relevés", String((G.avisTechniques().liste || []).length)]],
-    methode: `<p>Chaque case de la grille raccorde à la gaine les pièces humides d'un logement et, si ses colonnes l'alimentent, le logement entier. Les charges se cumulent étage par étage vers l'extrémité de chaque réseau : vers le haut pour la VMC, vers le bas pour les chutes, les descentes et les colonnes. Une gaine dévoyée rejoint une autre gaine à l'étage choisi, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si elle est au-dessus de cet étage, VMC si elle est au-dessous ; les dévoiements peuvent s'enchaîner.</p><p>VMC : débit de dimensionnement de chaque bouche (arrêté de 1982 en autoréglable, annexe de l'avis technique en hygroréglable), foisonnement colonne par colonne (k selon le nombre de bouches concernées, 1 sur une colonne qui dessert un appareil à gaz), fuites de 12 % ou 5 %, diamètre de la partie verticale par le tableau 1 du NF DTU 68.3 P1-1-2. Chutes EU et EV : NF DTU 60.11 P2, diamètre constant calculé au pied. Colonnes EF et ECS : NF DTU 60.11 P1-1, méthode générale, 1,5 m/s en colonne montante. Bouclage : méthode des pertes du guide COSTIC. Chauffage : perte linéique proche de 10 mmCE/m, 15 au plus.</p><p>Encombrement : conduits rangés en une à trois rangées parallèles à la face d'accès, écarts et isolants saisis, 30 mm autour du gaz ; on retient la plus petite surface dans les limites saisies.</p><p>Points douteux relevés dans les avis techniques : ${esc((G.avisTechniques().liste || []).map(a => `${a.reference} : ${(a.doutes || []).length}`).join(" ; "))}. Le détail est dans les relevés du projet (docs/releves).</p>`,
+    methode: `<p>Chaque case de la grille raccorde à la gaine les pièces humides d'un logement et, si ses colonnes l'alimentent, le logement entier. Les charges se cumulent étage par étage vers l'extrémité de chaque réseau : vers le haut pour la VMC, vers le bas pour les chutes, les descentes et les colonnes. Une gaine dévoyée rejoint une autre gaine à l'étage choisi, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si elle est au-dessus de cet étage, VMC si elle est au-dessous ; les dévoiements peuvent s'enchaîner.</p><p>VMC : débit de dimensionnement de chaque bouche (arrêté de 1982 en autoréglable, annexe de l'avis technique en hygroréglable), foisonnement colonne par colonne (k selon le nombre de bouches concernées, 1 sur une colonne qui dessert un appareil à gaz), fuites de 12 % ou 5 %, diamètre de la partie verticale par le tableau 1 du NF DTU 68.3 P1-1-2. Chutes EU et EV : NF DTU 60.11 P2, diamètre constant calculé au pied. Colonnes EF et ECS : NF DTU 60.11 P1-1, méthode générale, 1,5 m/s en colonne montante. Bouclage : méthode des pertes du guide COSTIC. Chauffage : perte linéique proche de 10 mmCE/m, 15 au plus.</p><p>Encombrement : conduits des fluides rangés en une à trois rangées parallèles à la face d'accès, écarts, jeux et isolants saisis ; on retient la plus petite surface dans les limites saisies. Le gaz (gaine réservée, NF DTU 61.1 P5), l'électricité (gaine de colonne de la NF C 14-100, tableau 18) et les courants faibles ont chacun leur compartiment, séparé par une cloison. Les dimensions données sont intérieures et finies, isolants compris. Accès : trappe au pied pour la VMC, trappe de 400 × 600 mm au moins à chaque étage où passent des colonnes d'eau, porte de la gaine électrique selon sa capacité.</p><p>Points douteux relevés dans les avis techniques : ${esc((G.avisTechniques().liste || []).map(a => `${a.reference} : ${(a.doutes || []).length}`).join(" ; "))}. Le détail est dans les relevés du projet (docs/releves).</p>`,
     sources: SOURCES
   };
   const AIDES_PAGE = {
@@ -565,23 +731,30 @@
     fuites: ["Fuites du réseau", "<p>12 % du débit foisonné de chaque bouche ; 5 % avec des accessoires à joints de classe C au moins sur tout le réseau (NF DTU 68.3 P1-1-2 § 5.1.5.1 ; CPT 3827_V1 § 3.3.4.1).</p>"],
     cellier: ["Cellier", "<p>L'arrêté de 1982 ne fixe pas de débit pour un cellier : débit à saisir.</p>"],
     classe: ["Classe d'isolation", "<p>Coefficient de perte maximal k = a × d + b des classes de la NF EN 12828, repris du guide COSTIC 2021 par la Calculette ECS et Bouclage.</p>"],
-    ecart: ["Écarts et jeux", "<p>Aucun texte trouvé ne fixe l'écart entre les conduits d'une gaine ni le jeu aux parois : valeurs par défaut de l'outil, à confirmer par l'équipe. Autour d'une tuyauterie de gaz, 30 mm au moins (NF DTU 61.1 P2 § 5.3.3.2.1).</p>"],
-    isolant: ["Isolant", "<p>Épaisseur ajoutée de chaque côté du tube pour l'encombrement. Valeur par défaut sans texte, à ajuster au calorifuge prescrit.</p>"],
+    ecart: ["Écarts et jeux", "<p>Aucun texte trouvé ne fixe l'écart entre les conduits d'une gaine ni le jeu aux parois : valeurs par défaut de l'outil, à confirmer par l'équipe. Les conduits de VMC ne doivent pas toucher les autres conduits (NF DTU 68.3 P1-1-2 § 7.4.5.1).</p>"],
+    isolant: ["Isolant", "<p>Épaisseur ajoutée de chaque côté du tube pour l'encombrement, dessinée en hachures sur les plans. Valeur par défaut sans texte, à ajuster au calorifuge prescrit.</p>"],
+    isolantVmc: ["Isolant VMC", "<p>Aucun texte n'impose d'isoler le collecteur VMC dans une gaine en volume chauffé : le NF DTU 68.3 P1-1-2 (§ 7.6.2.1) ne l'impose que hors volume chauffé, en maison individuelle. L'outil le compte par défaut (25 mm) pour que la place donnée à l'architecte soit définitive ; 0 si le projet ne l'isole pas.</p>"],
+    cloison: ["Cloisons entre compartiments", "<p>Le gaz a sa gaine réservée, aux parois de 5 cm au moins en matériau plein (NF DTU 61.1 P5 § 7.1.3). L'électricité a sa gaine séparée des fluides par une cloison EI60 (NF C 14-100 § 7.2.1), d'épaisseur selon le produit. Valeur par défaut de l'outil : 50 mm.</p>"],
+    colonnes: ["Colonnes EF, ECS et chauffage", "<p>Cochez la gaine qui porte les colonnes d'alimentation : chaque logement raccordé à cette gaine est alors alimenté par elle (eau froide, eau chaude et son bouclage, chauffage aller et retour). Un logement ne doit être alimenté que par une gaine : en général celle de sa salle de bains.</p>"],
+    elec: ["Gaine électrique", "<p>Gaine de colonne réservée à l'électricité, séparée des fluides par une cloison EI60, avec sa propre porte, accessible depuis les parties communes (NF C 14-100, juillet 2021, § 7.2.1 et 7.3.2). Largeur utile et porte selon la capacité de la colonne (tableau 18), profondeur utile de 300 mm au moins, 70 cm libres devant la porte. Largeur et profondeur saisies : seulement pour agrandir.</p>"],
     ep: ["Eaux pluviales", "<p>Surface de toiture raccordée à la descente qui passe dans cette gaine : débit = intensité × surface, diamètre par le tableau 3 du NF DTU 60.11 P3.</p>"],
     devoiement: ["Dévoiement", "<p>La gaine rejoint la gaine choisie à cet étage, chaque réseau dans son sens d'écoulement. Gaine dévoyée au-dessus de cet étage (ses logements sont plus haut) : ses chutes, sa descente EP et ses colonnes EF, ECS et chauffage passent dans la gaine d'arrivée et descendent avec elle ; sa VMC continue seule jusqu'en toiture. Gaine dévoyée au-dessous (ses logements sont plus bas, par exemple pour rejoindre un caisson) : sa VMC passe dans la gaine d'arrivée et monte avec elle ; ses chutes et colonnes restent dans la gaine. Une gaine raccordée de part et d'autre de l'étage du dévoiement est refusée. Chaque colonne VMC garde son propre coefficient de foisonnement (CPT 3827_V1 § 3.3.3.1.3).</p>"],
-    gaz: ["Gaz", "<p>Conduite saisie par son diamètre extérieur (fixée par le distributeur ou le lot gaz). L'outil réserve 30 mm autour d'elle (NF DTU 61.1 P2 § 5.3.3.2.1).</p>"]
+    gaz: ["Gaz", "<p>Conduite montante saisie par son diamètre extérieur (fixée par le distributeur ou le lot gaz). Elle est placée dans une gaine réservée au gaz (NF DTU 61.1 P3 § 4.3.1.2.1 ; P5 § 7.2.1), ventilée en partie basse, à chaque plancher et en toiture (P5 § 7.2.3.1), visitable depuis les parties communes là où elle contient des accessoires (§ 7.1.4). L'outil donne le minimum géométrique (tube et jeux) : les dimensions se fixent avec le distributeur selon les branchements, détendeurs et compteurs (§ 7.1.1).</p>"]
   };
 
   /* ------------------------------------------------------------------ démarrage */
   CHARTE.poserIcones();
   CHARTE.initTheme();
-  CHARTE.initAide(AIDES_PAGE);
+  // la charte attend { titre, texte } : les aides sont écrites ici en [titre, texte] pour rester courtes
+  CHARTE.initAide(Object.fromEntries(Object.entries(AIDES_PAGE).map(([k, [titre, texte]]) => [k, { titre: esc(titre), texte }])));
   CHARTE.initModales({ apropos: APROPOS, synthese });
   initAffaire();
   rendreHypotheses();
   rendreTypologies();
   recalculer(false);
-  CHARTE.initOnglets("calculette_gt_onglet");
+  // guide en trois étapes : chaque étape ouvre son onglet, l'étape de l'onglet ouvert est marquée
+  $("guide").addEventListener("click", ev => { const b = ev.target.closest("[data-aller]"); if (b) CHARTE.montrerOnglet(b.dataset.aller); });
+  CHARTE.initOnglets("calculette_gt_onglet", id => document.querySelectorAll("#guide [data-aller]").forEach(b => b.classList.toggle("actif", b.dataset.aller === id)));
 
   /* ------------------------------------------------------------------ pilotage par une IA */
   if (IA) IA.brancherPage({
@@ -592,6 +765,7 @@
     pret: () => !!(res && res.cages.some(c => c.gaines.some(g => g.presents.length))),
     installer: p => { installer(p); return 0; },
     affaire: champs => { Object.assign(projet.affaire, champs); initAffaire(); memoriser(); },
-    note: () => construireNote()
+    note: () => construireNote(),
+    rapport: () => construireRapport()
   });
 })();

@@ -14,8 +14,8 @@ Outil d'aide au dimensionnement à usage professionnel : il ne remplace pas le j
 
 - `gaine_technique_catalogue` : réseaux d'une gaine, hypothèses par défaut, typologies et pièces humides par défaut, appareils d'évacuation et d'alimentation, avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes).
 - `gaine_technique_exemple` : une cage de trois niveaux et onze gaines en hygroréglable B, au bon format, à recopier.
-- `gaine_technique_calculer { projet }` : par gaine, débits et diamètres de chaque réseau, encombrement, contrôle de la gaine prévue, alertes.
-- Dans la page seulement : `gaine_technique_lire`, `gaine_technique_charger { projet }`, `gaine_technique_restaurer`, `gaine_technique_note { affaire, sortie }`.
+- `gaine_technique_calculer { projet }` : par gaine, débits et diamètres de chaque réseau, dimensions intérieures finies par compartiment (fluides, gaz, électricité, courants faibles), accès et trappes à reporter sur les plans, contrôle de la gaine prévue, alertes.
+- Dans la page seulement : `gaine_technique_lire`, `gaine_technique_charger { projet }`, `gaine_technique_restaurer`, `gaine_technique_note { document, affaire, sortie }` (`document` : `note` pour la note de calcul, `rapport` pour le rapport à l'architecte).
 
 Chaque calcul rend un résumé : `conforme`, `verdict`, par cage et par gaine les valeurs en unités explicites (`qmax_m3h`, `diametre_mm`, `dn`, `q_ls`, `de_mm`, `encombrement_mm`...), `alertes` qui citent le texte, `hypotheses`, `prescriptions` à reporter, `erreurs` et `completions` (valeurs prises par défaut).
 
@@ -25,8 +25,8 @@ Le schéma JSON complet est dans `b27-outil.json` (outil `gaine_technique_calcul
 
 - `hypotheses.vmc.systeme` : `auto` (autoréglable, arrêté de 1982) ou `avis` ; avec `avis`, `hypotheses.vmc.avis` est l'identifiant d'un avis du catalogue et `systemeAvis` l'indice de son système (hygro A, hygro B, hygro gaz...).
 - `typologies` : code du logement vers `{ nom, principales, pieces, chauffage }` ; `pieces` liste les pièces humides du logement entier (codes du catalogue : `cuisine`, `sdb`, `sde`, `sdbwc`, `wc`, `wc2`, `sde2`, `cellier`...).
-- `cages` : `etages` du bas vers le haut, `gaines` (`id`, `nom`, `ep` en m² de toiture raccordée, `gaz` et `fumees` en mm de diamètre extérieur, `elec` et `cf` en `{ l, p }` mm, `devoiement { vers, etage }`, `dimensions { l, p }` de la gaine prévue), et `cellules[idGaine][indiceEtage]` = liste de raccordements `{ typo, pieces, alim }`.
-- Un raccordement relie à la gaine les pièces humides `pieces` d'un logement de la typologie `typo` (bouches VMC et appareils évacués) ; `alim: true` dit que les colonnes de la gaine alimentent le logement entier (EF, ECS, chauffage).
+- `cages` : `etages` du bas vers le haut, `gaines` (`id`, `nom`, `ep` en m² de toiture raccordée, `gaz` et `fumees` en mm de diamètre extérieur, `colonnes: true` sur la gaine qui porte les colonnes EF, ECS et chauffage, `elec { capacite }` (200, 200ps, 400, 400ps, NF C 14-100 tableau 18 ; `l`, `p` seulement pour agrandir), `cf { l, p }` mm, `devoiement { vers, etage }`, `dimensions { l, p }` de la gaine prévue), et `cellules[idGaine][indiceEtage]` = liste de raccordements `{ typo, pieces, alim }`.
+- Un raccordement relie à la gaine les pièces humides `pieces` d'un logement de la typologie `typo` (bouches VMC et appareils évacués) ; le logement entier (EF, ECS, chauffage) est alimenté par la gaine qui a `colonnes: true` (ou, pour ce seul raccordement, `alim: true`). Un logement n'est alimenté que par une gaine.
 - Une gaine est une colonne VMC : son coefficient de foisonnement se calcule sur ses propres bouches ; une gaine dévoyée garde son coefficient. Ses réseaux passent dans la gaine d'arrivée à l'étage du dévoiement dans leur sens d'écoulement : chutes, descente EP et colonnes si la gaine dévoyée est au-dessus de cet étage, VMC si elle est au-dessous ; une gaine raccordée de part et d'autre de cet étage est refusée.
 
 ## Déroulé type
@@ -34,7 +34,7 @@ Le schéma JSON complet est dans `b27-outil.json` (outil `gaine_technique_calcul
 1. Lire `gaine_technique_catalogue` et `gaine_technique_exemple`.
 2. Choisir le système de ventilation et l'avis technique, décrire les typologies, puis la grille de chaque cage.
 3. `gaine_technique_calculer`, corriger les erreurs, rapporter le verdict, les alertes, les prescriptions et les completions à l'utilisateur.
-4. Note de calcul : dans la page, `gaine_technique_charger` puis `gaine_technique_note`. L'indice de la note ne change qu'à une nouvelle diffusion.
+4. Note de calcul ou rapport pour l'architecte : dans la page, `gaine_technique_charger` puis `gaine_technique_note` (`document: "rapport"` pour le rapport : dimensions des gaines, plans cotés, accès et trappes, schéma de colonne). L'indice de la note ne change qu'à une nouvelle diffusion.
 
 ## Règles pour l'agent
 

@@ -31,7 +31,20 @@ table.grille-gt tfoot th,table.grille-gt tfoot td{background:var(--papier-2);fon
 .plan-gt{margin-top:8px;color:var(--encre)}
 .plans-gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .carte-plan{margin:0;border:1px solid var(--ligne);border-radius:var(--rayon-s);padding:8px;background:var(--papier);color:var(--encre)}
-.carte-plan figcaption{font-size:11.5px;color:var(--discret);margin-top:4px}
+.carte-plan figcaption{font-size:11.5px;color:var(--discret);margin-top:4px;display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.carte-plan svg{max-width:100%;height:auto}
+.carte-plan.large{grid-column:1 / -1}
+.guide-gt{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:0}
+.guide-gt button{display:flex;gap:8px;align-items:flex-start;width:100%;height:100%;text-align:left;border:1px solid var(--ligne);border-radius:var(--rayon-s);background:var(--papier);color:var(--encre-2);padding:7px 10px;font:inherit;font-size:12.5px;line-height:1.35;cursor:pointer}
+.guide-gt button>b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--papier-3);color:var(--encre);font-size:12px}
+.guide-gt button:hover{border-color:var(--primaire)}
+.guide-gt button.actif{border-color:var(--primaire);box-shadow:inset 0 0 0 1px var(--primaire)}
+.guide-gt button.actif>b{background:var(--primaire);color:var(--sur-primaire)}
+#tabTrappes td{text-align:left;white-space:normal;vertical-align:top}
+#tabTrappes th{text-align:left}
+table.res td.acces-gt{white-space:nowrap;font-weight:700;color:#c400c4}
+html[data-theme=dark] table.res td.acces-gt{color:#ff6bff}
+@media (max-width:760px){.guide-gt{grid-template-columns:1fr}}
 .schema-gt{overflow-x:auto;color:var(--encre)}
 #detailVmc details{border-bottom:1px solid var(--ligne);padding:6px 0}
 #detailVmc summary{cursor:pointer;font-weight:600}

@@ -2,8 +2,8 @@
  "format": "carte-projet 1",
  "titre": "Calculette Gaine technique logement : le parcours de l'utilisateur",
  "sous_titre": [
-  "Version 1, validée le 2026-12-04",
-  "D'après la reformulation validée par Marius le 2026-12-04, ses réponses du même jour et l'Excel actuel (version 3.06 de 2011)."
+  "Version 2, validée le 2026-12-05",
+  "Recentrée sur le besoin précisé par Marius le 2026-12-05 : pré-dimensionner les gaines en réunion avec l'architecte et lui donner des images des gaines."
  ],
  "legende": {
   "x": 1080.0,
@@ -42,15 +42,15 @@
    "x": 40.0,
    "y": 1160.0,
    "l": 880.0,
-   "h": 200.0
+   "h": 220.0
   },
   {
    "id": "zq",
-   "titre": "Décisions du 2026-12-04",
+   "titre": "Décisions et questions ouvertes",
    "x": 960.0,
    "y": 1160.0,
    "l": 820.0,
-   "h": 200.0
+   "h": 220.0
   }
  ],
  "tuiles": [
@@ -100,9 +100,9 @@
    "l": 240.0,
    "h": 80.0,
    "etat": "fait",
-   "titre": "Réseaux de chaque gaine",
+   "titre": "Chaque gaine : contenu et contraintes",
    "texte": [
-    "VMC, EU, EV, EP, EF, ECS, bouclage, chauffage, gaz ; fumées, électricité, courants faibles en encombrement"
+    "réseaux ; gaine qui porte les colonnes d'eau ; gaz et électricité dans leur compartiment ; gaine dessinée contrôlée"
    ],
    "note": ""
   },
@@ -123,12 +123,25 @@
    "id": "e3",
    "x": 680.0,
    "y": 320.0,
-   "l": 840.0,
+   "l": 800.0,
    "h": 80.0,
    "etat": "fait",
    "titre": "Grille étages × gaines",
    "texte": [
     "comme l'Excel, en mieux : menus, copie d'un étage, étages, gaines et cages en nombre libre, gaines bis, aperçu de la colonne"
+   ],
+   "note": ""
+  },
+  {
+   "id": "m1",
+   "x": 1540.0,
+   "y": 320.0,
+   "l": 230.0,
+   "h": 80.0,
+   "etat": "a_faire",
+   "titre": "Mode réunion",
+   "texte": [
+    "une gaine en quelques clics : étages, logements par étage, réseaux ; réponse immédiate"
    ],
    "note": ""
   },
@@ -206,7 +219,7 @@
    "etat": "fait",
    "titre": "Colonnes EF, ECS, chauffage, gaz",
    "texte": [
-    "moteurs des Calculettes Eau froide et Chauffage, méthode de la Calculette ECS ; gaz saisi"
+    "moteurs des Calculettes Eau froide et Chauffage, méthode de la Calculette ECS ; colonnes portées par la gaine cochée"
    ],
    "note": ""
   },
@@ -216,12 +229,38 @@
    "y": 540.0,
    "l": 240.0,
    "h": 320.0,
-   "etat": "fait",
+   "etat": "en_cours",
    "titre": "Encombrement de la gaine",
    "texte": [
-    "section intérieure minimale à partir de tout ce qu'elle contient : diamètres, isolants, écarts, fixations, accès, trappes"
+    "dimensions intérieures finies, isolants compris, à partir de tout ce que la gaine contient ; variantes de forme pour la profondeur ou la largeur que propose l'architecte"
    ],
-   "note": "écarts et isolants à confirmer ; 30 mm autour du gaz"
+   "note": "écarts, jeux et isolants à confirmer ; variantes de forme à faire"
+  },
+  {
+   "id": "c7",
+   "x": 1280.0,
+   "y": 660.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Compartiments réglementaires",
+   "texte": [
+    "gaz en gaine réservée et ventilée (NF DTU 61.1 P3 et P5), électricité derrière cloison EI60 (NF C 14-100)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c9",
+   "x": 1280.0,
+   "y": 780.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Accès et trappes",
+   "texte": [
+    "trappe au pied VMC, raccords et vannes EF ECS (0,40 × 0,60 m), purgeur, chutes, portes gaz et électricité ; tableau à reporter"
+   ],
+   "note": ""
   },
   {
    "id": "c6",
@@ -284,7 +323,7 @@
    "etat": "fait",
    "titre": "Tableau et schéma de colonne",
    "texte": [
-    "par gaine : débits, diamètres, réseaux, section minimale ; remplace la feuille Résultats"
+    "par gaine : débits, diamètres, réseaux, dimensions ; schéma unifilaire, piquages à chaque niveau, trappes"
    ],
    "note": ""
   },
@@ -294,12 +333,12 @@
    "y": 1000.0,
    "l": 240.0,
    "h": 80.0,
-   "etat": "fait",
-   "titre": "Plan de la gaine",
+   "etat": "en_cours",
+   "titre": "Plan de la gaine pour l'architecte",
    "texte": [
-    "dessin en plan de chaque gaine, cotes intérieures, conduits placés"
+    "plans cotés à la même échelle, compartiments, face d'accès en magenta, trappes ; image PNG et rapport PDF"
    ],
-   "note": ""
+   "note": "téléchargement PNG et PDF à essayer"
   },
   {
    "id": "s5",
@@ -370,17 +409,13 @@
    "id": "q1",
    "x": 985.0,
    "y": 1205.0,
-   "l": 770.0,
-   "h": 150.0,
+   "l": 760.0,
+   "h": 165.0,
    "lignes": [
-    "Décidé : tous les réseaux qui peuvent concerner un logement ; encombrement et plan de la gaine dès la version 1 ; tous les types de bouches et tous les avis techniques hygro au choix ; saisie dans l'esprit de la grille Excel, en mieux.",
-    "Retenu par défaut au lancement du code (questions restées ouvertes) :",
-    "1. Électricité, courants faibles, fumées : encombrement saisi.",
-    "2. Écarts entre conduits et accès : valeurs par défaut modifiables, sans texte, à confirmer par l'équipe.",
-    "3. Avis techniques relevés au fil de l'eau, Aldes et Atlantic d'abord.",
-    "4. Exemple de contrôle : la cage A de l'affaire saisie dans l'Excel, recalculée à côté de l'Excel.",
-    "Validé par Marius le 2026-12-05 : un dévoiement suit le sens de chaque réseau (gaine au-dessus : chutes et colonnes ; au-dessous : VMC).",
-    "Carte et id validés par Marius le 2026-12-04."
+    "Décidé le 2026-12-04 : tous les réseaux d'un logement ; encombrement et plan dès la version 1 ; tous les avis hygro au choix ; saisie dans l'esprit de la grille Excel. Validé le 2026-12-05 : un dévoiement suit le sens de chaque réseau ; version 2 de la carte.",
+    "Besoin précisé le 2026-12-05 (idée d'un collègue) : prendre les devants en esquisse et APS, répondre en quelques secondes à l'architecte et lui donner des images des gaines.",
+    "Choix par défaut, à confirmer : images PNG par plan et rapport PDF ; gaz en option, dans son compartiment ; courants faibles dans un compartiment à part.",
+    "Question ouverte : pour le mode réunion, partir d'une gaine type (logements par étage, nombre d'étages) suffit-il ?"
    ],
    "italique": false
   }
@@ -536,15 +571,31 @@
   },
   {
    "de": "c5",
+   "vers": "c7",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c7",
+   "vers": "c9",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c9",
    "vers": "s3",
    "libelle": "",
    "pointille": false,
-   "points": [
-    [
-     1400.0,
-     820.0
-    ]
-   ]
+   "points": []
+  },
+  {
+   "de": "m1",
+   "vers": "e3",
+   "libelle": "",
+   "pointille": false,
+   "points": []
   },
   {
    "de": "c6",

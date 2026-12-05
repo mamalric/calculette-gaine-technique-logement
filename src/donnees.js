@@ -89,17 +89,42 @@
     T6: { nom: "T6 et plus",  principales: 6, pieces: ["cuisine", "sdb", "wc", "sde2", "wc2"], chauffage: 7000 }
   };
 
-  /* Encombrement dans la gaine. Seul l'écart de 30 mm entre une tuyauterie de gaz et toute autre
-     canalisation en parcours parallèle vient d'un texte (NF DTU 61.1 P2 § 5.3.3.2.1). Les autres
-     valeurs sont des hypothèses de l'outil, sans texte trouvé (recherche du 2026-12-04), à confirmer
-     par l'équipe et modifiables dans le projet. */
+  /* Encombrement dans la gaine. Écarts, jeux, isolants et épaisseur des cloisons sont des
+     hypothèses de l'outil, sans texte trouvé (recherches du 2026-12-04 et du 2026-12-05), à
+     confirmer par l'équipe et modifiables dans le projet. Isolant VMC : aucun texte ne l'impose sur
+     un collecteur vertical en volume chauffé (le NF DTU 68.3 P1-1-2 § 7.6.2.1 ne l'impose que hors
+     volume chauffé, en maison individuelle) ; il est pris par défaut pour que la place donnée à
+     l'architecte soit définitive. Cloisons : 5 cm au moins en matériau plein autour du gaz
+     (NF DTU 61.1 P5 § 7.1.3) ; EI60 autour de l'électricité (NF C 14-100 § 7.2.1), épaisseur selon
+     le produit, 50 mm par défaut. */
   D.ENCOMBREMENT = {
-    ecartGaz: 30,
-    defauts: { ecart: 20, jeu: 20, isolantEcs: 20, isolantBouclage: 20, isolantChauffage: 20, isolantEf: 0 },
+    defauts: { ecart: 20, jeu: 20, isolantVmc: 25, isolantEcs: 20, isolantBouclage: 20, isolantChauffage: 20, isolantEf: 0, cloison: 50 },
+    cloisonGazMin: 50,
     sources: {
-      ecartGaz: "NF DTU 61.1 P2 (juin 2010), § 5.3.3.2.1 : 30 mm en parcours parallèle",
-      hypothese: "valeur par défaut de l'outil, aucun texte trouvé : à confirmer par l'équipe"
+      hypothese: "valeur par défaut de l'outil, aucun texte trouvé : à confirmer par l'équipe",
+      cloisonGaz: "NF DTU 61.1 P5 (juin 2010), § 7.1.3 : parois de la gaine gaz de 5 cm au moins en matériau plein, 11 cm en matériau creux"
     }
+  };
+
+  /* Trappes et portes d'accès. La seule dimension minimale lue est celle des trappes ou panneaux
+     d'accès aux raccords démontables des canalisations d'eau : 0,40 m x 0,60 m (NF DTU 60.1 P1-1-1
+     § 5.6). Aucun texte lu ne fixe la taille de la trappe au pied d'une gaine VMC (NF DTU 68.3
+     P1-1-2 § 7.4.5.1 : elle doit donner accès au bouchon de pied) : l'outil propose la même. */
+  D.TRAPPE = { l: 400, h: 600, surface: 0.24,
+    source: "NF DTU 60.1 P1-1-1 (décembre 2012), § 5.6 : trappes ou panneaux démontables d'ouverture minimale 0,40 m x 0,60 m" };
+
+  /* Gaine de colonne électrique : NF C 14-100 (juillet 2021), § 7.3.2.3 et tableau 18. l = largeur
+     utile minimale L1 (mm), porte = largeur minimale de la porte (mm) ; profondeur utile 300 mm au
+     moins derrière le contre-parement de la porte. */
+  D.ELEC = {
+    profondeur: 300,
+    capacites: {
+      "200": { nom: "Colonne 200 A sans branchement à puissance surveillée", l: 600, porte: 630 },
+      "200ps": { nom: "Colonne 200 A avec branchement à puissance surveillée non raccordé à la colonne", l: 1130, porte: 1160 },
+      "400": { nom: "Colonne 400 A sans branchement à puissance surveillée", l: 1030, porte: 1060 },
+      "400ps": { nom: "Colonne 400 A avec branchement à puissance surveillée", l: 1430, porte: 1460 }
+    },
+    source: "NF C 14-100 (juillet 2021), § 7.3.2.3, tableau 18"
   };
 
   /* Familles d'habitation de l'arrêté du 31 janvier 1986 : la gaine coupe-feu de l'art. 48 vise
@@ -130,7 +155,11 @@
     coffrage: "arrêté du 31 janvier 1986 modifié, art. 47 : conduits M1, canalisations constamment en charge d'eau M4 et canalisations à passage d'eau intermittent M1, d'au plus 125 mm, admis en coffrage, recoupé à tous les niveaux en matériaux incombustibles",
     gaineCF: "arrêté du 31 janvier 1986 modifié, art. 48 : conduits M2 à M4 en gaine coupe-feu 1/2 h (habitations collectives de 2e famille, 3e et 4e familles), trappes CF 1/4 h sous 0,25 m², 1/2 h au-delà (1/4 h si recoupement A1 à tous les niveaux), recoupement au plancher haut du sous-sol et des locaux techniques, tous les deux niveaux au moins en 4e famille",
     chuteConstante: "NF DTU 60.11 P2 (août 2013), § 6.2 : diamètre intérieur des colonnes de chute constant sur toute la hauteur",
-    gaz: "NF DTU 61.1 P2 (juin 2010), § 5.3.3.2.1 : 30 mm au moins entre une tuyauterie de gaz et toute autre canalisation en parcours parallèle"
+    gaz: "NF DTU 61.1 P3 (juin 2010), § 4.3.1.2.1, et P5, § 7.2.1 : conduite montante de gaz dans une gaine réservée aux installations de gaz ; parois de 5 cm au moins en matériau plein (P5 § 7.1.3) ; visitable depuis les parties communes là où elle contient des accessoires, portes et trappes à verrouillage automatique par clé amovible (§ 7.1.4) ; ventilée : 100 cm² en partie basse, 100 cm² à chaque traversée de plancher, 150 cm² en toiture (§ 7.2.3.1)",
+    elec: "NF C 14-100 (juillet 2021), § 7.1, 7.2.1 et 7.3.2 : colonne électrique dans une gaine réservée, séparée des gaines de fluides par une cloison EI60 (ou carreaux de plâtre, briques enduites, béton) avec sa propre porte, accessible depuis les parties communes intérieures ; profondeur utile de 30 cm au moins, largeur selon le tableau 18 ; 70 cm libres devant la porte, seuil de 5 à 10 cm ; gaines de chauffage isolées pour que la gaine électrique reste à 30 °C au plus",
+    trappeEau: "NF DTU 60.1 P1-1-1 (décembre 2012), § 5.6 : canalisations d'eau en gaine verticale accessible pour la maintenance, raccords démontables accessibles par trappe ou panneau démontable de 0,40 m x 0,60 m au moins ; § 6.4.1 : vannes et robinets d'arrêt facilement accessibles ; § 6.4.3 : purgeurs accessibles aux points hauts des colonnes",
+    trappeChute: "NF DTU 60.1 P1-1-2 (décembre 2012), § 5.3 : raccords démontables des évacuations accessibles (trappe ou panneau démontable) ; en gaine sans accès, PVC assemblé par collage et manchons de dilatation seulement (NF DTU 60.33 P1-1, octobre 2007, § 4.3.2.2)",
+    trappeCF: "arrêté du 31 janvier 1986 modifié, art. 48 : dans une gaine coupe-feu, une trappe de 0,40 m x 0,60 m (0,24 m², sous 0,25 m²) est coupe-feu 1/4 h"
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = D;

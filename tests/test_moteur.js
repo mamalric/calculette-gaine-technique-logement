@@ -19,7 +19,9 @@ verifier(JSON.stringify(DON.ARRETE_1982.art4.cuisineMin) === "[20,30,45,45,45,45
 verifier(DON.VMC.fuites.neuf === 0.12 && DON.VMC.fuites.joints === 0.05, "taux de fuite 12 % et 5 %");
 verifier(G.kFoisonnement(3) === 1 && G.kFoisonnement(4) === 0.8 && G.kFoisonnement(5) === 0.6 && G.kFoisonnement(6) === 0.5 && G.kFoisonnement(40) === 0.5, "coefficient k du P1-1-1 § 5.1.8");
 verifier(G.diametreVmc(450).d === 200 && G.diametreVmc(451).d === 250 && G.diametreVmc(45).d === 80 && G.diametreVmc(46).d === 125, "tableau 1 du P1-1-2, partie verticale");
-verifier(DON.ENCOMBREMENT.ecartGaz === 30, "30 mm autour du gaz");
+verifier(DON.TRAPPE.l === 400 && DON.TRAPPE.h === 600, "trappe d'eau de 0,40 m x 0,60 m (NF DTU 60.1 P1-1-1 § 5.6)");
+verifier(DON.ELEC.profondeur === 300 && DON.ELEC.capacites["200"].l === 600 && DON.ELEC.capacites["200"].porte === 630 && DON.ELEC.capacites["400ps"].l === 1430, "gaine électrique du NF C 14-100, tableau 18");
+verifier(DON.ENCOMBREMENT.cloisonGazMin === 50, "parois de la gaine gaz de 5 cm (NF DTU 61.1 P5 § 7.1.3)");
 
 /* ---------- avis techniques : chaque système de chaque avis donne une ligne et des bouches */
 verifier(AT.liste.length >= 12, `au moins 12 avis techniques assemblés (${AT.liste.length})`);
@@ -108,11 +110,32 @@ for (const at of AT.liste) {
   // gaine raccordée de part et d'autre de l'étage du dévoiement : refusée
   const p3 = JSON.parse(JSON.stringify(p2));
   p3.cages[0].cellules.gd[3] = [{ typo: "T2", pieces: ["cuisine"], alim: false }];
-  verifier(G.calculer(p3).alertes.some(x => /gaine D/.test(x.texte) && /de part et d'autre|au-dessus et au-dessous/.test(x.texte)), "gaine D de part et d'autre refusée");  verifier(r.alertes.some(x => /gaine C/.test(x.texte) && /plus petite/.test(x.texte)), "gaine C trop petite signalée");
-  // gaz : 30 mm au moins entre le gaz et ses voisins
-  const pos = ga.encombrement.positions;
-  const gz = pos.find(x => x.reseau === "gaz");
-  for (const x of pos) if (x !== gz && !x.rect && Math.abs(x.y - gz.y) < 1) verifier(Math.abs(x.x - gz.x) - (x.w + gz.w) / 2 >= 29.9, `écart gaz / ${x.nom}`);
+  verifier(G.calculer(p3).alertes.some(x => /gaine D/.test(x.texte) && /de part et d'autre|au-dessus et au-dessous/.test(x.texte)), "gaine D de part et d'autre refusée");
+  verifier(r.alertes.some(x => /gaine C/.test(x.texte) && /plus petite/.test(x.texte)), "gaine C trop petite signalée");
+  // compartiments : fluides, gaz réservé, électricité (minimum du tableau 18), courants faibles
+  const E = ga.encombrement, C = E.compartiments;
+  verifier(C.map(c => c.type).join(",") === "fluides,gaz,elec,cf", `compartiments de A : ${C.map(c => c.type)}`);
+  const el = C.find(c => c.type === "elec");
+  verifier(el.l === 600 && el.p === 300, `gaine électrique portée au minimum 600 x 300 (${el.l} x ${el.p})`);
+  verifier(r.alertes.some(x => /gaine A/.test(x.texte) && /électrique/.test(x.texte)), "gaine électrique saisie trop petite signalée");
+  verifier(C.find(c => c.type === "gaz").cloisonAvant >= 50, "cloison de 50 mm au moins devant la gaine gaz");
+  verifier(E.l === C.reduce((s, c) => s + c.l + (c.cloisonAvant || 0), 0) && E.p === Math.max(...C.map(c => c.p)), "largeur = compartiments + cloisons, profondeur = la plus grande");
+  verifier(C[0].l >= 400, "face d'accès des fluides de 400 mm au moins avec des colonnes d'eau");
+  const vm = E.positions.find(x => x.reseau === "vmc");
+  verifier(vm.w === vm.d + 2 * 25, "isolant VMC de 25 mm compté dans l'encombrement");
+  for (const c of C) for (const x of E.positions.filter(q => q.comp === c.type)) verifier(x.x - x.w / 2 >= c.x0 - 0.1 && x.x + x.w / 2 <= c.x0 + c.l + 0.1 && x.y + x.h / 2 <= c.p + 0.1, `${x.nom} dans le compartiment ${c.type}`);
+  // trappes et portes
+  const tr = ga.trappes;
+  verifier(tr.some(x => /pied/.test(x.ou) && x.l === 400 && x.h === 600 && x.propose), "trappe au pied VMC, taille proposée");
+  verifier(tr.some(x => /chaque étage/.test(x.ou) && x.l === 400 && x.h === 600 && /60\.1 P1-1-1/.test(x.source)), "trappe 0,40 x 0,60 à chaque étage pour l'eau");
+  verifier(tr.some(x => x.comp === "gaz" && /parties communes/.test(x.objet)) && tr.some(x => x.comp === "elec" && x.l === 630), "accès gaz et porte électrique de 630 mm");
+  verifier(tr.filter(x => x.l && x.h).every(x => /1\/4 h/.test(x.cf)), "trappes de 0,24 m² coupe-feu 1/4 h en 3e famille");
+  // colonnes posées sur la gaine : les logements raccordés sont alimentés sans case cochée
+  const pc = JSON.parse(JSON.stringify(p));
+  for (const e of Object.keys(pc.cages[0].cellules.gc)) pc.cages[0].cellules.gc[e].forEach(x => { x.alim = false; });
+  pc.cages[0].gaines[2].colonnes = true;
+  verifier(G.calculer(pc).cages[0].gaines[2].reseaux.ef, "gaine C avec colonnes : colonne EF présente");
+  const pos = E.positions;
   // aucune paire de conduits ne se chevauche
   for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
     const u = pos[i], v = pos[j];

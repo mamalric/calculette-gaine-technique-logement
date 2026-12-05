@@ -142,5 +142,20 @@ const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_tec
       assert.strictEqual(B27.lire().projet.cages[0].gaines.length, 3);
     } finally { delete global.document; delete global.localStorage; }
   });
+  await test("note ou rapport pour l'architecte : le choix passe à la page, puis revient à la note", async () => {
+    const faux = titre => ({ titre, numero: "", a: { indice: "0" }, toc: [[1, "s1", "1. Objet"]], html: () => `<html>${titre}</html>`, ouvrir: () => {} });
+    let projet = IA.exemple(), resultat = G.calculer(projet);
+    const page = { cle: "essai2", projet: () => projet, resultat: () => resultat, pret: () => true, installer: () => 0, affaire: () => {},
+      note: () => faux("Note de calcul"), rapport: () => faux("Rapport architecte") };
+    const A = IA.actionsPage(page);
+    assert.strictEqual(A.note({ document: "rapport", sortie: "resume" }).titre, "Rapport architecte");
+    assert.strictEqual(A.note({ sortie: "resume" }).titre, "Note de calcul", "sans choix, la note de calcul");
+    const desc = IA.outilsPage().find(o => o.name === "gaine_technique_note");
+    assert.deepStrictEqual(desc.inputSchema.properties.document.enum, ["note", "rapport"]);
+    const r = IA.calculer(IA.exemple()).resume;
+    const g1 = r.cages[0].gaines.find(g => g.id === "g1");
+    assert.ok(g1.acces.length && g1.encombrement_mm.interieur_fini && g1.colonnes === true, "accès, dimensions finies et colonnes dans le résumé");
+    assert.ok(g1.acces.some(t => t.largeur_mm === 400 && t.hauteur_mm === 600), "trappe de 400 × 600 des colonnes d'eau");
+  });
   console.log(`${n} tests passés`);
 })().catch(e => { console.error(e); process.exit(1); });

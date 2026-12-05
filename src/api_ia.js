@@ -17,9 +17,9 @@
   const OUTIL = {
     id: "calculette-gaine-technique-logement",
     nom: "Calculette Gaine technique logement",
-    version: "1",
+    version: "2",
     url: "https://mamalric.github.io/calculette-gaine-technique-logement/",
-    description: "Dimensionnement des gaines techniques des logements collectifs à partir d'une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8, P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical (NF DTU 68.3 P1-1-2, tableau 1) ; chutes EU et EV (NF DTU 60.11 P2), descentes EP (NF DTU 60.11 P3), colonnes EF et ECS (NF DTU 60.11 P1-1), retour de bouclage (méthode des pertes, guide COSTIC 2021), colonnes de chauffage ; conduite de gaz, conduit de fumée, électricité et courants faibles saisis ; encombrement intérieur minimal et plan de chaque gaine, dévoiements en chaîne.",
+    description: "Dimensionnement des gaines techniques des logements collectifs à partir d'une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8, P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical (NF DTU 68.3 P1-1-2, tableau 1) ; chutes EU et EV (NF DTU 60.11 P2), descentes EP (NF DTU 60.11 P3), colonnes EF et ECS (NF DTU 60.11 P1-1), retour de bouclage (méthode des pertes, guide COSTIC 2021), colonnes de chauffage ; gaz en gaine réservée (NF DTU 61.1 P3 et P5), gaine de colonne électrique (NF C 14-100, tableau 18), conduit de fumée et courants faibles saisis ; dimensions intérieures finies de chaque gaine par compartiment (isolants compris), plan coté, accès et trappes à reporter sur les plans (NF DTU 60.1 P1-1-1 § 5.6, NF DTU 68.3 P1-1-2 § 7.4.5.1), dévoiements en chaîne, note de calcul et rapport pour l'architecte.",
     avertissement: "Outil d'aide au dimensionnement à usage professionnel : il ne remplace pas le jugement de l'ingénieur, qui vérifie les hypothèses et signe la note. Un avis technique ne vaut que dans son domaine d'emploi et sa période de validité."
   };
   const P = "gaine_technique";
@@ -32,7 +32,7 @@
     const pieces = Object.keys(G.nouveauProjet().pieces);
     return {
       type: "object",
-      description: "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; alim = true si les colonnes de la gaine alimentent le logement entier (EF, ECS, chauffage). Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
+      description: "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; le logement entier (EF, ECS, chauffage) est alimenté par la gaine si celle-ci a colonnes = true, ou si le raccordement a alim = true. Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
       required: ["cages"],
       properties: {
         affaire: { type: "object", additionalProperties: { type: "string" }, description: "Champs de la page de garde de la note (projet, lieu, phase, numero, reference, date, indice, moa, archi, etabli, verifie)." },
@@ -51,7 +51,7 @@
             ecs: { type: "object", properties: { materiau: { type: "string" }, bouclage: { type: "boolean" }, classe: { type: "integer", minimum: 1, maximum: 6 }, tDepart: { type: "number" }, chute: { type: "number" }, tAmbiance: { type: "number" } } },
             chauffage: { type: "object", properties: { materiau: { type: "string" }, depart: { type: "number" }, retour: { type: "number" } } },
             batiment: { type: "object", properties: { famille: { type: "string", enum: ["1", "2", "3A", "3B", "4"] }, hauteurEtage: { type: "number" } } },
-            encombrement: { type: "object", properties: { ecart: { type: "number" }, jeu: { type: "number" }, isolantEcs: { type: "number" }, isolantBouclage: { type: "number" }, isolantChauffage: { type: "number" }, isolantEf: { type: "number" }, rangees: { type: "integer", minimum: 0, maximum: 3 }, profondeurMax: { type: "number" }, largeurMax: { type: "number" } } }
+            encombrement: { type: "object", properties: { ecart: { type: "number", description: "mm entre conduits" }, jeu: { type: "number", description: "mm aux parois" }, isolantVmc: { type: "number", description: "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)" }, cloison: { type: "number", description: "mm entre compartiments (gaz, électricité, courants faibles)" }, isolantEcs: { type: "number" }, isolantBouclage: { type: "number" }, isolantChauffage: { type: "number" }, isolantEf: { type: "number" }, rangees: { type: "integer", minimum: 0, maximum: 3 }, profondeurMax: { type: "number" }, largeurMax: { type: "number" } } }
           } },
         typologies: { type: "object", description: "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier), chauffage (W) }.",
           additionalProperties: { type: "object", properties: { nom: { type: "string" }, principales: { type: "integer", minimum: 1, maximum: 7 }, pieces: { type: "array", items: { type: "string", enum: pieces } }, chauffage: { type: "number" } } } },
@@ -61,15 +61,16 @@
           etages: { type: "array", items: { type: "string" }, description: "Du bas vers le haut, ex. [\"R+0\", \"R+1\"]." },
           gaines: { type: "array", items: { type: "object", required: ["id"], properties: {
             id: { type: "string" }, nom: { type: "string" },
+            colonnes: { type: "boolean", description: "La gaine porte les colonnes EF, ECS (et bouclage) et chauffage : chaque logement raccordé à cette gaine est alimenté par elle. Un logement n'est alimenté que par une gaine." },
             ep: { type: "number", description: "Surface de toiture raccordée à la descente EP de la gaine, m²." },
-            gaz: { type: "number", description: "Diamètre extérieur de la conduite de gaz, mm." },
+            gaz: { type: "number", description: "Diamètre extérieur de la conduite de gaz, mm ; placée dans un compartiment réservé au gaz." },
             fumees: { type: "number", description: "Diamètre extérieur du conduit de fumée, mm." },
-            elec: { type: "object", properties: { l: { type: "number" }, p: { type: "number" } }, description: "Réservation électricité, mm." },
+            elec: { type: "object", properties: { capacite: { type: "string", enum: ["200", "200ps", "400", "400ps"], description: "Capacité de la colonne électrique, NF C 14-100 tableau 18 (ps : avec emplacement pour pied de colonne)." }, l: { type: "number" }, p: { type: "number" } }, description: "Gaine de colonne électrique, compartiment séparé par une paroi EI 60 ; l et p (mm) seulement pour agrandir les dimensions du tableau 18." },
             cf: { type: "object", properties: { l: { type: "number" }, p: { type: "number" } }, description: "Réservation courants faibles, mm." },
             devoiement: { type: "object", properties: { vers: { type: "string", description: "id de la gaine d'arrivée" }, etage: { type: "integer", description: "indice de l'étage du dévoiement" } }, description: "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous." },
             dimensions: { type: "object", properties: { l: { type: "number" }, p: { type: "number" } }, description: "Gaine prévue au plan, intérieur, mm : contrôlée contre l'encombrement." } } } },
           cellules: { type: "object", additionalProperties: { type: "object", additionalProperties: { type: "array", items: { type: "object", required: ["typo"], properties: {
-            typo: { type: "string" }, pieces: { type: "array", items: { type: "string" } }, alim: { type: "boolean" } } } } },
+            typo: { type: "string" }, pieces: { type: "array", items: { type: "string" } }, alim: { type: "boolean", description: "Alimentation de ce seul logement par cette gaine ; préférer colonnes sur la gaine." } } } } },
             description: "cellules[idGaine][indiceEtage] = [{ typo, pieces, alim }]." } } } }
       }
     };
@@ -113,10 +114,14 @@
     if (R.bouclage) o.bouclage = { tube: R.bouclage.tube, de_mm: R.bouclage.de, q_lh: arr(R.bouclage.q, 0), pertes_w: arr(R.bouclage.pertes, 0), regle: R.bouclage.regle };
     if (R.chauffage) o.chauffage = { tube_pied: R.chauffage.tube, de_mm: R.chauffage.de, puissance_w: R.chauffage.P, q_m3h: arr(R.chauffage.q * 3600, 2), perte_lineique_mmce_m: R.chauffage.R != null ? arr(R.chauffage.R / 9.81, 1) : null, regle: R.chauffage.regle };
     for (const k of ["gaz", "fumees"]) if (R[k]) o[k] = { de_mm: R[k].de, regle: R[k].regle };
-    for (const k of ["elec", "cf"]) if (R[k]) o[k] = { largeur_mm: R[k].l, profondeur_mm: R[k].p };
+    if (R.elec) o.elec = { capacite: R.elec.capacite, largeur_mm: R.elec.l, profondeur_mm: R.elec.p, porte_mm: R.elec.porte };
+    if (R.cf) o.cf = { largeur_mm: R.cf.l, profondeur_mm: R.cf.p };
     return {
       id: g.id, nom: g.nom, reseaux: o,
-      encombrement_mm: g.encombrement ? { largeur: g.encombrement.l, profondeur: g.encombrement.p, rangees: g.encombrement.rangees, conduits: g.conduits.map(c => c.nom) } : null,
+      colonnes: !!g.colonnes,
+      encombrement_mm: g.encombrement ? { largeur: g.encombrement.l, profondeur: g.encombrement.p, interieur_fini: true, rangees: g.encombrement.rangees, conduits: g.conduits.map(c => c.nom),
+        compartiments: (g.encombrement.compartiments || []).map(c => ({ type: c.type, largeur: c.l, profondeur: c.p })) } : null,
+      acces: (g.trappes || []).map(t => ({ compartiment: t.comp, ou: t.ou, largeur_mm: t.l || null, hauteur_mm: t.h || null, objet: t.objet, source: t.source, ...(t.propose ? { taille_proposee_par_l_outil: true } : {}), ...(t.cf ? { coupe_feu: t.cf } : {}) })),
       gaine_prevue: g.controleDim ? { largeur_mm: g.controleDim.l, profondeur_mm: g.controleDim.p, suffisante: g.controleDim.ok } : null,
       ...(g.devoyee ? { devoyee: g.devoyee } : {})
     };
@@ -156,7 +161,8 @@
         systemes: a.systemes.map((s, i) => ({ indice: i, nom: s.nom, type: s.type, lignes: s.lignes.length })), doutes: (a.doutes || []).length })),
       remarques: ["Les étages sont donnés du bas vers le haut ; l'indice d'étage des cellules et des dévoiements commence à 0 en bas.",
         "Une gaine est une colonne VMC : son coefficient de foisonnement se calcule sur ses propres bouches.",
-        "Gaz, fumées, électricité et courants faibles ne sont pas calculés : leurs dimensions sont saisies."]
+        "Gaz et fumées : diamètre saisi ; le gaz a son compartiment réservé. Électricité : dimensions du tableau 18 de la NF C 14-100 selon la capacité. Courants faibles : dimensions saisies.",
+        "Dimensions rendues : intérieures et finies, isolants et cloisons entre compartiments compris, parois extérieures en plus."]
     };
   }
 
@@ -170,7 +176,7 @@
         description: "Rend un projet complet au format attendu par gaine_technique_calculer : une cage de trois niveaux et onze gaines en VMC hygroréglable B (avis BAHIA solution collective), modèle à recopier.",
         inputSchema: sansEntree, executer: () => exemple() },
       { name: `${P}_calculer`, title: "Dimensionner les gaines techniques", lieu: "partout", lecture: true,
-        description: "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis l'encombrement intérieur minimal, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
+        description: "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis les dimensions intérieures finies par compartiment, les accès et trappes à reporter sur les plans, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
         inputSchema: { type: "object", required: ["projet"], properties: { projet: schema() } }, executer: a => calculer(a && a.projet).resume }
     ];
   }
@@ -183,9 +189,10 @@
         inputSchema: { type: "object", required: ["projet"], properties: { projet: schema() } } },
       { name: `${P}_restaurer`, title: "Restaurer le projet d'avant", lieu: "page", lecture: false,
         description: "Remet dans la page le projet qu'avait remplacé le dernier gaine_technique_charger.", inputSchema: sansEntree },
-      { name: `${P}_note`, title: "Note de calcul", lieu: "page", lecture: true,
-        description: "Produit la note de calcul à la charte B27 (page de garde, hypothèses, typologies, schéma de colonne, résultats par gaine, VMC par colonne, encombrement et plans, contrôles, sources) pour le projet de la page. Option affaire : champs de la page de garde. L'indice ne change qu'à une nouvelle diffusion.",
+      { name: `${P}_note`, title: "Note de calcul ou rapport pour l'architecte", lieu: "page", lecture: true,
+        description: "Produit, à la charte B27, la note de calcul (document note : hypothèses, typologies, schéma de colonne, résultats par gaine, VMC par colonne, encombrement, plans, accès, métré, contrôles, sources) ou le rapport pour l'architecte (document rapport : dimensions intérieures des gaines, compartiments, plans cotés, accès et trappes, schéma de colonne, prescriptions) pour le projet de la page. Option affaire : champs de la page de garde. L'indice ne change qu'à une nouvelle diffusion.",
         inputSchema: { type: "object", properties: {
+          document: { type: "string", enum: ["note", "rapport"], default: "note", description: "note : note de calcul ; rapport : rapport pour l'architecte." },
           affaire: { type: "object", additionalProperties: { type: "string" }, description: "Champs de la page de garde à reprendre." },
           sortie: { type: "string", enum: ["ouvrir", "telecharger", "html", "resume"], default: "ouvrir" } } } }
     ];
@@ -206,9 +213,16 @@
       outils: [...outils().map(publie), ...outilsPage().map(publie)]
     };
   }
+  /* La partie commune ne connaît qu'un document (page.note) : le choix note ou rapport passe par
+     une variable lue au moment où elle le demande. */
   function actionsPage(page) {
-    return C.actionsPage({ page, cle: "projet", disposer: false, completer, resumer: resume, valide: d => !!d && Array.isArray(d.cages),
-      messages: { noteVide: () => ["Rien à mettre dans la note : chargez d'abord un projet dont une gaine reçoit un raccordement."], aucun: "Aucun projet à restaurer." } });
+    let doc = "note";
+    const vue = Object.assign({}, page, { note: () => doc === "rapport" && page.rapport ? page.rapport() : page.note() });
+    const A = C.actionsPage({ page: vue, cle: "projet", disposer: false, completer, resumer: resume, valide: d => !!d && Array.isArray(d.cages),
+      messages: { noteVide: () => ["Rien à mettre dans le document : chargez d'abord un projet dont une gaine reçoit un raccordement."], aucun: "Aucun projet à restaurer." } });
+    const noteCommune = A.note;
+    A.note = (opt = {}) => { doc = opt && opt.document === "rapport" ? "rapport" : "note"; try { return noteCommune(opt); } finally { doc = "note"; } };
+    return A;
   }
   function brancherPage(page) {
     return C.brancherPage({
