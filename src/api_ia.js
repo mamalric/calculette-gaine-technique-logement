@@ -48,7 +48,7 @@
             ep: { type: "object", properties: { dansGaine: { type: "boolean", description: "Les descentes EP passent dans les gaines de logement (sinon elles ne sont pas comptées)." }, zone: { type: "string", enum: ["metropole", "dom"] } } },
             fumees: { type: "object", properties: { dansGaine: { type: "boolean", description: "Conduits de fumée des chaudières individuelles dans les gaines de logement." } } },
             batiment: { type: "object", properties: { famille: { type: "string", enum: ["1", "2", "3A", "3B", "4"] }, hauteurEtage: { type: "number" } } },
-            encombrement: { type: "object", properties: { ecart: { type: "number", description: "mm entre enveloppes de conduits" }, jeu: { type: "number", description: "mm aux parois" }, biseau: { type: "number", description: "mm entre l'axe d'un conduit et le bord de chacun de ses voisins, dans les deux sens : rangement en biseau pour les piquages de part et d'autre (50 par défaut, valeur de l'outil, aucun texte ne la chiffre)" }, isolantVmc: { type: "number", description: "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)" }, profondeurMax: { type: "number" }, largeurMax: { type: "number" } } }
+            encombrement: { type: "object", properties: { ecart: { type: "number", description: "mm entre enveloppes de conduits" }, jeu: { type: "number", description: "mm aux parois" }, biseau: { type: "number", description: "mm entre l'axe d'un conduit et le bord de chacun de ses voisins, dans les deux sens : rangement en biseau pour les piquages de part et d'autre (50 par défaut, valeur de l'outil, aucun texte ne la chiffre)" }, isolantVmc: { type: "number", description: "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)" }, isolantChutes: { type: "number", description: "mm d'isolant phonique ou anti-condensation autour des chutes et de la descente EP, compté dans les dimensions (0 par défaut)" }, profondeurMax: { type: "number" }, largeurMax: { type: "number" } } }
           } },
         typologies: { type: "object", description: "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier) }.",
           additionalProperties: { type: "object", properties: { nom: { type: "string" }, principales: { type: "integer", minimum: 1, maximum: 7 }, pieces: { type: "array", items: { type: "string", enum: pieces } } } } },
@@ -181,7 +181,7 @@
         "Une gaine est une colonne VMC : son coefficient de foisonnement se calcule sur ses propres bouches.",
         "Gaine de logement : VMC et chutes EU et EV ; descente EP et conduit de fumée seulement si hypotheses.ep.dansGaine ou hypotheses.fumees.dansGaine. Colonnes d'eau et de chauffage, gaz, électricité et trappes : hors de l'outil.",
         "Conduits rangés en biseau : chacun décalé de ses voisins en largeur et en profondeur, son axe à encombrement.biseau mm du bord de chaque voisin, pour les piquages de part et d'autre. Positions en mm, origine en bas à gauche, face d'accès en bas.",
-        "Dimensions rendues : intérieures et finies, isolant VMC compris, parois en plus."]
+        "Dimensions rendues : intérieures et finies, isolants compris (VMC, chutes et EP), parois en plus."]
     };
   }
 

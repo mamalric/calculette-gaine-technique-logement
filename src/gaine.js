@@ -55,7 +55,7 @@
       ep: { dansGaine: false, zone: "metropole" },
       fumees: { dansGaine: false },
       batiment: { famille: "3A", hauteurEtage: 2.8 },
-      encombrement: { ecart: E.ecart, jeu: E.jeu, biseau: E.biseau, isolantVmc: E.isolantVmc, profondeurMax: 0, largeurMax: 0 }
+      encombrement: { ecart: E.ecart, jeu: E.jeu, biseau: E.biseau, isolantVmc: E.isolantVmc, isolantChutes: E.isolantChutes, profondeurMax: 0, largeurMax: 0 }
     };
   }
   function typologiesParDefaut() {
@@ -413,7 +413,7 @@
         sections: S[r].map((c, e) => videCompte(c) ? null : { etage: e, appareils: sommeCompte(c) }) };
       if (ch.hors) alertes.push({ niveau: "erreur", texte: `${loc} : chute ${RESEAUX[r].court} au-delà du tableau 7 du NF DTU 60.11 P2` });
       if (H.eu.materiau === "fonte") hypotheses.add(`Fonte : diamètre extérieur pris égal au DN + ${DON.EVACUATION.exterieurFonteMajoration} mm pour l'encombrement (le NF DTU 60.11 P2 ne le donne pas) : à remplacer par la donnée du fabricant.`);
-      conduits.push({ reseau: r, nom: `${RESEAUX[r].court} DN ${tube.dn}`, d: de, isolant: 0 });
+      conduits.push({ reseau: r, nom: `${RESEAUX[r].court} DN ${tube.dn}`, d: de, isolant: num(H.encombrement.isolantChutes, 0) });
     }
 
     // ---- EP : descente (NF DTU 60.11 P3, tableau 3), surface raccordée saisie
@@ -425,7 +425,7 @@
       const tube = di ? P2.MATERIAUX.pvc.tubes.find(t => t.di + 1e-9 >= di && t.dn >= 75) : null;
       R.ep = { surface: sEp, intensite: i, q, di, dn: tube ? tube.dn : null, regle: di ? `NF DTU 60.11 P3, tableau 3 : diamètre intérieur ${di} mm pour ${fmt(P3.qDescente(di), 1)} l/s ; PVC DN ${tube ? tube.dn : "-"} (NF DTU 60.11 P2, tableau 2), DN 75 au moins (NF EN 12056-3 § 6.1.3, repris par la Calculette Eaux pluviales)` : "débit au-delà du tableau 3" };
       if (!di) alertes.push({ niveau: "erreur", texte: `${loc} : descente EP au-delà du tableau 3 du NF DTU 60.11 P3` });
-      if (tube) conduits.push({ reseau: "ep", nom: `EP DN ${tube.dn}`, d: tube.dn, isolant: 0 });
+      if (tube) conduits.push({ reseau: "ep", nom: `EP DN ${tube.dn}`, d: tube.dn, isolant: num(H.encombrement.isolantChutes, 0) });
     }
 
     // ---- conduit de fumée (chaudières individuelles) : diamètre extérieur saisi
@@ -524,7 +524,7 @@
     hyp.add(`Fuites du réseau VMC : ${fmt((DON.VMC.fuites[H.vmc.fuites] || 0.12) * 100)} % du débit foisonné de chaque bouche (NF DTU 68.3 P1-1-2 § 5.1.5.1 ; CPT 3827_V1 § 3.3.4.1).`);
     hyp.add("Colonnes VMC : foisonnement colonne par colonne, une gaine étant une colonne ; une gaine dévoyée garde son propre coefficient k (CPT 3827_V1 § 3.3.3.1.3).");
     const E = H.encombrement;
-    hyp.add(`Encombrement : dimensions intérieures finies, isolant VMC compris (${fmt(num(E.isolantVmc, 0))} mm ; aucun texte ne l'impose dans une gaine en volume chauffé, le NF DTU 68.3 P1-1-2 § 7.6.2.1 ne l'impose que hors volume chauffé, en maison individuelle). Écart de ${fmt(num(E.ecart, 20))} mm entre conduits et jeu de ${fmt(num(E.jeu, 20))} mm aux parois : valeurs de l'outil sans texte, à confirmer.`);
+    hyp.add(`Encombrement : dimensions intérieures finies, isolants compris : VMC ${fmt(num(E.isolantVmc, 0))} mm (aucun texte ne l'impose dans une gaine en volume chauffé, le NF DTU 68.3 P1-1-2 § 7.6.2.1 ne l'impose que hors volume chauffé, en maison individuelle), chutes et descente EP ${fmt(num(E.isolantChutes, 0))} mm (selon l'isolant prescrit). Écart de ${fmt(num(E.ecart, 20))} mm entre conduits et jeu de ${fmt(num(E.jeu, 20))} mm aux parois : valeurs de l'outil sans texte, à confirmer.`);
     hyp.add(`Rangement en biseau : chaque conduit est décalé de ses voisins en largeur et en profondeur, son axe passant à ${fmt(num(E.biseau, 50))} mm au moins du bord de chaque voisin, pour que ses piquages partent de part et d'autre (et devant) sans buter sur la colonne d'un autre réseau. Aucun texte lu ne chiffre cette place : valeur de l'outil, à confirmer.`);
     hyp.add(H.ep.dansGaine ? "Descentes EP dans les gaines : surface de toiture saisie par gaine, NF DTU 60.11 P3." : "Descentes EP hors des gaines de logement (façade ou autre gaine) : non comptées.");
     hyp.add(H.fumees.dansGaine ? "Conduits de fumée des chaudières individuelles dans les gaines : diamètre extérieur saisi par gaine." : "Pas de conduit de fumée dans les gaines (production collective ou sans combustion).");

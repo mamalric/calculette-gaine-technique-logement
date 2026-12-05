@@ -338,6 +338,10 @@
             "type": "number",
             "description": "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)"
            },
+           "isolantChutes": {
+            "type": "number",
+            "description": "mm d'isolant phonique ou anti-condensation autour des chutes et de la descente EP, compté dans les dimensions (0 par défaut)"
+           },
            "profondeurMax": {
             "type": "number"
            },
@@ -673,6 +677,10 @@
            "isolantVmc": {
             "type": "number",
             "description": "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)"
+           },
+           "isolantChutes": {
+            "type": "number",
+            "description": "mm d'isolant phonique ou anti-condensation autour des chutes et de la descente EP, compté dans les dimensions (0 par défaut)"
            },
            "profondeurMax": {
             "type": "number"

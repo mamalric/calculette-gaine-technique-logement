@@ -99,9 +99,10 @@
      chaque conduit passe à "biseau" mm au moins du bord de ses voisins. Isolant VMC : aucun texte ne
      l'impose sur un collecteur vertical en volume chauffé (le NF DTU 68.3 P1-1-2 § 7.6.2.1 ne
      l'impose que hors volume chauffé, en maison individuelle) ; il est pris par défaut pour que la
-     place donnée à l'architecte soit définitive. */
+     place donnée à l'architecte soit définitive. Isolant des chutes et de la descente EP (phonique
+     ou anti-condensation) : 0 par défaut, à saisir selon l'isolant prescrit. */
   D.ENCOMBREMENT = {
-    defauts: { ecart: 20, jeu: 20, biseau: 50, isolantVmc: 25 },
+    defauts: { ecart: 20, jeu: 20, biseau: 50, isolantVmc: 25, isolantChutes: 0 },
     source: "valeur par défaut de l'outil, aucun texte trouvé : à confirmer par l'équipe"
   };
 

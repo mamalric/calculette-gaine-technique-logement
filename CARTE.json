@@ -141,7 +141,7 @@
    "etat": "fait",
    "titre": "Mode réunion",
    "texte": [
-    "une gaine type en quelques clics : étages, pièces raccordées par étage, VMC ; dimensions, plan, gaine proposée contrôlée"
+    "une gaine type en quelques clics : étages, pièces par étage, VMC, biseau et isolants ; dimensions, plan, gaine proposée contrôlée"
    ],
    "note": ""
   },
@@ -232,9 +232,9 @@
    "etat": "en_cours",
    "titre": "Encombrement de la gaine",
    "texte": [
-    "conduits rangés en biseau, chaque axe libre pour les piquages de part et d'autre ; dimensions intérieures finies, isolant VMC compris ; profondeur ou largeur maximale"
+    "conduits rangés en biseau, chaque axe libre pour les piquages de part et d'autre ; dimensions intérieures finies, isolants VMC et chutes compris ; profondeur ou largeur maximale"
    ],
-   "note": "jeu en biseau (50 mm), écart, jeux et isolant à confirmer"
+   "note": "jeu en biseau (50 mm), écart, jeux et isolants à confirmer"
   },
   {
    "id": "c7",

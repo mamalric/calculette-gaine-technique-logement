@@ -41,6 +41,8 @@ table.grille-gt tfoot th,table.grille-gt tfoot td{background:var(--papier-2);fon
 .guide-gt button.actif>b{background:var(--primaire);color:var(--sur-primaire)}
 .intitule-gt{display:block;font-size:12.5px;font-weight:600;color:var(--encre-2);margin:12px 0 6px}
 .actions-gt{display:flex;gap:6px;flex:none}
+.grid3-gt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.grid3-gt{grid-template-columns:1fr}}
 #reunionResultat .carte-plan{margin:10px 0}
 #reunionResultat .carte-plan svg{display:block;margin:0 auto}
 #reunionResultat .chiffres{margin-bottom:6px}

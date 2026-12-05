@@ -70,8 +70,8 @@
     p.push(`<line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 + ph}" stroke="${encre}" stroke-width=".8"/><line x1="${cx - 4}" y1="${y0}" x2="${cx + 4}" y2="${y0}" stroke="${encre}"/><line x1="${cx - 4}" y1="${y0 + ph}" x2="${cx + 4}" y2="${y0 + ph}" stroke="${encre}"/>`);
     p.push(`<text x="${cx - 4}" y="${y0 + ph / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="${encre}" transform="rotate(-90 ${cx - 4} ${y0 + ph / 2})">${fmt(E.p)}</text>`);
     // légende courte
-    const iso = E.positions.some(c => c.isolant > 0);
-    p.push(`<text x="${W / 2}" y="${H - 5}" text-anchor="middle" font-size="8.5" fill="${encre}" opacity=".75">mm intérieurs finis${iso ? ", isolant compris" : ""} ; tirets : axes des piquages</text>`);
+    const iso = E.positions.filter(c => c.isolant > 0).length;
+    p.push(`<text x="${W / 2}" y="${H - 5}" text-anchor="middle" font-size="8.5" fill="${encre}" opacity=".75">mm intérieurs finis${iso > 1 ? ", isolants compris" : iso ? ", isolant compris" : ""} ; tirets : axes des piquages</text>`);
     p.push("</svg>");
     return p.join("");
   }

@@ -68,9 +68,10 @@
       ${champ("encombrement.jeu", "Jeu aux parois", "nombre", { unite: "mm", aide: "ecart" })}
       ${champ("encombrement.biseau", "Jeu en biseau (piquages)", "nombre", { unite: "mm", aide: "biseau" })}
       ${champ("encombrement.isolantVmc", "Isolant VMC", "nombre", { unite: "mm", aide: "isolantVmc" })}
+      ${champ("encombrement.isolantChutes", "Isolant des chutes et de l'EP", "nombre", { unite: "mm", aide: "isolantChutes" })}
       ${champ("encombrement.profondeurMax", "Profondeur maximale", "nombre", { unite: "mm" })}
       ${champ("encombrement.largeurMax", "Largeur maximale", "nombre", { unite: "mm" })}
-    </div><p class="hint">Les dimensions données sont intérieures et finies, isolant compris. Écart, jeux et isolant sont des valeurs de l'outil sans texte trouvé, à confirmer par l'équipe. Profondeur et largeur maximales : 0 pour ne rien imposer.</p>`;
+    </div><p class="hint">Les dimensions données sont intérieures et finies, isolant compris. Écart, jeux, jeu en biseau et isolants sont des valeurs de l'outil sans texte trouvé, à confirmer par l'équipe ; ils se règlent aussi dans l'onglet Réunion. Profondeur et largeur maximales : 0 pour ne rien imposer.</p>`;
     for (const id of ["hypVmc", "hypEvac", "hypBat"]) { CHARTE.poserAides($(id)); }
   }
   document.addEventListener("change", ev => {
@@ -82,7 +83,7 @@
     ecrire(chemin, v);
     if (chemin === "vmc.avis") { ecrire("vmc.systemeAvis", Math.max(0, (((G.avisTechniques().liste || []).find(x => x.fichier === v) || {}).systemes || []).findIndex(s => s.type === "hygroB"))); projet.hypotheses.vmc.lignes = {}; }
     if (chemin === "vmc.systemeAvis") projet.hypotheses.vmc.lignes = {};
-    if (/^(vmc\.|ep\.dansGaine|fumees\.dansGaine)/.test(chemin)) { rendreHypotheses(); rendreTypologies(); }
+    if (/^(vmc\.|ep\.dansGaine|fumees\.dansGaine|encombrement\.)/.test(chemin)) { rendreHypotheses(); rendreTypologies(); }
     recalculer();
   });
 
@@ -593,7 +594,7 @@
     const fam = (DON.FAMILLES[H.batiment.famille] || {}).nom;
     n.puces([
       `Conduits rangés en biseau : chacun décalé de ses voisins en largeur et en profondeur, son axe à ${fmt(E.biseau)} mm au moins du bord de chaque voisin, pour que ses piquages partent de part et d'autre ; ${fmt(E.ecart)} mm entre conduits, ${fmt(E.jeu)} mm aux parois. Valeurs de l'outil, aucun texte ne les fixe.`,
-      `Isolant du conduit VMC compté dans les dimensions : ${fmt(E.isolantVmc)} mm.`,
+      `Isolants comptés dans les dimensions : conduit VMC ${fmt(E.isolantVmc)} mm, chutes et descente EP ${fmt(Number(E.isolantChutes) || 0)} mm.`,
       H.ep.dansGaine ? "Descentes EP dans les gaines de logement." : "Descentes EP hors des gaines de logement.",
       H.fumees.dansGaine ? "Conduits de fumée des chaudières individuelles dans les gaines de logement." : "Pas de conduit de fumée dans les gaines de logement.",
       "Colonnes d'eau froide, d'eau chaude et de chauffage, gaz et électricité : en gaine palière, hors de cette note.",
@@ -654,6 +655,7 @@
     cellier: ["Cellier", "<p>L'arrêté de 1982 ne fixe pas de débit pour un cellier : débit à saisir.</p>"],
     ecart: ["Écart et jeu", "<p>Aucun texte trouvé ne fixe l'écart entre les conduits d'une gaine ni le jeu aux parois : valeurs par défaut de l'outil, à confirmer par l'équipe. Les conduits de VMC ne doivent pas toucher les autres conduits (NF DTU 68.3 P1-1-2 § 7.4.5.1).</p>"],
     biseau: ["Jeu en biseau", "<p>Les conduits sont rangés en biseau : chacun décalé de ses voisins en largeur et en profondeur, pour que ses piquages partent à droite et à gauche sans buter sur la colonne d'un autre réseau. Le jeu en biseau est la place laissée entre l'axe d'un conduit, là où partent ses piquages, et le bord de chacun de ses voisins.</p><p>50 mm par défaut : un piquage DN 50 passe avec 25 mm de jeu ; il faut 75 mm pour qu'un piquage DN 100 garde le même jeu. Aucun texte lu ne chiffre cette place : valeur de l'outil, à confirmer. Plus ce jeu est grand, plus la gaine grandit, dans les deux sens.</p>"],
+    isolantChutes: ["Isolant des chutes et de l'EP", "<p>Épaisseur d'isolant (phonique ou anti-condensation) ajoutée de chaque côté des chutes EU et EV et de la descente EP, comptée dans les dimensions et hachurée sur les plans. 0 par défaut : à saisir selon l'isolant prescrit au projet.</p>"],
     isolantVmc: ["Isolant VMC", "<p>Aucun texte n'impose d'isoler le collecteur VMC dans une gaine en volume chauffé : le NF DTU 68.3 P1-1-2 (§ 7.6.2.1) ne l'impose que hors volume chauffé, en maison individuelle. L'outil le compte par défaut (25 mm) pour que la place donnée à l'architecte soit définitive ; 0 si le projet ne l'isole pas.</p>"],
     ep: ["Eaux pluviales", "<p>Surface de toiture raccordée à la descente qui passe dans cette gaine : débit = intensité × surface, diamètre par le tableau 3 du NF DTU 60.11 P3. Seulement si les descentes EP passent dans les gaines de logement (hypothèses du projet).</p>"],
     fumees: ["Conduit de fumée", "<p>Diamètre extérieur du conduit d'évacuation des produits de combustion des chaudières individuelles, donné par le fabricant ou le lot chauffage. Seulement si les conduits de fumée passent dans les gaines de logement (hypothèses du projet).</p>"],
@@ -675,7 +677,7 @@
   }
   function phraseReunion(g) {
     const E = g.encombrement;
-    return `Gaine de ${fmt(E.l)} × ${fmt(E.p)} mm intérieurs finis (${g.conduits.map(c => c.nom).join(", ")}), conduits en biseau avec la place de leurs piquages, isolant VMC compris.`;
+    return `Gaine de ${fmt(E.l)} × ${fmt(E.p)} mm intérieurs finis (${g.conduits.map(c => c.nom).join(", ")}), conduits en biseau avec la place de leurs piquages, isolants compris.`;
   }
   function rendreReunion() {
     if (!$("reunionSaisie")) return;
@@ -703,7 +705,13 @@
         ${H.fumees.dansGaine ? `<div class="fld"><label for="rFum" data-aide="fumees">Fumées, Ø extérieur</label><div class="ligne"><input type="number" id="rFum" min="0" step="1" data-r="fumees" value="${esc(R.fumees || "")}"><span class="unite">mm</span></div></div>` : ""}
         <div class="fld pleine"><label for="rPropL" data-aide="proposee">Gaine proposée par l'architecte (largeur × profondeur)</label><div class="ligne"><input type="number" id="rPropL" min="0" step="10" data-rp="l" value="${esc(prop.l || "")}"><span class="unite">×</span><input type="number" min="0" step="10" data-rp="p" value="${esc(prop.p || "")}" aria-label="Profondeur proposée"><span class="unite">mm</span></div></div>
       </div>
-      <p class="hint">Mêmes logements et pièces à chaque étage. Hypothèses du projet (onglet Projet) : VMC ${H.vmc.systeme === "avis" ? "hygroréglable" : "autoréglable"}, chutes en ${H.eu.materiau === "fonte" ? "fonte" : "PVC"}, isolant VMC ${fmt(Number(H.encombrement.isolantVmc) || 0)} mm, jeu en biseau ${fmt(Number(H.encombrement.biseau) || 0)} mm${H.ep.dansGaine ? ", descente EP dans la gaine" : ""}${H.fumees.dansGaine ? ", conduit de fumée dans la gaine" : ""}.</p>`;
+      <span class="intitule-gt">Réglages de la gaine</span>
+      <div class="grid3-gt">
+        <div class="fld"><label for="rBiseau" data-aide="biseau">Jeu en biseau</label><div class="ligne"><input type="number" id="rBiseau" min="0" step="5" data-h="encombrement.biseau" value="${esc(H.encombrement.biseau)}"><span class="unite">mm</span></div></div>
+        <div class="fld"><label for="rIsoVmc" data-aide="isolantVmc">Isolant VMC</label><div class="ligne"><input type="number" id="rIsoVmc" min="0" step="5" data-h="encombrement.isolantVmc" value="${esc(H.encombrement.isolantVmc)}"><span class="unite">mm</span></div></div>
+        <div class="fld"><label for="rIsoCh" data-aide="isolantChutes">Isolant des chutes</label><div class="ligne"><input type="number" id="rIsoCh" min="0" step="5" data-h="encombrement.isolantChutes" value="${esc(H.encombrement.isolantChutes)}"><span class="unite">mm</span></div></div>
+      </div>
+      <p class="hint">Mêmes logements et pièces à chaque étage. Réglages et hypothèses communs au projet (onglet Projet) : VMC ${H.vmc.systeme === "avis" ? "hygroréglable" : "autoréglable"}, chutes en ${H.eu.materiau === "fonte" ? "fonte" : "PVC"}${H.ep.dansGaine ? ", descente EP dans la gaine" : ""}${H.fumees.dansGaine ? ", conduit de fumée dans la gaine" : ""}.</p>`;
     CHARTE.poserIcones($("reunionSaisie")); CHARTE.poserAides($("reunionSaisie"));
     const g = resReunion && resReunion.gaine;
     if (!g || !g.encombrement) { $("reunionResultat").innerHTML = `<p class="vide">Choisissez au moins une pièce humide raccordée à la gaine.</p>`; return; }

@@ -19,7 +19,7 @@ verifier(JSON.stringify(DON.ARRETE_1982.art4.cuisineMin) === "[20,30,45,45,45,45
 verifier(DON.VMC.fuites.neuf === 0.12 && DON.VMC.fuites.joints === 0.05, "taux de fuite 12 % et 5 %");
 verifier(G.kFoisonnement(3) === 1 && G.kFoisonnement(4) === 0.8 && G.kFoisonnement(5) === 0.6 && G.kFoisonnement(6) === 0.5 && G.kFoisonnement(40) === 0.5, "coefficient k du P1-1-1 § 5.1.8");
 verifier(G.diametreVmc(450).d === 200 && G.diametreVmc(451).d === 250 && G.diametreVmc(45).d === 80 && G.diametreVmc(46).d === 125, "tableau 1 du P1-1-2, partie verticale");
-verifier(JSON.stringify(DON.ENCOMBREMENT.defauts) === '{"ecart":20,"jeu":20,"biseau":50,"isolantVmc":25}', "encombrement : écart, jeu, biseau et isolant VMC par défaut");
+verifier(JSON.stringify(DON.ENCOMBREMENT.defauts) === '{"ecart":20,"jeu":20,"biseau":50,"isolantVmc":25,"isolantChutes":0}', "encombrement : écart, jeu, biseau et isolants par défaut");
 verifier(!DON.TRAPPE && !DON.ELEC && !DON.ACCES && Object.keys(G.RESEAUX).join(",") === "vmc,eu,ev,ep,fumees", "version 3 : ni trappes, ni électricité, ni colonnes");
 
 /* ---------- avis techniques : chaque système de chaque avis donne une ligne et des bouches */
@@ -130,6 +130,11 @@ for (const at of AT.liste) {
   const serre = G.encombrement(ga.conduits, Object.assign({}, p.hypotheses.encombrement, { biseau: 20 }));
   verifier(serre.surface < E.surface, `biseau de 20 mm : gaine plus petite (${serre.l} x ${serre.p} au lieu de ${E.l} x ${E.p})`);
   verifier(G.encombrement(ga.conduits, Object.assign({}, p.hypotheses.encombrement, { profondeurMax: 200 })).horsLimites, "profondeur maximale impossible : signalée");
+  // isolants réglables : chutes et EP isolés de 20 mm, VMC sans isolant
+  const pi = JSON.parse(JSON.stringify(p)); pi.hypotheses.encombrement.isolantChutes = 20; pi.hypotheses.encombrement.isolantVmc = 0;
+  const gai = G.calculer(pi).cages[0].gaines.find(g => g.id === "ga"), Ei = gai.encombrement;
+  verifier(["eu", "ev", "ep"].every(k => { const x = Ei.positions.find(q => q.reseau === k); return x.isolant === 20 && x.w === x.d + 40; }) && Ei.positions.find(q => q.reseau === "vmc").w === Ei.positions.find(q => q.reseau === "vmc").d, "isolant des chutes et de l'EP de 20 mm compté, VMC sans isolant");
+  verifier(gai.reseaux.vmc && Ei.positions.every(x => x.reseau === "fumees" ? x.isolant === 0 : true), "conduit de fumée sans isolant ajouté");
   // boucle de dévoiements refusée
   const boucle = JSON.parse(JSON.stringify(p));
   boucle.cages[0].gaines[0].devoiement = { vers: "gb", etage: 1 };
