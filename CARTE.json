@@ -1,0 +1,589 @@
+{
+ "format": "carte-projet 1",
+ "titre": "Calculette Gaine technique logement : le parcours de l'utilisateur",
+ "sous_titre": [
+  "Version 1, validée le 2026-12-04",
+  "D'après la reformulation validée par Marius le 2026-12-04, ses réponses du même jour et l'Excel actuel (version 3.06 de 2011)."
+ ],
+ "legende": {
+  "x": 1080.0,
+  "y": 20.0,
+  "l": 700.0,
+  "h": 100.0
+ },
+ "zones": [
+  {
+   "id": "z1",
+   "titre": "Saisie : la cage, dans l'esprit de la grille Excel",
+   "x": 40.0,
+   "y": 140.0,
+   "l": 1740.0,
+   "h": 300.0
+  },
+  {
+   "id": "z2",
+   "titre": "Calcul de chaque gaine",
+   "x": 40.0,
+   "y": 480.0,
+   "l": 1740.0,
+   "h": 420.0
+  },
+  {
+   "id": "z3",
+   "titre": "Ce que l'outil rend",
+   "x": 40.0,
+   "y": 940.0,
+   "l": 1740.0,
+   "h": 180.0
+  },
+  {
+   "id": "zp",
+   "titre": "Mis de côté pour l'instant",
+   "x": 40.0,
+   "y": 1160.0,
+   "l": 880.0,
+   "h": 200.0
+  },
+  {
+   "id": "zq",
+   "titre": "Décisions du 2026-12-04",
+   "x": 960.0,
+   "y": 1160.0,
+   "l": 820.0,
+   "h": 200.0
+  }
+ ],
+ "tuiles": [
+  {
+   "id": "e0",
+   "x": 80.0,
+   "y": 200.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "hors_app",
+   "titre": "Plans de l'architecte",
+   "texte": [
+    "étages, logements, pièces humides, position des gaines"
+   ],
+   "note": ""
+  },
+  {
+   "id": "e1",
+   "x": 380.0,
+   "y": 200.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Projet et hypothèses",
+   "texte": [
+    "affaire, cages, famille d'habitation, type de VMC, avis technique des bouches"
+   ],
+   "note": ""
+  },
+  {
+   "id": "e2",
+   "x": 680.0,
+   "y": 200.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Logements et pièces",
+   "texte": [
+    "studio à T6 ; cuisine, SdB, WC, SdB+WC, cellier... ; bouche de chaque pièce"
+   ],
+   "note": ""
+  },
+  {
+   "id": "e4",
+   "x": 980.0,
+   "y": 200.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Réseaux de chaque gaine",
+   "texte": [
+    "VMC, EU, EV, EP, EF, ECS, bouclage, chauffage, gaz ; fumées, électricité, courants faibles en encombrement"
+   ],
+   "note": ""
+  },
+  {
+   "id": "e5",
+   "x": 1280.0,
+   "y": 200.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Dévoiements",
+   "texte": [
+    "gaine reportée sur une autre, en chaîne, chaque réseau dans son sens : chutes vers le bas, VMC vers le haut"
+   ],
+   "note": ""
+  },
+  {
+   "id": "e3",
+   "x": 680.0,
+   "y": 320.0,
+   "l": 840.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Grille étages × gaines",
+   "texte": [
+    "comme l'Excel, en mieux : menus, copie d'un étage, étages, gaines et cages en nombre libre, gaines bis, aperçu de la colonne"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c1",
+   "x": 80.0,
+   "y": 540.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Débits VMC",
+   "texte": [
+    "autoréglable : arrêté du 24 mars 1982 ; hygro : avis technique choisi (art. 4) ; débits maxi et mini"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c0",
+   "x": 80.0,
+   "y": 660.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Base des avis techniques",
+   "texte": [
+    "12 avis de VMC hygro collective en cours (Aldes, Atlantic, Anjos...), 39 systèmes, points douteux listés"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c2",
+   "x": 380.0,
+   "y": 540.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Foisonnement et fuites",
+   "texte": [
+    "NF DTU 68.3 P1-1-1 § 5.1.8 et 5.1.9, CPT 3827_V1 § 3.3, colonne par colonne"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c3",
+   "x": 680.0,
+   "y": 540.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Conduit VMC",
+   "texte": [
+    "section par le tableau 1 du NF DTU 68.3 P1-1-2, au lieu des seuils figés de l'Excel"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c4",
+   "x": 680.0,
+   "y": 660.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Chutes EU, EV et EP",
+   "texte": [
+    "NF DTU 60.11 P2 et P3, moteurs des Calculettes Eau usée et Eaux pluviales"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c8",
+   "x": 680.0,
+   "y": 780.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Colonnes EF, ECS, chauffage, gaz",
+   "texte": [
+    "moteurs des Calculettes Eau froide et Chauffage, méthode de la Calculette ECS ; gaz saisi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "c5",
+   "x": 980.0,
+   "y": 540.0,
+   "l": 240.0,
+   "h": 320.0,
+   "etat": "fait",
+   "titre": "Encombrement de la gaine",
+   "texte": [
+    "section intérieure minimale à partir de tout ce qu'elle contient : diamètres, isolants, écarts, fixations, accès, trappes"
+   ],
+   "note": "écarts et isolants à confirmer ; 30 mm autour du gaz"
+  },
+  {
+   "id": "c6",
+   "x": 1280.0,
+   "y": 540.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Contrôles et alertes",
+   "texte": [
+    "trappe au pied (NF DTU 68.3 P1-1-2 § 7.4.5.1), parois, trappes, recoupement (arrêté du 31/01/1986)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s0",
+   "x": 80.0,
+   "y": 1000.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "hors_app",
+   "titre": "Hub B27",
+   "texte": [
+    "nouvelle tuile vers le site publié, sur l'accord de Marius"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s1",
+   "x": 380.0,
+   "y": 1000.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Pilotage par une IA",
+   "texte": [
+    "convention b27-outil 1 : window.B27, WebMCP, llms.txt, serveur MCP"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s4",
+   "x": 680.0,
+   "y": 1000.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Métré",
+   "texte": [
+    "conduits, chutes et colonnes par diamètre et par cage, pour le DPGF"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s2",
+   "x": 980.0,
+   "y": 1000.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Tableau et schéma de colonne",
+   "texte": [
+    "par gaine : débits, diamètres, réseaux, section minimale ; remplace la feuille Résultats"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s3",
+   "x": 1280.0,
+   "y": 1000.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "fait",
+   "titre": "Plan de la gaine",
+   "texte": [
+    "dessin en plan de chaque gaine, cotes intérieures, conduits placés"
+   ],
+   "note": ""
+  },
+  {
+   "id": "s5",
+   "x": 1540.0,
+   "y": 1000.0,
+   "l": 230.0,
+   "h": 80.0,
+   "etat": "en_cours",
+   "titre": "Note de calcul",
+   "texte": [
+    "charte B27, grille, schéma, plans des gaines, métré, sources, PDF"
+   ],
+   "note": "ouverture et PDF à vérifier"
+  },
+  {
+   "id": "p1",
+   "x": 80.0,
+   "y": 1220.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "de_cote",
+   "titre": "Import des plans",
+   "texte": [
+    "remplir la grille depuis un DWG ou une maquette"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p2",
+   "x": 380.0,
+   "y": 1220.0,
+   "l": 240.0,
+   "h": 80.0,
+   "etat": "de_cote",
+   "titre": "Plans DWG des gaines",
+   "texte": [
+    "export des plans de gaines vers les plans de l'affaire"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p3",
+   "x": 680.0,
+   "y": 1220.0,
+   "l": 220.0,
+   "h": 80.0,
+   "etat": "de_cote",
+   "titre": "Caisson VMC",
+   "texte": [
+    "pression et dépression : Calculette Gaines de ventilation"
+   ],
+   "note": ""
+  }
+ ],
+ "textes": [
+  {
+   "id": "n1",
+   "x": 70.0,
+   "y": 790.0,
+   "l": 570.0,
+   "h": 60.0,
+   "lignes": [
+    "Aujourd'hui, l'Excel : somme des débits sans foisonnement ni fuites, diamètre par seuils (450 mm au plus), chutes seulement cochées, 10 étages et 26 gaines au plus."
+   ],
+   "italique": true
+  },
+  {
+   "id": "q1",
+   "x": 985.0,
+   "y": 1205.0,
+   "l": 770.0,
+   "h": 150.0,
+   "lignes": [
+    "Décidé : tous les réseaux qui peuvent concerner un logement ; encombrement et plan de la gaine dès la version 1 ; tous les types de bouches et tous les avis techniques hygro au choix ; saisie dans l'esprit de la grille Excel, en mieux.",
+    "Retenu par défaut au lancement du code (questions restées ouvertes) :",
+    "1. Électricité, courants faibles, fumées : encombrement saisi.",
+    "2. Écarts entre conduits et accès : valeurs par défaut modifiables, sans texte, à confirmer par l'équipe.",
+    "3. Avis techniques relevés au fil de l'eau, Aldes et Atlantic d'abord.",
+    "4. Exemple de contrôle : la cage A de l'affaire saisie dans l'Excel, recalculée à côté de l'Excel.",
+    "Validé par Marius le 2026-12-05 : un dévoiement suit le sens de chaque réseau (gaine au-dessus : chutes et colonnes ; au-dessous : VMC).",
+    "Carte et id validés par Marius le 2026-12-04."
+   ],
+   "italique": false
+  }
+ ],
+ "liens": [
+  {
+   "de": "e0",
+   "vers": "e1",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e1",
+   "vers": "e2",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e2",
+   "vers": "e4",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e4",
+   "vers": "e5",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e3",
+   "vers": "e2",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e3",
+   "vers": "e4",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e3",
+   "vers": "e5",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "e0",
+   "vers": "e3",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     200.0,
+     360.0
+    ]
+   ]
+  },
+  {
+   "de": "e3",
+   "vers": "c1",
+   "libelle": "grille saisie",
+   "pointille": false,
+   "points": [
+    [
+     1100.0,
+     460.0
+    ],
+    [
+     290.0,
+     460.0
+    ]
+   ]
+  },
+  {
+   "de": "c0",
+   "vers": "c1",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c1",
+   "vers": "c2",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c2",
+   "vers": "c3",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c3",
+   "vers": "c5",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     950.0,
+     580.0
+    ]
+   ]
+  },
+  {
+   "de": "c4",
+   "vers": "c5",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c8",
+   "vers": "c5",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     950.0,
+     820.0
+    ]
+   ]
+  },
+  {
+   "de": "c5",
+   "vers": "c6",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     1250.0,
+     580.0
+    ]
+   ]
+  },
+  {
+   "de": "c5",
+   "vers": "s2",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "c5",
+   "vers": "s3",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     1400.0,
+     820.0
+    ]
+   ]
+  },
+  {
+   "de": "c6",
+   "vers": "s5",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     1655.0,
+     580.0
+    ]
+   ]
+  },
+  {
+   "de": "s2",
+   "vers": "s4",
+   "libelle": "",
+   "pointille": false,
+   "points": []
+  },
+  {
+   "de": "s1",
+   "vers": "s5",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     500.0,
+     1110.0
+    ],
+    [
+     1655.0,
+     1110.0
+    ]
+   ]
+  }
+ ],
+ "titre_pos": [
+  40.0,
+  25.0
+ ]
+}

@@ -1,0 +1,38 @@
+/* Calculette Gaine technique logement : compléments propres à cet outil (grille étages × gaines,
+   puces, plans). La charte commune est dans src/style.css, à ne pas modifier ici. */
+.grille-defile{max-height:70vh;overflow:auto}
+table.grille-gt{border-collapse:separate;border-spacing:0;min-width:100%}
+table.grille-gt th,table.grille-gt td{border-bottom:1px solid var(--ligne);border-right:1px solid var(--ligne-2);padding:6px 8px;vertical-align:top}
+table.grille-gt thead th{position:sticky;top:0;background:var(--papier-2);z-index:2;font-size:12.5px;white-space:nowrap}
+table.grille-gt thead th small{display:block;font-weight:400;color:var(--discret);font-size:11px}
+table.grille-gt th.etage{position:sticky;left:0;background:var(--papier-2);z-index:1;white-space:nowrap}
+table.grille-gt th.etage input{width:64px;font-weight:700;padding:3px 6px}
+table.grille-gt th.etage .bouton-icone{vertical-align:middle;margin-left:2px}
+table.grille-gt .tete-gaine{cursor:pointer;min-width:104px}
+table.grille-gt .tete-gaine,table.grille-gt .case-gt,table.grille-gt tfoot td{text-align:center}
+table.grille-gt .tete-gaine:hover,table.grille-gt .case-gt:hover{background:var(--primaire-fond)}
+table.grille-gt .tete-gaine.choisi,table.grille-gt .case-gt.choisi{background:var(--primaire-fond);box-shadow:inset 0 0 0 2px var(--primaire)}
+table.grille-gt .case-gt{cursor:pointer;min-width:104px;height:44px}
+table.grille-gt .case-gt.vide-gt{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--papier-2) 6px 7px)}
+table.grille-gt tfoot th,table.grille-gt tfoot td{background:var(--papier-2);font-size:11.5px;color:var(--encre-2)}
+.puce-case{display:inline-flex;align-items:center;gap:3px;background:var(--papier-3);border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;font-size:11.5px;white-space:nowrap}
+.puce-case.alim{background:var(--froid-fond);color:var(--froid)}
+.puces-gt{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.puce-choix{border:1px solid var(--ligne);background:var(--papier);color:var(--encre-2);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer}
+.puce-choix[aria-pressed="true"]{background:var(--primaire);border-color:var(--primaire);color:var(--sur-primaire)}
+.saisie-gt input[type=text]{min-width:110px}
+.actions-case{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rc-bloc{border:1px solid var(--ligne);border-radius:var(--rayon-s);padding:10px;margin-bottom:8px;background:var(--papier-2)}
+.rc-bloc .intitule{display:block;font-size:12.5px;color:var(--encre-2);margin-top:8px}
+#panneauGT table.res th,#panneauGT table.res td{padding:4px 6px;font-size:12px}
+#panneauGT table.res th,table.grille-gt thead th small{text-transform:none;letter-spacing:0}
+#panneauGT .plan-gt svg{max-width:100%;height:auto}
+.sep-gt{width:1px;height:22px;background:var(--ligne);margin:0 4px}
+.plan-gt{margin-top:8px;color:var(--encre)}
+.plans-gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.carte-plan{margin:0;border:1px solid var(--ligne);border-radius:var(--rayon-s);padding:8px;background:var(--papier);color:var(--encre)}
+.carte-plan figcaption{font-size:11.5px;color:var(--discret);margin-top:4px}
+.schema-gt{overflow-x:auto;color:var(--encre)}
+#detailVmc details{border-bottom:1px solid var(--ligne);padding:6px 0}
+#detailVmc summary{cursor:pointer;font-weight:600}
+@media print{.grille-defile{max-height:none}}

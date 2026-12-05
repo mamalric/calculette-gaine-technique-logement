@@ -1,0 +1,1376 @@
+{
+  "fichier": "ATec-14.5-24-2321-V1-VTI-VENTILECO-GAZ-EVO-HYGRO_2025_VFGF-1",
+  "reference": "14.5/24-2321_V1",
+  "procede": "VENTILECO GAZ EVO HYGRO",
+  "titulaire": "VTI",
+  "validite": {
+    "du": "2025-03-19",
+    "au": "2027-07-31"
+  },
+  "domaine": "Bâtiments d'habitation collective existants (hors IGH) équipés de conduits de fumée et/ou de ventilation naturelle de type shunt ou Alsace, pour des travaux ne relevant pas de l'arrêté du 24 mars 1982, tous les logements de la colonne étant munis d'un appareil à gaz raccordé B11AS, B11BS, B13AS ou B13BS (§ 1.1.2.1) ; ventilation naturelle et hybride, pas une VMC.",
+  "collectif": true,
+  "methode": "§ 2.3.2.1.1 (page 22) : dimensionnement réalisé systématiquement par VTI, par abaques (§ 2.3.2.6.1) ou par logiciel interne (§ 2.3.2.6.2) ; pas de renvoi au CPT VMC Hygro. § 2.3.2.6.2.4 (pages 26 et 27) : Qmin par bouche sous 5 Pa (Tableau 10), Qdf = k·QMf + (1-k)·Qmf avec Qmf et QMf par type de bouche (Tableau 11) et k selon N (Tableau 12) ; fuites au § 2.3.2.6.2.3 ; conduits de fumée au § 2.3.2.6.2.5.1.",
+  "systemes": [
+    {
+      "nom": "VENTILECO GAZ EVO HYGRO, appareil à gaz en cuisine, coupe-tirage à plus de 1,80 m du sol",
+      "type": "autre",
+      "tableau_min": "Tableau 10, page 26 (Qmin par type de bouche), appliqué aux bouches du Tableau 14, page 37",
+      "tableau_max": "Tableau 11, page 26 (Qmf et QMf par type de bouche), appliqué aux bouches du Tableau 14, page 37",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "pas de bouche : pièce ventilée par le coupe-tirage de l'appareil à gaz raccordé, sur le conduit de fumée (repère (*) du tableau)",
+          "foisonnement": false
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1, HY 2, HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1, HY 2, HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Autre SdB ou salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB/WC)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB ou salle d'eau)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Cellier": {
+          "piece": "cellier",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "SdB/WC": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "SdB/WC": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "SdB/WC": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB2": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "SdB1": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB2": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nom": "VENTILECO GAZ EVO HYGRO, appareil à gaz en cuisine, coupe-tirage à moins de 1,80 m du sol",
+      "type": "autre",
+      "tableau_min": "Tableau 10, page 26 (Qmin par type de bouche), appliqué aux bouches du Tableau 15, page 38",
+      "tableau_max": "Tableau 11, page 26 (Qmf et QMf par type de bouche), appliqué aux bouches du Tableau 15, page 38",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 3 ou HY 4, sur un conduit autre que celui de l'appareil à gaz",
+          "foisonnement": true
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1, HY 2, HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1, HY 2, HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Autre SdB ou salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB/WC)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB ou salle d'eau)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Cellier": {
+          "piece": "cellier",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB1": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB/WC": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB1": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB/WC": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB1": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB/WC": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB1": {
+              "qmin": 8.5,
+              "qmf": 32.5,
+              "qMf": 32.5
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB1": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB1": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "SdB2": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB1": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB2": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nom": "VENTILECO GAZ EVO HYGRO, appareil à gaz en salle de bains, coupe-tirage à plus de 1,80 m du sol",
+      "type": "autre",
+      "tableau_min": "Tableau 10, page 26 (Qmin par type de bouche), appliqué aux bouches du Tableau 16, page 38",
+      "tableau_max": "Tableau 11, page 26 (Qmf et QMf par type de bouche), appliqué aux bouches du Tableau 16, page 38",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "pas de bouche : pièce ventilée par le coupe-tirage de l'appareil à gaz raccordé, sur le conduit de fumée (repère (*) du tableau)",
+          "foisonnement": false
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 3 ou HY 4",
+          "foisonnement": true
+        },
+        "SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "pas de bouche : pièce ventilée par le coupe-tirage de l'appareil à gaz raccordé, sur le conduit de fumée (repère (*) du tableau)",
+          "foisonnement": false
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Autre SdB ou salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB/WC)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1 (cellule fusionnée avec Autre SdB ou salle d'eau)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe double débit 7,1/31,8 m³/h temporisée 30 min (OCEANIA W à cordon ou OCEANIA W VISION à capteur optique)",
+          "foisonnement": true
+        },
+        "Cellier": {
+          "piece": "cellier",
+          "bouche": "hygroréglable non temporisée OCEANIA HY 1",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB2": {
+              "qmin": 19.1,
+              "qmf": 43.7,
+              "qMf": 43.7
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "SdB2": {
+              "qmin": 28.1,
+              "qmf": 52.8,
+              "qMf": 52.8
+            },
+            "WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Autre SdB ou salle d'eau": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre SdB/WC": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            },
+            "Autre WC": {
+              "qmin": 7.1,
+              "qmf": 7.1,
+              "qMf": 31.8
+            },
+            "Cellier": {
+              "qmin": 7.1,
+              "qmf": 27.0,
+              "qMf": 27.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "doutes": [
+    "L'ATec ne donne pas de tableaux de débits par logement : Qmin (Tableau 10) et Qmf/QMf (Tableau 11), page 26, sont donnés par type de bouche (OCEANIA HY 1 à HY 4, OCEANIA W) sous 5 Pa. Chaque ligne est composée en appliquant ces valeurs aux bouches posées dans les tableaux de configurations 14, 15 et 16 (pages 37 et 38).",
+    "Système de ventilation naturelle et hybride (extracteurs MAXIVENT HY et EVO) pour bâtiments collectifs existants avec appareils à gaz raccordés, pas une VMC : l'ATec ne renvoie pas au CPT VMC Hygro et son dimensionnement est fait par VTI ; type mis à \"autre\".",
+    "Méthode propre à l'ATec (§ 2.3.2.6.2.4.2, pages 26 et 27) : k selon le Tableau 12 (N de 1 à 3 : 1 ; 4 : 0,8 ; 5 : 0,6 ; 6 et plus : 0,5), à comparer à celui de la calculette ; aucun foisonnement sur un conduit individuel, et pour plusieurs conduits individuels sous un même extracteur, k au niveau de la pièce d'adaptation ; fuites des conduits existants par une loi de fuite au droit de chaque bouche (Qv0 de 4,5 m³/h, 6,0 m³/h en cuisine, sous 15 Pa), +12 % du débit de la bouche pour les conduits neufs ou tubés (§ 2.3.2.6.2.3) ; pertes de charge des entrées d'air et transits prises à 3 Pa au débit minimal et 10 Pa au débit maximal.",
+    "Conduits de fumée des appareils à gaz : 67 m³/h par appareil sous 10 Pa, sommés sans foisonnement, extracteur MAXIVENT EVO (§ 2.3.2.6.2.5.1, page 27) ; ce débit n'est pas une bouche et n'apparaît pas dans les lignes.",
+    "Tableau 11 : pour HY 1 à HY 4, une seule valeur fusionnée sur les colonnes Qmf et QMf, relevée comme qmf = qMf. Les Qmin des HY sont les débits à 35 % HR (§ 2.3.2.6.2.4.1) : pour HY 3 et HY 4 ils dépassent le Qmin de la bouche (Tableau 1, page 11) ; relevés tels qu'imprimés au Tableau 10.",
+    "Tableaux 14 à 16 : les colonnes \"Autre SdB ou salle d'eau\" et \"Autre SdB/WC\" portent une seule cellule HY1 fusionnée ; reportée dans chacune des deux colonnes, pièces supplémentaires possibles.",
+    "Tableau 14 : colonne Cuisine (*) vide, la cuisine étant ventilée par le coupe-tirage. Tableau 16 : SdB1 (*) et SdB/WC (*) vides ; la note (*) sous ce tableau parle de la cuisine, mais d'après le § 2.3.2.1.3.2.2 (page 22) c'est la salle de bains qui est ventilée par le coupe-tirage (coquille probable de l'ATec).",
+    "Cellier : bouche optionnelle si le cellier existant n'a pas de ventilation, obligatoire s'il en a une ; bouche de salle d'eau obligatoire (Annexe A.1, page 36)."
+  ]
+}

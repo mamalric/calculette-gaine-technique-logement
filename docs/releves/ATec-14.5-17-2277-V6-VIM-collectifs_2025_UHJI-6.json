@@ -1,0 +1,2773 @@
+{
+  "fichier": "ATec-14.5-17-2277-V6-VIM-collectifs_2025_UHJI-6",
+  "reference": "14.5/17-2277_V6",
+  "procede": "VMC hygroréglable VIM pour logements collectifs",
+  "titulaire": "Société ANJOS",
+  "validite": {
+    "du": "2025-11-12",
+    "au": "2032-06-30"
+  },
+  "domaine": "Logements d'habitation en habitat collectif, cuisine fermée ou ouverte sur le séjour, en France métropolitaine : installations de ventilation neuves (réseau entièrement neuf) et réutilisation de conduits circulaires métalliques dans les bâtiments d'habitation collective ; pas d'autre réutilisation de conduits ni de local poubelle raccordé (§ 1.1.2.1).",
+  "collectif": true,
+  "methode": "§ 2.3.2.1.1 : débit minimal [Qmin-INST] et débit maximal foisonné [Qmaxfois-INST] de l'installation calculés selon le CPT VMC Hygro / habitat collectif (cahier du CSTB 3827_V1) § 3.3.2 et 3.3.3, à partir de Qmini-BE, Qmf et QMf par bouche donnés en annexe C (C.1 débits minimaux, C.2 débits maximaux) ; si chaque conduit collectif a sa tourelle d'extraction (§ 7.422 du Dossier Technique), ces débits se calculent colonne par colonne ; § 2.3.2.1.2 : colonnes réunies traitées comme des colonnes distinctes ; § 2.3.2.2 : fuites du réseau selon le § 3.3.4 du CPT.",
+  "systemes": [
+    {
+      "nom": "VMC hygroréglable VIM pour logements collectifs en Hygro A",
+      "type": "hygroA",
+      "tableau_min": "Tableau 20, page 51",
+      "tableau_max": "Tableau 23, page 54",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "hygroréglable temporisée (HC ALIZÉ HYGRO TEMPO cuisine 10-40/75 à 15-45/135, débit nominal temporisé 30 min)",
+          "foisonnement": true
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB/WC1": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "SdB/WC2": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Autre SdB": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB01)",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB1": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB1": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB1": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB2": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB/WC1": {
+              "qmin": 30,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 15,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB2": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nom": "VMC hygroréglable VIM pour logements collectifs en Hygro B",
+      "type": "hygroB",
+      "tableau_min": "Tableau 21, page 52",
+      "tableau_max": "Tableau 24, page 55",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "hygroréglable temporisée (HC ALIZÉ HYGRO TEMPO cuisine 10-40/75 à 15-45/135, débit nominal temporisé 30 min)",
+          "foisonnement": true
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB/WC1": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "SdB/WC2": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Autre SdB": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB01)",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 75
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB/WC1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 90
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 105
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 12,
+              "qmf": 37,
+              "qMf": 120
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB/WC1": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB2": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "SdB/WC2": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "SdB/WC2": {
+              "qmin": 13,
+              "qmf": 38,
+              "qMf": 40
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 21,
+              "qmf": 45,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB2": {
+              "qmin": 20,
+              "qmf": 45,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nom": "VMC hygroréglable VIM pour logements collectifs en Hygro-Gaz",
+      "type": "hygroGaz",
+      "tableau_min": "Tableau 22, page 53",
+      "tableau_max": "Tableau 25, page 56",
+      "colonnes": {
+        "Cuisine": {
+          "piece": "cuisine",
+          "bouche": "thermomodulante THERMOGAZ Qmin/Qmax/Qchaudière (20/75/100 à 45/135/100), appareil à gaz raccordé",
+          "foisonnement": false
+        },
+        "SdB1": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB2": {
+          "piece": "sdb",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "SdB/WC1": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "SdB/WC2": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Autre SdB": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB ALIZÉ HYGRO)",
+          "foisonnement": true
+        },
+        "Autre SdB/WC": {
+          "piece": "sdb_wc",
+          "bouche": "hygroréglable temporisée (HT ALIZÉ HYGRO TEMPO ou HV ALIZÉ HYGRO VISION, débit complémentaire 30 min)",
+          "foisonnement": true
+        },
+        "Autre WC": {
+          "piece": "wc",
+          "bouche": "fixe temporisée 5/30 m³/h, 30 min (TW ALIZÉ TEMPO ou TWV ALIZÉ VISION à détection de présence)",
+          "foisonnement": true
+        },
+        "Salle d'eau": {
+          "piece": "salle_eau",
+          "bouche": "hygroréglable (HB01)",
+          "foisonnement": true
+        }
+      },
+      "lignes": [
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 20,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 20,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F1",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 20,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 30,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 30,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F2",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 30,
+              "qmf": 100,
+              "qMf": 100
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 105,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 105,
+              "qMf": 105
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F3",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 105,
+              "qMf": 105
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 120,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 120,
+              "qMf": 120
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F4",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 120,
+              "qMf": 120
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F5",
+          "pieces_humides": "1 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F6",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB2": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre SdB (sans Autre WC)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB/WC",
+          "variante": "variante avec Autre WC (sans Autre SdB)",
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "SdB/WC2": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "1 SdB/WC, 1 SdB + 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB/WC1": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB/WC": {
+              "qmin": 10,
+              "qmf": 28,
+              "qMf": 45
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        },
+        {
+          "logement": "F7",
+          "pieces_humides": "2 SdB, 1 WC",
+          "variante": null,
+          "bouches": {
+            "Cuisine": {
+              "qmin": 45,
+              "qmf": 135,
+              "qMf": 135
+            },
+            "SdB1": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "SdB2": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Autre SdB": {
+              "qmin": 10,
+              "qmf": 20,
+              "qMf": 20
+            },
+            "Autre SdB/WC": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 30
+            },
+            "Autre WC": {
+              "qmin": 5,
+              "qmf": 5,
+              "qMf": 30
+            },
+            "Salle d'eau": {
+              "qmin": 5,
+              "qmf": 20,
+              "qMf": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "doutes": [
+    "Pages : la numérotation imprimée (Page N sur 88) correspond à la page N du PDF ; tableaux lus sur les images des pages 51 à 56 (en zoom pour les pages 52 et 54 à 56), types de bouches lus dans l'annexe B (Tableaux 17 à 19, pages 48 à 50, image de la page 48 vérifiée) et au § 2.2.2.2 (Tableaux 6 à 10, pages 17 à 25).",
+    "Page 54, Tableau 23 (Hygro A, débits maximaux) : la colonne Autre WC porte 28/45 (et non 5/30) sur six lignes, la seconde ligne \"1 SdB/WC\" de F4 et de F5, la seconde ligne \"2 SdB/WC\" et la ligne \"1 SdB/WC, 1 SdB + 1 WC\" de F6 et de F7. Relevé tel qu'imprimé (le texte extrait dit la même chose). Incohérent avec la bouche prévue (TW 5/30 en Autre WC, annexe B Tableau 17), avec le Qmini 5 du Tableau 20 et avec les autres lignes et tableaux (5/30) ; l'ATec S&P 14.5/17-2278_V4 donne 5/30 sur ces lignes. La V6 est une révision d'office \"données des tableaux 12 et 23 actualisées\" : erreur probable de l'ATec, à faire confirmer avant d'utiliser ces six valeurs.",
+    "Tableau 21 (Hygro B), F6 \"2 SdB/WC\" : Qmini SdB/WC1 = 10, SdB/WC2 = 13, cohérents avec l'annexe B (HT03 puis HT06) et le Tableau 24 ; l'ATec S&P 14.5/17-2278_V4 imprime ces deux valeurs dans l'ordre inverse.",
+    "Tableaux 23 à 25 : les colonnes SdB1, SdB2, Autre SdB et Salle d'eau sont titrées \"Qmf = QMf\" (une seule valeur), relevée en qmf et qMf. Hygro-Gaz, Tableau 25 page 56 : la cuisine n'a qu'une colonne \"Qmf QMf\" à une seule valeur (100, 100, 105, 120, 135 de F1 à F7), relevée en qmf = qMf ; elle semble correspondre au plus grand du débit maxi et du débit chaudière de la bouche THERMOGAZ prévue en annexe B.4, lecture à confirmer.",
+    "Hygro-Gaz : la bouche THERMOGAZ est thermomodulante, donc foisonnement false ; selon le CPT il n'y a pas de foisonnement sur une colonne qui dessert un appareil à gaz, ce que le champ par bouche ne traduit pas à lui seul.",
+    "WC et Autre WC : bouche TW (ALIZÉ TEMPO) ou TWV (ALIZÉ VISION, détection de présence) 5/30 m³/h temporisée 30 min (tolérance 20 %, Tableau 9), comptée dans N comme fixe temporisée de 20 à 30 min. Cuisine Hygro A et B : bouche HC ALIZÉ HYGRO TEMPO hygroréglable avec débit nominal temporisé 30 min (Tableau 7).",
+    "Chaque typologie à une seule SdB/WC ou à deux SdB/WC a deux lignes qui ne diffèrent que par les pièces techniques supplémentaires possibles : l'une avec Autre SdB (sans Autre WC), l'autre avec Autre WC (sans Autre SdB) ; le champ variante le dit. Les colonnes Autre SdB, Autre SdB/WC, Autre WC et Salle d'eau sont des pièces techniques supplémentaires possibles (annexe B) ; la Salle d'eau au sens de l'ATec couvre aussi buanderie, cellier et séchoir (annexe B.1). Autre SdB normalisée en salle_eau comme demandé par la consigne.",
+    "Le procédé comprend aussi une variante à tourelles d'extraction (une par conduit collectif) : dans ce cas le foisonnement et les débits de l'installation se calculent colonne par colonne (§ 2.3.2.1.1). Le texte extrait mélange les colonnes de plusieurs lignes : toutes les valeurs viennent des images, recoupées avec le texte là où il est lisible."
+  ]
+}

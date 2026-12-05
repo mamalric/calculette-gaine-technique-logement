@@ -1,0 +1,948 @@
+{
+ "convention": "b27-outil 1",
+ "id": "calculette-gaine-technique-logement",
+ "nom": "Calculette Gaine technique logement",
+ "version": "1",
+ "url": "https://mamalric.github.io/calculette-gaine-technique-logement/",
+ "description": "Dimensionnement des gaines techniques des logements collectifs à partir d'une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8, P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical (NF DTU 68.3 P1-1-2, tableau 1) ; chutes EU et EV (NF DTU 60.11 P2), descentes EP (NF DTU 60.11 P3), colonnes EF et ECS (NF DTU 60.11 P1-1), retour de bouclage (méthode des pertes, guide COSTIC 2021), colonnes de chauffage ; conduite de gaz, conduit de fumée, électricité et courants faibles saisis ; encombrement intérieur minimal et plan de chaque gaine, dévoiements en chaîne.",
+ "avertissement": "Outil d'aide au dimensionnement à usage professionnel : il ne remplace pas le jugement de l'ingénieur, qui vérifie les hypothèses et signe la note. Un avis technique ne vaut que dans son domaine d'emploi et sa période de validité.",
+ "pages": [
+  {
+   "url": "https://mamalric.github.io/calculette-gaine-technique-logement/",
+   "titre": "Dimensionnement des gaines techniques de logement",
+   "api": "window.B27",
+   "webmcp": true
+  }
+ ],
+ "moteurs": [
+  {
+   "fichier": "src/api_ia.js",
+   "global": "B27_IA",
+   "node": "require('./src/api_ia.js')",
+   "role": "outils, schémas, calcul et résumé"
+  },
+  {
+   "fichier": "src/pilotage_ia.js",
+   "global": "PILOTAGE_IA",
+   "node": "require('./src/pilotage_ia.js')",
+   "role": "partie commune du pilotage par une IA des outils B27"
+  },
+  {
+   "fichier": "src/gaine.js",
+   "global": "GAINE",
+   "node": "require('./src/gaine.js')",
+   "role": "moteur des gaines (charges par étage, dévoiements, réseaux, encombrement)"
+  },
+  {
+   "fichier": "src/donnees.js",
+   "global": "DONNEES_GT",
+   "node": "require('./src/donnees.js')",
+   "role": "valeurs relevées dans les textes, avec leurs sources"
+  },
+  {
+   "fichier": "src/avis_techniques.js",
+   "global": "AVIS_TECHNIQUES",
+   "node": "require('./src/avis_techniques.js')",
+   "role": "débits de dimensionnement par bouche des avis techniques relevés"
+  }
+ ],
+ "mcp": {
+  "transport": "stdio",
+  "commande": "node src/mcp_serveur.js",
+  "versions": [
+   "2026-07-28",
+   "2025-11-25"
+  ]
+ },
+ "outils": [
+  {
+   "name": "gaine_technique_catalogue",
+   "title": "Catalogue : réseaux, hypothèses, typologies, pièces, avis techniques",
+   "description": "Rend les réseaux d'une gaine, les hypothèses par défaut, les typologies et pièces humides par défaut, les appareils (évacuation NF DTU 60.11 P2, alimentation NF DTU 60.11 P1-1) et la liste des avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes). À lire avant de saisir un projet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "lieu": "partout",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_exemple",
+   "title": "Exemple de projet",
+   "description": "Rend un projet complet au format attendu par gaine_technique_calculer : une cage de trois niveaux et onze gaines en VMC hygroréglable B (avis BAHIA solution collective), modèle à recopier.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "lieu": "partout",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_calculer",
+   "title": "Dimensionner les gaines techniques",
+   "description": "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis l'encombrement intérieur minimal, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "projet"
+    ],
+    "properties": {
+     "projet": {
+      "type": "object",
+      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; alim = true si les colonnes de la gaine alimentent le logement entier (EF, ECS, chauffage). Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
+      "required": [
+       "cages"
+      ],
+      "properties": {
+       "affaire": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        },
+        "description": "Champs de la page de garde de la note (projet, lieu, phase, numero, reference, date, indice, moa, archi, etabli, verifie)."
+       },
+       "hypotheses": {
+        "type": "object",
+        "description": "Hypothèses par réseau ; voir gaine_technique_catalogue.hypotheses pour la forme et les valeurs par défaut.",
+        "properties": {
+         "vmc": {
+          "type": "object",
+          "properties": {
+           "systeme": {
+            "type": "string",
+            "enum": [
+             "autoreglable",
+             "avis"
+            ],
+            "description": "autoreglable : arrêté de 1982 ; avis : hygroréglable, débits de l'avis technique choisi."
+           },
+           "avis": {
+            "type": "string",
+            "description": "Identifiant (fichier) de l'avis technique, voir gaine_technique_catalogue.avis."
+           },
+           "systemeAvis": {
+            "type": "integer",
+            "description": "Indice du système dans l'avis (Hygro A, Hygro B, Hygro-Gaz...)."
+           },
+           "fuites": {
+            "type": "string",
+            "enum": [
+             "neuf",
+             "joints"
+            ],
+            "description": "12 % ou 5 % du débit foisonné."
+           },
+           "cuisineBiDebit": {
+            "type": "boolean"
+           },
+           "temporisation2030": {
+            "type": "boolean"
+           },
+           "cellier": {
+            "type": "number",
+            "description": "m³/h, autoréglable"
+           },
+           "lignes": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "integer"
+            },
+            "description": "Typologie -> indice de ligne imposé dans le système de l'avis (sinon trouvée d'après les pièces humides)."
+           }
+          }
+         },
+         "eu": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string",
+            "enum": [
+             "pvc",
+             "fonte"
+            ]
+           },
+           "embranchement": {
+            "type": "string",
+            "enum": [
+             "sup45",
+             "inf45"
+            ]
+           },
+           "utilisation": {
+            "type": "string"
+           }
+          }
+         },
+         "ep": {
+          "type": "object",
+          "properties": {
+           "zone": {
+            "type": "string",
+            "enum": [
+             "metropole",
+             "dom"
+            ]
+           }
+          }
+         },
+         "ef": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           }
+          }
+         },
+         "ecs": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           },
+           "bouclage": {
+            "type": "boolean"
+           },
+           "classe": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+           },
+           "tDepart": {
+            "type": "number"
+           },
+           "chute": {
+            "type": "number"
+           },
+           "tAmbiance": {
+            "type": "number"
+           }
+          }
+         },
+         "chauffage": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           },
+           "depart": {
+            "type": "number"
+           },
+           "retour": {
+            "type": "number"
+           }
+          }
+         },
+         "batiment": {
+          "type": "object",
+          "properties": {
+           "famille": {
+            "type": "string",
+            "enum": [
+             "1",
+             "2",
+             "3A",
+             "3B",
+             "4"
+            ]
+           },
+           "hauteurEtage": {
+            "type": "number"
+           }
+          }
+         },
+         "encombrement": {
+          "type": "object",
+          "properties": {
+           "ecart": {
+            "type": "number"
+           },
+           "jeu": {
+            "type": "number"
+           },
+           "isolantEcs": {
+            "type": "number"
+           },
+           "isolantBouclage": {
+            "type": "number"
+           },
+           "isolantChauffage": {
+            "type": "number"
+           },
+           "isolantEf": {
+            "type": "number"
+           },
+           "rangees": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+           },
+           "profondeurMax": {
+            "type": "number"
+           },
+           "largeurMax": {
+            "type": "number"
+           }
+          }
+         }
+        }
+       },
+       "typologies": {
+        "type": "object",
+        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier), chauffage (W) }.",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "nom": {
+           "type": "string"
+          },
+          "principales": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 7
+          },
+          "pieces": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "cuisine",
+             "sdb",
+             "sde",
+             "sdbwc",
+             "wc",
+             "wclm",
+             "wc2",
+             "sde2",
+             "cellier"
+            ]
+           }
+          },
+          "chauffage": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "pieces": {
+        "type": "object",
+        "description": "Identifiant -> { nom, court, vmc (cuisine, sdb, sdb_wc, wc, salle_eau, cellier), appareils: { evier: 1, ... } }. Par défaut : cuisine, sdb, sde, sdbwc, wc, wclm, wc2, sde2, cellier."
+       },
+       "cages": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "etages",
+          "gaines"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "nom": {
+           "type": "string"
+          },
+          "etages": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Du bas vers le haut, ex. [\"R+0\", \"R+1\"]."
+          },
+          "gaines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "nom": {
+              "type": "string"
+             },
+             "ep": {
+              "type": "number",
+              "description": "Surface de toiture raccordée à la descente EP de la gaine, m²."
+             },
+             "gaz": {
+              "type": "number",
+              "description": "Diamètre extérieur de la conduite de gaz, mm."
+             },
+             "fumees": {
+              "type": "number",
+              "description": "Diamètre extérieur du conduit de fumée, mm."
+             },
+             "elec": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Réservation électricité, mm."
+             },
+             "cf": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Réservation courants faibles, mm."
+             },
+             "devoiement": {
+              "type": "object",
+              "properties": {
+               "vers": {
+                "type": "string",
+                "description": "id de la gaine d'arrivée"
+               },
+               "etage": {
+                "type": "integer",
+                "description": "indice de l'étage du dévoiement"
+               }
+              },
+              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
+             },
+             "dimensions": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Gaine prévue au plan, intérieur, mm : contrôlée contre l'encombrement."
+             }
+            }
+           }
+          },
+          "cellules": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "typo"
+              ],
+              "properties": {
+               "typo": {
+                "type": "string"
+               },
+               "pieces": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "alim": {
+                "type": "boolean"
+               }
+              }
+             }
+            }
+           },
+           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces, alim }]."
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "lieu": "partout",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_lire",
+   "title": "Lire le projet de la page",
+   "description": "Rend le projet affiché dans la page et le résumé de son calcul.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "lieu": "page",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_charger",
+   "title": "Charger un projet dans la page",
+   "description": "Remplace le projet de la page par celui donné, recalcule et rend le résumé. Le projet remplacé reste récupérable par gaine_technique_restaurer.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "projet"
+    ],
+    "properties": {
+     "projet": {
+      "type": "object",
+      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; alim = true si les colonnes de la gaine alimentent le logement entier (EF, ECS, chauffage). Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
+      "required": [
+       "cages"
+      ],
+      "properties": {
+       "affaire": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        },
+        "description": "Champs de la page de garde de la note (projet, lieu, phase, numero, reference, date, indice, moa, archi, etabli, verifie)."
+       },
+       "hypotheses": {
+        "type": "object",
+        "description": "Hypothèses par réseau ; voir gaine_technique_catalogue.hypotheses pour la forme et les valeurs par défaut.",
+        "properties": {
+         "vmc": {
+          "type": "object",
+          "properties": {
+           "systeme": {
+            "type": "string",
+            "enum": [
+             "autoreglable",
+             "avis"
+            ],
+            "description": "autoreglable : arrêté de 1982 ; avis : hygroréglable, débits de l'avis technique choisi."
+           },
+           "avis": {
+            "type": "string",
+            "description": "Identifiant (fichier) de l'avis technique, voir gaine_technique_catalogue.avis."
+           },
+           "systemeAvis": {
+            "type": "integer",
+            "description": "Indice du système dans l'avis (Hygro A, Hygro B, Hygro-Gaz...)."
+           },
+           "fuites": {
+            "type": "string",
+            "enum": [
+             "neuf",
+             "joints"
+            ],
+            "description": "12 % ou 5 % du débit foisonné."
+           },
+           "cuisineBiDebit": {
+            "type": "boolean"
+           },
+           "temporisation2030": {
+            "type": "boolean"
+           },
+           "cellier": {
+            "type": "number",
+            "description": "m³/h, autoréglable"
+           },
+           "lignes": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "integer"
+            },
+            "description": "Typologie -> indice de ligne imposé dans le système de l'avis (sinon trouvée d'après les pièces humides)."
+           }
+          }
+         },
+         "eu": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string",
+            "enum": [
+             "pvc",
+             "fonte"
+            ]
+           },
+           "embranchement": {
+            "type": "string",
+            "enum": [
+             "sup45",
+             "inf45"
+            ]
+           },
+           "utilisation": {
+            "type": "string"
+           }
+          }
+         },
+         "ep": {
+          "type": "object",
+          "properties": {
+           "zone": {
+            "type": "string",
+            "enum": [
+             "metropole",
+             "dom"
+            ]
+           }
+          }
+         },
+         "ef": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           }
+          }
+         },
+         "ecs": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           },
+           "bouclage": {
+            "type": "boolean"
+           },
+           "classe": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+           },
+           "tDepart": {
+            "type": "number"
+           },
+           "chute": {
+            "type": "number"
+           },
+           "tAmbiance": {
+            "type": "number"
+           }
+          }
+         },
+         "chauffage": {
+          "type": "object",
+          "properties": {
+           "materiau": {
+            "type": "string"
+           },
+           "depart": {
+            "type": "number"
+           },
+           "retour": {
+            "type": "number"
+           }
+          }
+         },
+         "batiment": {
+          "type": "object",
+          "properties": {
+           "famille": {
+            "type": "string",
+            "enum": [
+             "1",
+             "2",
+             "3A",
+             "3B",
+             "4"
+            ]
+           },
+           "hauteurEtage": {
+            "type": "number"
+           }
+          }
+         },
+         "encombrement": {
+          "type": "object",
+          "properties": {
+           "ecart": {
+            "type": "number"
+           },
+           "jeu": {
+            "type": "number"
+           },
+           "isolantEcs": {
+            "type": "number"
+           },
+           "isolantBouclage": {
+            "type": "number"
+           },
+           "isolantChauffage": {
+            "type": "number"
+           },
+           "isolantEf": {
+            "type": "number"
+           },
+           "rangees": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+           },
+           "profondeurMax": {
+            "type": "number"
+           },
+           "largeurMax": {
+            "type": "number"
+           }
+          }
+         }
+        }
+       },
+       "typologies": {
+        "type": "object",
+        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier), chauffage (W) }.",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "nom": {
+           "type": "string"
+          },
+          "principales": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 7
+          },
+          "pieces": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "cuisine",
+             "sdb",
+             "sde",
+             "sdbwc",
+             "wc",
+             "wclm",
+             "wc2",
+             "sde2",
+             "cellier"
+            ]
+           }
+          },
+          "chauffage": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "pieces": {
+        "type": "object",
+        "description": "Identifiant -> { nom, court, vmc (cuisine, sdb, sdb_wc, wc, salle_eau, cellier), appareils: { evier: 1, ... } }. Par défaut : cuisine, sdb, sde, sdbwc, wc, wclm, wc2, sde2, cellier."
+       },
+       "cages": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "etages",
+          "gaines"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "nom": {
+           "type": "string"
+          },
+          "etages": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Du bas vers le haut, ex. [\"R+0\", \"R+1\"]."
+          },
+          "gaines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "nom": {
+              "type": "string"
+             },
+             "ep": {
+              "type": "number",
+              "description": "Surface de toiture raccordée à la descente EP de la gaine, m²."
+             },
+             "gaz": {
+              "type": "number",
+              "description": "Diamètre extérieur de la conduite de gaz, mm."
+             },
+             "fumees": {
+              "type": "number",
+              "description": "Diamètre extérieur du conduit de fumée, mm."
+             },
+             "elec": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Réservation électricité, mm."
+             },
+             "cf": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Réservation courants faibles, mm."
+             },
+             "devoiement": {
+              "type": "object",
+              "properties": {
+               "vers": {
+                "type": "string",
+                "description": "id de la gaine d'arrivée"
+               },
+               "etage": {
+                "type": "integer",
+                "description": "indice de l'étage du dévoiement"
+               }
+              },
+              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
+             },
+             "dimensions": {
+              "type": "object",
+              "properties": {
+               "l": {
+                "type": "number"
+               },
+               "p": {
+                "type": "number"
+               }
+              },
+              "description": "Gaine prévue au plan, intérieur, mm : contrôlée contre l'encombrement."
+             }
+            }
+           }
+          },
+          "cellules": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "typo"
+              ],
+              "properties": {
+               "typo": {
+                "type": "string"
+               },
+               "pieces": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "alim": {
+                "type": "boolean"
+               }
+              }
+             }
+            }
+           },
+           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces, alim }]."
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "lieu": "page",
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_restaurer",
+   "title": "Restaurer le projet d'avant",
+   "description": "Remet dans la page le projet qu'avait remplacé le dernier gaine_technique_charger.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "lieu": "page",
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "gaine_technique_note",
+   "title": "Note de calcul",
+   "description": "Produit la note de calcul à la charte B27 (page de garde, hypothèses, typologies, schéma de colonne, résultats par gaine, VMC par colonne, encombrement et plans, contrôles, sources) pour le projet de la page. Option affaire : champs de la page de garde. L'indice ne change qu'à une nouvelle diffusion.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "affaire": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Champs de la page de garde à reprendre."
+     },
+     "sortie": {
+      "type": "string",
+      "enum": [
+       "ouvrir",
+       "telecharger",
+       "html",
+       "resume"
+      ],
+      "default": "ouvrir"
+     }
+    }
+   },
+   "lieu": "page",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
