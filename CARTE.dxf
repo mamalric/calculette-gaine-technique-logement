@@ -13,7 +13,7 @@ ANSI_1252
   9
 $EXTMIN
  10
-21.151999999999987
+24.878000000000014
  20
 -1380.50085
  30
@@ -565,7 +565,7 @@ AcDbViewportTableRecord
  21
 1.0
  12
-1074.612
+1076.475
  22
 -700.0
  13
@@ -20085,7 +20085,7 @@ C-2B1D24
 100
 AcDbText
  10
-85.5610460251046
+98.26974895397491
  20
 -1041.3696338912134
  30
@@ -20093,7 +20093,7 @@ AcDbText
  40
 8.28
   1
-nouvelle tuile vers le site publié, sur l'accord
+carte en Ventilation, en bêta, publiée le
   7
 CARTE_NORMAL
  72
@@ -20121,7 +20121,7 @@ C-2B1D24
 100
 AcDbText
  10
-174.14665271966527
+169.77280334728033
  20
 -1055.7446338912134
  30
@@ -20129,7 +20129,7 @@ AcDbText
  40
 8.28
   1
-de Marius
+2026-12-05
   7
 CARTE_NORMAL
  72
