@@ -2,9 +2,9 @@
  "convention": "b27-outil 1",
  "id": "calculette-gaine-technique-logement",
  "nom": "Calculette Gaine technique logement",
- "version": "2",
+ "version": "3",
  "url": "https://mamalric.github.io/calculette-gaine-technique-logement/",
- "description": "Dimensionnement des gaines techniques des logements collectifs à partir d'une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8, P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical (NF DTU 68.3 P1-1-2, tableau 1) ; chutes EU et EV (NF DTU 60.11 P2), descentes EP (NF DTU 60.11 P3), colonnes EF et ECS (NF DTU 60.11 P1-1), retour de bouclage (méthode des pertes, guide COSTIC 2021), colonnes de chauffage ; gaz en gaine réservée (NF DTU 61.1 P3 et P5), gaine de colonne électrique (NF C 14-100, tableau 18), conduit de fumée et courants faibles saisis ; dimensions intérieures finies de chaque gaine par compartiment (isolants compris), plan coté, accès et trappes à reporter sur les plans (NF DTU 60.1 P1-1-1 § 5.6, NF DTU 68.3 P1-1-2 § 7.4.5.1), dévoiements en chaîne, note de calcul et rapport pour l'architecte.",
+ "description": "Dimensionnement des gaines techniques des logements collectifs, pour une gaine type en réunion ou pour tout un projet à partir d'une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8, P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical (NF DTU 68.3 P1-1-2, tableau 1) ; chutes EU et EV (NF DTU 60.11 P2) ; en option descente EP (NF DTU 60.11 P3) et conduit de fumée saisi ; conduits rangés en biseau pour les piquages de part et d'autre, dimensions intérieures finies de chaque gaine (isolant VMC compris), plan coté, contrôle de la gaine proposée, dévoiements en chaîne, note de calcul et rapport pour l'architecte. Colonnes d'eau et de chauffage, gaz, électricité et trappes : hors de l'outil (gaine palière).",
  "avertissement": "Outil d'aide au dimensionnement à usage professionnel : il ne remplace pas le jugement de l'ingénieur, qui vérifie les hypothèses et signe la note. Un avis technique ne vaut que dans son domaine d'emploi et sa période de validité.",
  "pages": [
   {
@@ -58,7 +58,7 @@
   {
    "name": "gaine_technique_catalogue",
    "title": "Catalogue : réseaux, hypothèses, typologies, pièces, avis techniques",
-   "description": "Rend les réseaux d'une gaine, les hypothèses par défaut, les typologies et pièces humides par défaut, les appareils (évacuation NF DTU 60.11 P2, alimentation NF DTU 60.11 P1-1) et la liste des avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes). À lire avant de saisir un projet.",
+   "description": "Rend les réseaux d'une gaine, les hypothèses par défaut, les typologies et pièces humides par défaut, les appareils évacués (NF DTU 60.11 P2) et la liste des avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes). À lire avant de saisir un projet.",
    "inputSchema": {
     "type": "object",
     "properties": {},
@@ -88,9 +88,102 @@
    }
   },
   {
+   "name": "gaine_technique_type",
+   "title": "Gaine type en réunion",
+   "description": "Dimensionne une gaine type, mêmes logements et pièces humides raccordés à chacun de ses étages : débits VMC et diamètre, chutes EU et EV, descente EP et conduit de fumée en option, dimensions intérieures finies en biseau, contrôle de la gaine proposée par l'architecte. Pour répondre en réunion sans saisir tout le projet. Ne modifie rien.",
+   "inputSchema": {
+    "type": "object",
+    "description": "Gaine type du mode réunion : mêmes raccordements à chacun de ses étages. Hypothèses, typologies et pièces : celles de gaine_technique_catalogue si absentes.",
+    "required": [
+     "etages",
+     "raccordements"
+    ],
+    "properties": {
+     "etages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Nombre d'étages desservis."
+     },
+     "raccordements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "typo",
+        "pieces"
+       ],
+       "properties": {
+        "typo": {
+         "type": "string",
+         "description": "Typologie (T1 à T6 par défaut)."
+        },
+        "pieces": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "cuisine",
+           "sdb",
+           "sde",
+           "sdbwc",
+           "wc",
+           "wclm",
+           "wc2",
+           "sde2",
+           "cellier"
+          ]
+         },
+         "description": "Pièces humides raccordées à la gaine."
+        }
+       }
+      },
+      "description": "Logements raccordés à chaque étage."
+     },
+     "ep": {
+      "type": "number",
+      "description": "m² de toiture raccordée, si hypotheses.ep.dansGaine."
+     },
+     "fumees": {
+      "type": "number",
+      "description": "Ø extérieur du conduit de fumée en mm, si hypotheses.fumees.dansGaine."
+     },
+     "proposee": {
+      "type": "object",
+      "properties": {
+       "l": {
+        "type": "number"
+       },
+       "p": {
+        "type": "number"
+       }
+      },
+      "description": "Gaine proposée par l'architecte, mm intérieurs : contrôlée dans un sens ou dans l'autre."
+     },
+     "hypotheses": {
+      "type": "object",
+      "description": "Comme dans le projet (gaine_technique_calculer)."
+     },
+     "typologies": {
+      "type": "object"
+     },
+     "pieces": {
+      "type": "object"
+     }
+    }
+   },
+   "lieu": "partout",
+   "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
    "name": "gaine_technique_calculer",
    "title": "Dimensionner les gaines techniques",
-   "description": "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis les dimensions intérieures finies par compartiment (colonnes d'eau et de chauffage au premier rang, côté trappe, derrière une bande libre pour leurs piquages et vannes ; VMC, fumées, chutes et EP derrière ou à côté), les accès et trappes à reporter sur les plans, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
+   "description": "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP et conduit de fumée en option, puis les dimensions intérieures finies de chaque gaine (conduits en biseau pour les piquages de part et d'autre), le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
    "inputSchema": {
     "type": "object",
     "required": [
@@ -99,7 +192,7 @@
     "properties": {
      "projet": {
       "type": "object",
-      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; le logement entier (EF, ECS, chauffage) est alimenté par la gaine si celle-ci a colonnes = true, ou si le raccordement a alim = true. Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
+      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes EU et EV). Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
       "required": [
        "cages"
       ],
@@ -186,6 +279,10 @@
          "ep": {
           "type": "object",
           "properties": {
+           "dansGaine": {
+            "type": "boolean",
+            "description": "Les descentes EP passent dans les gaines de logement (sinon elles ne sont pas comptées)."
+           },
            "zone": {
             "type": "string",
             "enum": [
@@ -195,50 +292,12 @@
            }
           }
          },
-         "ef": {
+         "fumees": {
           "type": "object",
           "properties": {
-           "materiau": {
-            "type": "string"
-           }
-          }
-         },
-         "ecs": {
-          "type": "object",
-          "properties": {
-           "materiau": {
-            "type": "string"
-           },
-           "bouclage": {
-            "type": "boolean"
-           },
-           "classe": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 6
-           },
-           "tDepart": {
-            "type": "number"
-           },
-           "chute": {
-            "type": "number"
-           },
-           "tAmbiance": {
-            "type": "number"
-           }
-          }
-         },
-         "chauffage": {
-          "type": "object",
-          "properties": {
-           "materiau": {
-            "type": "string"
-           },
-           "depart": {
-            "type": "number"
-           },
-           "retour": {
-            "type": "number"
+           "dansGaine": {
+            "type": "boolean",
+            "description": "Conduits de fumée des chaudières individuelles dans les gaines de logement."
            }
           }
          },
@@ -265,40 +324,19 @@
           "properties": {
            "ecart": {
             "type": "number",
-            "description": "mm entre conduits"
+            "description": "mm entre enveloppes de conduits"
            },
            "jeu": {
             "type": "number",
             "description": "mm aux parois"
            },
-           "piquage": {
+           "biseau": {
             "type": "number",
-            "description": "mm laissés libres devant les colonnes d'eau et de chauffage pour leurs piquages, vannes et raccords (150 par défaut, valeur de l'outil, aucun texte ne la chiffre ; 0 : jeu aux parois seul)"
+            "description": "mm entre l'axe d'un conduit et le bord de chacun de ses voisins, dans les deux sens : rangement en biseau pour les piquages de part et d'autre (50 par défaut, valeur de l'outil, aucun texte ne la chiffre)"
            },
            "isolantVmc": {
             "type": "number",
             "description": "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)"
-           },
-           "cloison": {
-            "type": "number",
-            "description": "mm entre compartiments (gaz, électricité, courants faibles)"
-           },
-           "isolantEcs": {
-            "type": "number"
-           },
-           "isolantBouclage": {
-            "type": "number"
-           },
-           "isolantChauffage": {
-            "type": "number"
-           },
-           "isolantEf": {
-            "type": "number"
-           },
-           "rangees": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 3
            },
            "profondeurMax": {
             "type": "number"
@@ -312,7 +350,7 @@
        },
        "typologies": {
         "type": "object",
-        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier), chauffage (W) }.",
+        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier) }.",
         "additionalProperties": {
          "type": "object",
          "properties": {
@@ -340,9 +378,6 @@
              "cellier"
             ]
            }
-          },
-          "chauffage": {
-           "type": "number"
           }
          }
         }
@@ -387,55 +422,13 @@
              "nom": {
               "type": "string"
              },
-             "colonnes": {
-              "type": "boolean",
-              "description": "La gaine porte les colonnes EF, ECS (et bouclage) et chauffage : chaque logement raccordé à cette gaine est alimenté par elle. Un logement n'est alimenté que par une gaine."
-             },
              "ep": {
               "type": "number",
-              "description": "Surface de toiture raccordée à la descente EP de la gaine, m²."
-             },
-             "gaz": {
-              "type": "number",
-              "description": "Diamètre extérieur de la conduite de gaz, mm ; placée dans un compartiment réservé au gaz."
+              "description": "Surface de toiture raccordée à la descente EP de la gaine, m² (si hypotheses.ep.dansGaine)."
              },
              "fumees": {
               "type": "number",
-              "description": "Diamètre extérieur du conduit de fumée, mm."
-             },
-             "elec": {
-              "type": "object",
-              "properties": {
-               "capacite": {
-                "type": "string",
-                "enum": [
-                 "200",
-                 "200ps",
-                 "400",
-                 "400ps"
-                ],
-                "description": "Capacité de la colonne électrique, NF C 14-100 tableau 18 (ps : avec emplacement pour pied de colonne)."
-               },
-               "l": {
-                "type": "number"
-               },
-               "p": {
-                "type": "number"
-               }
-              },
-              "description": "Gaine de colonne électrique, compartiment séparé par une paroi EI 60 ; l et p (mm) seulement pour agrandir les dimensions du tableau 18."
-             },
-             "cf": {
-              "type": "object",
-              "properties": {
-               "l": {
-                "type": "number"
-               },
-               "p": {
-                "type": "number"
-               }
-              },
-              "description": "Réservation courants faibles, mm."
+              "description": "Diamètre extérieur du conduit de fumée, mm (si hypotheses.fumees.dansGaine)."
              },
              "devoiement": {
               "type": "object",
@@ -449,7 +442,7 @@
                 "description": "indice de l'étage du dévoiement"
                }
               },
-              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
+              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes et descente EP si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
              },
              "dimensions": {
               "type": "object",
@@ -486,16 +479,12 @@
                 "items": {
                  "type": "string"
                 }
-               },
-               "alim": {
-                "type": "boolean",
-                "description": "Alimentation de ce seul logement par cette gaine ; préférer colonnes sur la gaine."
                }
               }
              }
             }
            },
-           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces, alim }]."
+           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces }]."
           }
          }
         }
@@ -539,7 +528,7 @@
     "properties": {
      "projet": {
       "type": "object",
-      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes) ; le logement entier (EF, ECS, chauffage) est alimenté par la gaine si celle-ci a colonnes = true, ou si le raccordement a alim = true. Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
+      "description": "Projet de gaines techniques : hypothèses, typologies de logement, pièces humides, et cages. Une cage a ses étages du bas vers le haut, ses gaines, et une grille de cellules : cellules[idGaine][indiceEtage] = liste de raccordements. Un raccordement = un logement (typologie) dont les pièces humides listées se raccordent à cette gaine (VMC, chutes EU et EV). Tout champ absent prend la valeur par défaut de gaine_technique_catalogue.",
       "required": [
        "cages"
       ],
@@ -626,6 +615,10 @@
          "ep": {
           "type": "object",
           "properties": {
+           "dansGaine": {
+            "type": "boolean",
+            "description": "Les descentes EP passent dans les gaines de logement (sinon elles ne sont pas comptées)."
+           },
            "zone": {
             "type": "string",
             "enum": [
@@ -635,50 +628,12 @@
            }
           }
          },
-         "ef": {
+         "fumees": {
           "type": "object",
           "properties": {
-           "materiau": {
-            "type": "string"
-           }
-          }
-         },
-         "ecs": {
-          "type": "object",
-          "properties": {
-           "materiau": {
-            "type": "string"
-           },
-           "bouclage": {
-            "type": "boolean"
-           },
-           "classe": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 6
-           },
-           "tDepart": {
-            "type": "number"
-           },
-           "chute": {
-            "type": "number"
-           },
-           "tAmbiance": {
-            "type": "number"
-           }
-          }
-         },
-         "chauffage": {
-          "type": "object",
-          "properties": {
-           "materiau": {
-            "type": "string"
-           },
-           "depart": {
-            "type": "number"
-           },
-           "retour": {
-            "type": "number"
+           "dansGaine": {
+            "type": "boolean",
+            "description": "Conduits de fumée des chaudières individuelles dans les gaines de logement."
            }
           }
          },
@@ -705,40 +660,19 @@
           "properties": {
            "ecart": {
             "type": "number",
-            "description": "mm entre conduits"
+            "description": "mm entre enveloppes de conduits"
            },
            "jeu": {
             "type": "number",
             "description": "mm aux parois"
            },
-           "piquage": {
+           "biseau": {
             "type": "number",
-            "description": "mm laissés libres devant les colonnes d'eau et de chauffage pour leurs piquages, vannes et raccords (150 par défaut, valeur de l'outil, aucun texte ne la chiffre ; 0 : jeu aux parois seul)"
+            "description": "mm entre l'axe d'un conduit et le bord de chacun de ses voisins, dans les deux sens : rangement en biseau pour les piquages de part et d'autre (50 par défaut, valeur de l'outil, aucun texte ne la chiffre)"
            },
            "isolantVmc": {
             "type": "number",
             "description": "mm, compté dans les dimensions (25 par défaut, aucun texte ne l'impose en volume chauffé)"
-           },
-           "cloison": {
-            "type": "number",
-            "description": "mm entre compartiments (gaz, électricité, courants faibles)"
-           },
-           "isolantEcs": {
-            "type": "number"
-           },
-           "isolantBouclage": {
-            "type": "number"
-           },
-           "isolantChauffage": {
-            "type": "number"
-           },
-           "isolantEf": {
-            "type": "number"
-           },
-           "rangees": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 3
            },
            "profondeurMax": {
             "type": "number"
@@ -752,7 +686,7 @@
        },
        "typologies": {
         "type": "object",
-        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier), chauffage (W) }.",
+        "description": "Code -> { nom, principales (nombre de pièces principales), pieces (pièces humides du logement entier) }.",
         "additionalProperties": {
          "type": "object",
          "properties": {
@@ -780,9 +714,6 @@
              "cellier"
             ]
            }
-          },
-          "chauffage": {
-           "type": "number"
           }
          }
         }
@@ -827,55 +758,13 @@
              "nom": {
               "type": "string"
              },
-             "colonnes": {
-              "type": "boolean",
-              "description": "La gaine porte les colonnes EF, ECS (et bouclage) et chauffage : chaque logement raccordé à cette gaine est alimenté par elle. Un logement n'est alimenté que par une gaine."
-             },
              "ep": {
               "type": "number",
-              "description": "Surface de toiture raccordée à la descente EP de la gaine, m²."
-             },
-             "gaz": {
-              "type": "number",
-              "description": "Diamètre extérieur de la conduite de gaz, mm ; placée dans un compartiment réservé au gaz."
+              "description": "Surface de toiture raccordée à la descente EP de la gaine, m² (si hypotheses.ep.dansGaine)."
              },
              "fumees": {
               "type": "number",
-              "description": "Diamètre extérieur du conduit de fumée, mm."
-             },
-             "elec": {
-              "type": "object",
-              "properties": {
-               "capacite": {
-                "type": "string",
-                "enum": [
-                 "200",
-                 "200ps",
-                 "400",
-                 "400ps"
-                ],
-                "description": "Capacité de la colonne électrique, NF C 14-100 tableau 18 (ps : avec emplacement pour pied de colonne)."
-               },
-               "l": {
-                "type": "number"
-               },
-               "p": {
-                "type": "number"
-               }
-              },
-              "description": "Gaine de colonne électrique, compartiment séparé par une paroi EI 60 ; l et p (mm) seulement pour agrandir les dimensions du tableau 18."
-             },
-             "cf": {
-              "type": "object",
-              "properties": {
-               "l": {
-                "type": "number"
-               },
-               "p": {
-                "type": "number"
-               }
-              },
-              "description": "Réservation courants faibles, mm."
+              "description": "Diamètre extérieur du conduit de fumée, mm (si hypotheses.fumees.dansGaine)."
              },
              "devoiement": {
               "type": "object",
@@ -889,7 +778,7 @@
                 "description": "indice de l'étage du dévoiement"
                }
               },
-              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes, descente EP et colonnes si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
+              "description": "La gaine rejoint la gaine vers à cet étage, chaque réseau dans son sens d'écoulement : chutes et descente EP si ses raccordements sont tous à cet étage ou au-dessus, VMC s'ils sont tous à cet étage ou au-dessous."
              },
              "dimensions": {
               "type": "object",
@@ -926,16 +815,12 @@
                 "items": {
                  "type": "string"
                 }
-               },
-               "alim": {
-                "type": "boolean",
-                "description": "Alimentation de ce seul logement par cette gaine ; préférer colonnes sur la gaine."
                }
               }
              }
             }
            },
-           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces, alim }]."
+           "description": "cellules[idGaine][indiceEtage] = [{ typo, pieces }]."
           }
          }
         }
@@ -972,7 +857,7 @@
   {
    "name": "gaine_technique_note",
    "title": "Note de calcul ou rapport pour l'architecte",
-   "description": "Produit, à la charte B27, la note de calcul (document note : hypothèses, typologies, schéma de colonne, résultats par gaine, VMC par colonne, encombrement, plans, accès, métré, contrôles, sources) ou le rapport pour l'architecte (document rapport : dimensions intérieures des gaines, compartiments, plans cotés, accès et trappes, schéma de colonne, prescriptions) pour le projet de la page. Option affaire : champs de la page de garde. L'indice ne change qu'à une nouvelle diffusion.",
+   "description": "Produit, à la charte B27, la note de calcul (document note : hypothèses, typologies, schéma de colonne, résultats par gaine, VMC par colonne, encombrement, plans, métré, contrôles, sources) ou le rapport pour l'architecte (document rapport : dimensions intérieures des gaines, plans cotés, schéma de colonne, prescriptions) pour le projet de la page. Option affaire : champs de la page de garde. L'indice ne change qu'à une nouvelle diffusion.",
    "inputSchema": {
     "type": "object",
     "properties": {

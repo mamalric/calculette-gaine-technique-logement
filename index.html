@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dimensionnement des gaines techniques de logement</title>
-<meta name="description" content="Gaines techniques des logements collectifs : débits VMC (arrêté de 1982 ou avis technique hygroréglable), chutes EU et EV, descentes EP, colonnes EF, ECS, bouclage, chauffage et gaz, encombrement et plan de chaque gaine, note de calcul.">
+<meta name="description" content="Gaines techniques des logements collectifs : débits VMC (arrêté de 1982 ou avis technique hygroréglable), chutes EU et EV, descente EP et conduit de fumée en option, conduits en biseau, encombrement et plan de chaque gaine, mode réunion, note de calcul.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Outils B27">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Dimensionnement des gaines techniques de logement">
-<meta property="og:description" content="Grille étages × gaines, tous les réseaux d'une gaine de logement, encombrement et plan, note de calcul B27.">
+<meta property="og:description" content="Gaine type en réunion ou grille étages × gaines : VMC et chutes de chaque gaine de logement, encombrement en biseau et plan, note de calcul B27.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <meta name="theme-color" content="#7da32f">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Pilotage par une IA">
 <link rel="describedby" type="application/json" href="b27-outil.json">
 <link rel="stylesheet" href="src/style.css?v=2">
-<link rel="stylesheet" href="src/gaine.css?v=4">
+<link rel="stylesheet" href="src/gaine.css?v=6">
 <script>try{var t=localStorage.getItem('calculette_ef_theme');document.documentElement.dataset.theme=t||'light';}catch(e){}</script>
 </head>
 <body>
@@ -24,20 +24,21 @@
   <span class="logo" data-ico="immeuble" data-ico-taille="20"></span>
   <div class="titre">
     <h1>Dimensionnement des gaines techniques de logement</h1>
-    <span class="sub">VMC, chutes, descentes, colonnes d'eau, chauffage et gaz de chaque gaine, encombrement et plan, étage par étage</span>
+    <span class="sub">VMC et chutes de chaque gaine de logement, encombrement en biseau et plan ; une gaine type en réunion, ou tout le projet étage par étage</span>
   </div>
   <span class="espace"></span>
   <div class="actions noprint">
     <button type="button" class="btn sec" id="bOuvrir" data-ico="ouvrir" title="Ouvrir un projet enregistré (.json)">Ouvrir</button>
     <button type="button" class="btn sec" id="bEnregistrer" data-ico="telecharger" title="Enregistrer le projet dans un fichier .json">Enregistrer</button>
     <button type="button" class="btn sec" id="btnSynthese" data-ico="copier" title="Synthèse en texte, à coller dans un mail ou une note">Synthèse</button>
-    <button type="button" class="btn" id="bRapport" data-ico="cadrer" title="Rapport pour l'architecte : dimensions des gaines, plans cotés, trappes et schéma de colonne, à enregistrer en PDF">Rapport architecte</button>
+    <button type="button" class="btn" id="bRapport" data-ico="cadrer" title="Rapport pour l'architecte : dimensions des gaines, plans cotés et schéma de colonne, à enregistrer en PDF">Rapport architecte</button>
     <button type="button" class="btn sec" id="bNote" data-ico="imprimante" title="Ouvrir la note de calcul à la charte B27, à enregistrer en PDF">Note de calcul</button>
     <input type="file" id="fichier" accept=".json,application/json" hidden>
     <button type="button" class="bouton-icone" id="btnTheme" aria-label="Changer de thème"></button>
     <button type="button" class="bouton-icone" id="btnApropos" data-ico="engrenage" aria-label="À propos et sources" title="À propos de l'outil"></button>
   </div>
   <nav class="onglets noprint" role="tablist" aria-label="Parties du calcul">
+    <button type="button" role="tab" id="tab-reunion" data-onglet="reunion" aria-controls="onglet-reunion" data-ico="jauge">Réunion</button>
     <button type="button" role="tab" id="tab-projet" data-onglet="projet" aria-controls="onglet-projet" data-ico="dossier">Projet et hypothèses</button>
     <button type="button" role="tab" id="tab-grille" data-onglet="grille" aria-controls="onglet-grille" data-ico="tableau">Grille étages × gaines</button>
     <button type="button" role="tab" id="tab-resultats" data-onglet="resultats" aria-controls="onglet-resultats" data-ico="succes">Résultats</button>
@@ -73,13 +74,32 @@
 <main class="wrap">
 
   <ol class="guide-gt noprint" id="guide" aria-label="Comment ça marche">
+    <li><button type="button" data-aller="reunion"><b>R</b><span><b>Réunion</b> : une gaine type en quelques clics, dimensions et plan tout de suite.</span></button></li>
     <li><button type="button" data-aller="projet"><b>1</b><span><b>Projet</b> : typologies et pièces humides. En esquisse, les valeurs par défaut suffisent.</span></button></li>
-    <li><button type="button" data-aller="grille"><b>2</b><span><b>Grille</b> : une colonne par gaine ; cliquez une case pour y raccorder un logement, l'en-tête pour la gaine qui porte les colonnes d'eau.</span></button></li>
-    <li><button type="button" data-aller="resultats"><b>3</b><span><b>Résultats</b> : plans cotés, trappes à reporter, rapport pour l'architecte.</span></button></li>
+    <li><button type="button" data-aller="grille"><b>2</b><span><b>Grille</b> : une colonne par gaine ; cliquez une case pour y raccorder un logement, l'en-tête pour les propriétés de la gaine.</span></button></li>
+    <li><button type="button" data-aller="resultats"><b>3</b><span><b>Résultats</b> : plans cotés, schéma de colonne, rapport pour l'architecte.</span></button></li>
   </ol>
 
+  <!-- ===================== Mode réunion ===================== -->
+  <section class="onglet" id="onglet-reunion" data-onglet="reunion" role="tabpanel" aria-labelledby="tab-reunion">
+    <div class="grille">
+      <div>
+        <div class="panel">
+          <h2 data-ico="jauge">Gaine type</h2>
+          <div class="body" id="reunionSaisie"></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2 data-ico="cadrer">Gaine à réserver</h2>
+          <div class="body" id="reunionResultat"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Projet et hypothèses ===================== -->
-  <section class="onglet" id="onglet-projet" data-onglet="projet" role="tabpanel" aria-labelledby="tab-projet">
+  <section class="onglet" id="onglet-projet" data-onglet="projet" role="tabpanel" aria-labelledby="tab-projet" hidden>
     <div class="grille">
       <div>
         <div class="panel">
@@ -91,15 +111,11 @@
           <div class="body" id="hypVmc"></div>
         </div>
         <div class="panel">
-          <h2 data-ico="tuyau">Évacuations</h2>
+          <h2 data-ico="tuyau">Évacuations et fumées</h2>
           <div class="body" id="hypEvac"></div>
         </div>
       </div>
       <div>
-        <div class="panel">
-          <h2 data-ico="goutte">Eau et chauffage</h2>
-          <div class="body" id="hypEau"></div>
-        </div>
         <div class="panel">
           <h2 data-ico="reglages">Bâtiment et encombrement</h2>
           <div class="body" id="hypBat"></div>
@@ -110,14 +126,14 @@
       <h2 data-ico="immeuble">Typologies de logement<span class="droite"><button type="button" class="btn sec petit" id="bAjoutTypo" data-ico="plus">Typologie</button></span></h2>
       <div class="body">
         <div class="tableau"><table class="res saisie-gt" id="tabTypologies"></table></div>
-        <p class="hint">Pièces humides du logement entier : elles fixent le débit des WC (unique ou multiple, arrêté de 1982) et la ligne de l'avis technique en hygroréglable ; l'équipement de ces pièces charge les colonnes d'eau de la gaine qui alimente le logement (case "Colonnes EF, ECS et chauffage" de la gaine). Puissance de chauffage : hypothèse du projet.</p>
+        <p class="hint">Pièces humides du logement entier : elles fixent le débit des WC (unique ou multiple, arrêté de 1982) et la ligne de l'avis technique en hygroréglable.</p>
       </div>
     </div>
     <div class="panel">
       <h2 data-ico="couches">Pièces humides et équipement</h2>
       <div class="body">
         <div class="tableau"><table class="res saisie-gt" id="tabPieces"></table></div>
-        <p class="hint">Appareils évacués par la pièce (chutes EU et EV, NF DTU 60.11 P2) et alimentés (colonnes EF et ECS, NF DTU 60.11 P1-1 ; l'eau chaude ne va ni aux WC, ni aux lave-linge, ni aux lave-vaisselle). Hypothèses de l'outil, à adapter au projet.</p>
+        <p class="hint">Appareils évacués par la pièce (chutes EU et EV, NF DTU 60.11 P2). Hypothèses de l'outil, à adapter au projet.</p>
       </div>
     </div>
   </section>
@@ -142,7 +158,7 @@
               <button type="button" class="btn sec petit" id="bGaine" data-ico="plus">Gaine</button>
             </div>
             <div class="tableau grille-defile"><table class="grille-gt" id="grilleGT"></table></div>
-            <p class="hint">Une case = une gaine à un étage. Cliquez-la pour y raccorder un ou plusieurs logements : les pièces humides qui s'y raccordent (VMC, chutes) et, si la gaine porte les colonnes d'eau et de chauffage, le logement entier (EF, ECS, chauffage ; icône goutte). Cliquez l'en-tête d'une gaine pour ses propriétés : colonnes d'eau, gaz, électricité, dévoiement. Le bouton à côté du nom d'un étage le recopie sur l'étage du dessus.</p>
+            <p class="hint">Une case = une gaine à un étage. Cliquez-la pour y raccorder un ou plusieurs logements et les pièces humides qui s'y raccordent (VMC, chutes). Cliquez l'en-tête d'une gaine pour ses propriétés : dévoiement, gaine prévue au plan, descente EP et conduit de fumée s'ils passent dans les gaines. Le bouton à côté du nom d'un étage le recopie sur l'étage du dessus.</p>
           </div>
         </div>
       </div>
@@ -168,19 +184,15 @@
     </div>
     <div class="panel">
       <h2 data-ico="cadrer">Plans des gaines : <span id="titrePlans"></span><span class="droite"><button type="button" class="btn petit" id="bRapport2" data-ico="cadrer" title="Rapport pour l'architecte, à enregistrer en PDF">Rapport architecte</button></span></h2>
-      <div class="body"><div class="plans-gt" id="plansGT"></div><p class="hint">Vues en plan à la même échelle, face d'accès en bas, en magenta ; la trappe ou la porte à prévoir y est dessinée en rectangle barré d'une croix, avec ses dimensions dessous (en pointillé quand aucune dimension n'est fixée). Les colonnes d'eau et de chauffage sont au premier rang, côté trappe, derrière la bande libre réservée à leurs piquages et vannes (tiretés magenta) ; VMC, chutes et descente EP se rangent derrière ou à côté. Cotes intérieures finies en mm : isolants (hachures ocre) et jeux compris, hors épaisseur des parois. Le gaz et l'électricité ont leur compartiment, séparé par une cloison (gris plein). Le bouton sous chaque plan l'enregistre en image PNG.</p></div>
-    </div>
-    <div class="panel">
-      <h2 data-ico="attention">Accès et trappes à reporter sur les plans : <span id="titreTrappes"></span></h2>
-      <div class="body"><div class="tableau"><table class="res" id="tabTrappes"></table></div><p class="hint">Dimensions minimales en mm, largeur × hauteur.Les trappes des colonnes d'eau viennent du NF DTU 60.1 P1-1-1 (§ 5.6) ; les tailles marquées "proposée" sont un choix de l'outil, aucun texte ne les fixe. Le degré coupe-feu ne vaut que si la gaine est elle-même coupe-feu (arrêté du 31 janvier 1986, art. 48).</p></div>
+      <div class="body"><div class="plans-gt" id="plansGT"></div><p class="hint">Vues en plan à la même échelle, face d'accès en bas, en magenta. Conduits rangés en biseau : chacun décalé de ses voisins, son axe (tirets de sa couleur) libre de part et d'autre pour les piquages. Cotes intérieures finies en mm : isolant (hachures ocre) et jeux compris, hors épaisseur des parois. Le bouton sous chaque plan l'enregistre en image PNG.</p></div>
     </div>
     <div class="panel">
       <h2 data-ico="immeuble">Schéma de colonne : <span id="titreSchema"></span><span class="droite"><button type="button" class="btn sec petit" id="bPngSchema" data-ico="telecharger" title="Enregistrer le schéma en image PNG">Image</button></span></h2>
-      <div class="body"><div class="schema-gt" id="schemaColonne"></div><p class="hint">Une colonne par gaine, de largeur représentative de son encombrement (pas à l'échelle) ; chaque réseau en un trait de sa couleur, un point à chaque piquage ; trappes en magenta ; en pied, diamètres et encombrement.</p></div>
+      <div class="body"><div class="schema-gt" id="schemaColonne"></div><p class="hint">Une colonne par gaine, de largeur représentative de son encombrement (pas à l'échelle) ; chaque réseau en un trait de sa couleur, un point à chaque piquage ; en pied, diamètres et encombrement.</p></div>
     </div>
     <div class="panel">
       <h2 data-ico="tableau">Métré : <span id="titreMetre"></span></h2>
-      <div class="body"><div class="tableau"><table class="res" id="tabMetre"></table></div><p class="hint">Longueurs verticales dans les gaines : étages traversés par chaque réseau multipliés par la hauteur d'étage, chauffage aller et retour. Une gaine dévoyée s'arrête à l'étage du dévoiement pour les réseaux qu'elle transmet. Hors parcours horizontaux (dévoiements, collecteurs, raccordements aux logements) et hors traversée de toiture : à ajouter pour le DPGF.</p></div>
+      <div class="body"><div class="tableau"><table class="res" id="tabMetre"></table></div><p class="hint">Longueurs verticales dans les gaines : étages traversés par chaque réseau multipliés par la hauteur d'étage. Une gaine dévoyée s'arrête à l'étage du dévoiement pour les réseaux qu'elle transmet. Hors parcours horizontaux (dévoiements, collecteurs, raccordements aux logements) et hors traversée de toiture : à ajouter pour le DPGF.</p></div>
     </div>
     <div class="panel">
       <h2 data-ico="reseau">VMC : détail par bouche et par section</h2>
@@ -206,16 +218,14 @@
 <script src="src/charte.js?v=2"></script>
 <script src="src/charte_b27.js?v=2"></script>
 <script src="src/note_b27.js?v=2"></script>
-<script src="src/donnees.js?v=5"></script>
+<script src="src/donnees.js?v=6"></script>
 <script src="src/avis_techniques.js?v=2"></script>
 <script src="src/moteurs/dtu6011p2.js?v=2"></script>
 <script src="src/moteurs/dtu6011p3.js?v=2"></script>
-<script src="src/moteurs/dtu6011.js?v=2"></script>
-<script src="src/moteurs/hydraulique.js?v=2"></script>
-<script src="src/gaine.js?v=5"></script>
-<script src="src/plan.js?v=5"></script>
+<script src="src/gaine.js?v=6"></script>
+<script src="src/plan.js?v=6"></script>
 <script src="src/pilotage_ia.js?v=2"></script>
-<script src="src/api_ia.js?v=5"></script>
-<script src="src/page.js?v=5"></script>
+<script src="src/api_ia.js?v=6"></script>
+<script src="src/page.js?v=6"></script>
 </body>
 </html>

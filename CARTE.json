@@ -2,8 +2,8 @@
  "format": "carte-projet 1",
  "titre": "Calculette Gaine technique logement : le parcours de l'utilisateur",
  "sous_titre": [
-  "Version 2, validée le 2026-12-05",
-  "Recentrée sur le besoin précisé par Marius le 2026-12-05 : pré-dimensionner les gaines en réunion avec l'architecte et lui donner des images des gaines."
+  "Version 3, validée le 2026-12-05",
+  "Recentrée le 2026-12-05 : VMC, EV et EU, EP et fumées en option ; colonnes, gaz, électricité et trappes hors de l'outil ; conduits en biseau ; mode réunion."
  ],
  "legende": {
   "x": 1080.0,
@@ -102,7 +102,7 @@
    "etat": "fait",
    "titre": "Chaque gaine : contenu et contraintes",
    "texte": [
-    "réseaux ; gaine qui porte les colonnes d'eau ; gaz et électricité dans leur compartiment ; gaine dessinée contrôlée"
+    "VMC, EV et EU ; descente EP et conduit de fumée en option (hypothèses) ; gaine dessinée contrôlée"
    ],
    "note": ""
   },
@@ -138,10 +138,10 @@
    "y": 320.0,
    "l": 230.0,
    "h": 80.0,
-   "etat": "a_faire",
+   "etat": "fait",
    "titre": "Mode réunion",
    "texte": [
-    "une gaine en quelques clics : étages, logements par étage, réseaux ; réponse immédiate"
+    "une gaine type en quelques clics : étages, pièces raccordées par étage, VMC ; dimensions, plan, gaine proposée contrôlée"
    ],
    "note": ""
   },
@@ -204,9 +204,9 @@
    "l": 240.0,
    "h": 80.0,
    "etat": "fait",
-   "titre": "Chutes EU, EV et EP",
+   "titre": "Chutes EU et EV, descente EP",
    "texte": [
-    "NF DTU 60.11 P2 et P3, moteurs des Calculettes Eau usée et Eaux pluviales"
+    "NF DTU 60.11 P2 et P3, moteurs des Calculettes Eau usée et Eaux pluviales ; EP en option"
    ],
    "note": ""
   },
@@ -216,10 +216,10 @@
    "y": 780.0,
    "l": 240.0,
    "h": 80.0,
-   "etat": "fait",
-   "titre": "Colonnes EF, ECS, chauffage, gaz",
+   "etat": "de_cote",
+   "titre": "Colonnes EF, ECS, chauffage",
    "texte": [
-    "moteurs des Calculettes Eau froide et Chauffage, méthode de la Calculette ECS ; colonnes portées par la gaine cochée"
+    "en gaine palière, avec d'autres règles : hors de la gaine de logement"
    ],
    "note": ""
   },
@@ -232,9 +232,9 @@
    "etat": "en_cours",
    "titre": "Encombrement de la gaine",
    "texte": [
-    "dimensions intérieures finies, isolants compris, à partir de tout ce que la gaine contient ; variantes de forme pour la profondeur ou la largeur que propose l'architecte"
+    "conduits rangés en biseau, chaque axe libre pour les piquages de part et d'autre ; dimensions intérieures finies, isolant VMC compris ; profondeur ou largeur maximale"
    ],
-   "note": "écarts, jeux, isolants et bande des piquages à confirmer ; variantes de forme à faire"
+   "note": "jeu en biseau (50 mm), écart, jeux et isolant à confirmer"
   },
   {
    "id": "c7",
@@ -242,10 +242,10 @@
    "y": 660.0,
    "l": 240.0,
    "h": 80.0,
-   "etat": "fait",
-   "titre": "Compartiments réglementaires",
+   "etat": "de_cote",
+   "titre": "Gaz et électricité",
    "texte": [
-    "gaz en gaine réservée et ventilée (NF DTU 61.1 P3 et P5), électricité derrière cloison EI60 (NF C 14-100)"
+    "en gaine palière (NF DTU 61.1 P5, NF C 14-100) : hors de la gaine de logement"
    ],
    "note": ""
   },
@@ -255,10 +255,10 @@
    "y": 780.0,
    "l": 240.0,
    "h": 80.0,
-   "etat": "fait",
+   "etat": "de_cote",
    "titre": "Accès et trappes",
    "texte": [
-    "colonnes d'eau et de chauffage côté trappe, bande des piquages ; trappe d'eau 0,40 × 0,60 m au moins ; panneaux VMC ; chutes sans accès"
+    "dépendent du niveau et de ce qu'il porte : sortis de l'outil ; calculette de trappes à part, une autre fois"
    ],
    "note": ""
   },
@@ -271,7 +271,7 @@
    "etat": "fait",
    "titre": "Contrôles et alertes",
    "texte": [
-    "trappe au pied (NF DTU 68.3 P1-1-2 § 7.4.5.1), parois, trappes, recoupement (arrêté du 31/01/1986)"
+    "gaine prévue trop petite, diamètre hors tableau, parois et recoupement (arrêté du 31/01/1986)"
    ],
    "note": ""
   },
@@ -297,7 +297,7 @@
    "etat": "fait",
    "titre": "Pilotage par une IA",
    "texte": [
-    "convention b27-outil 1 : window.B27, WebMCP, llms.txt, serveur MCP"
+    "convention b27-outil 1 : window.B27, WebMCP, llms.txt, serveur MCP ; outil gaine type"
    ],
    "note": ""
   },
@@ -310,7 +310,7 @@
    "etat": "fait",
    "titre": "Métré",
    "texte": [
-    "conduits, chutes et colonnes par diamètre et par cage, pour le DPGF"
+    "conduits VMC, chutes, EP et fumées par diamètre et par cage, pour le DPGF"
    ],
    "note": ""
   },
@@ -323,7 +323,7 @@
    "etat": "fait",
    "titre": "Tableau et schéma de colonne",
    "texte": [
-    "par gaine : débits, diamètres, réseaux, dimensions ; schéma unifilaire, piquages à chaque niveau, trappes"
+    "par gaine : débits, diamètres, dimensions ; schéma unifilaire, piquages à chaque niveau"
    ],
    "note": ""
   },
@@ -336,7 +336,7 @@
    "etat": "en_cours",
    "titre": "Plan de la gaine pour l'architecte",
    "texte": [
-    "plans cotés à la même échelle, compartiments, face d'accès en magenta, trappes ; image PNG et rapport PDF"
+    "plans cotés à la même échelle, conduits en biseau, axes des piquages, face d'accès en magenta ; image PNG et rapport PDF"
    ],
    "note": "téléchargement PNG et PDF à essayer"
   },
@@ -412,10 +412,10 @@
    "l": 760.0,
    "h": 165.0,
    "lignes": [
-    "Décidé le 2026-12-04 : tous les réseaux d'un logement ; encombrement et plan dès la version 1 ; tous les avis hygro au choix ; saisie dans l'esprit de la grille Excel. Validé le 2026-12-05 : un dévoiement suit le sens de chaque réseau ; version 2 de la carte.",
-    "Besoin précisé le 2026-12-05 (idée d'un collègue) : prendre les devants en esquisse et APS, répondre en quelques secondes à l'architecte et lui donner des images des gaines.",
-    "Choix par défaut, à confirmer : images PNG par plan et rapport PDF ; gaz en option, dans son compartiment ; courants faibles dans un compartiment à part.",
-    "Question ouverte : pour le mode réunion, partir d'une gaine type (logements par étage, nombre d'étages) suffit-il ?"
+    "Décidé le 2026-12-04 : encombrement et plan dès la version 1 ; tous les avis hygro au choix ; saisie dans l'esprit de la grille Excel. Validé le 2026-12-05 : dévoiement dans le sens de chaque réseau ; versions 2 et 3.",
+    "Version 3 validée le 2026-12-05 : gaine de logement à VMC, EV et EU, descente EP et conduit de fumée en option ; colonnes, gaz, électricité et trappes hors de l'outil ; conduits en biseau au lieu de la bande de piquages ; mode réunion.",
+    "À confirmer : jeu en biseau de 50 mm (un piquage DN 50 passe avec 25 mm de jeu), écart, jeux et isolant VMC de l'outil.",
+    "Questions ouvertes : calculette de trappes à part, une autre fois ; un outil pour la gaine palière (colonnes, gaz, électricité) ?"
    ],
    "italique": false
   }
@@ -539,18 +539,6 @@
    "points": []
   },
   {
-   "de": "c8",
-   "vers": "c5",
-   "libelle": "",
-   "pointille": false,
-   "points": [
-    [
-     950.0,
-     820.0
-    ]
-   ]
-  },
-  {
    "de": "c5",
    "vers": "c6",
    "libelle": "",
@@ -565,27 +553,6 @@
   {
    "de": "c5",
    "vers": "s2",
-   "libelle": "",
-   "pointille": false,
-   "points": []
-  },
-  {
-   "de": "c5",
-   "vers": "c7",
-   "libelle": "",
-   "pointille": false,
-   "points": []
-  },
-  {
-   "de": "c7",
-   "vers": "c9",
-   "libelle": "",
-   "pointille": false,
-   "points": []
-  },
-  {
-   "de": "c9",
-   "vers": "s3",
    "libelle": "",
    "pointille": false,
    "points": []
@@ -629,6 +596,22 @@
     [
      1655.0,
      1110.0
+    ]
+   ]
+  },
+  {
+   "de": "c5",
+   "vers": "s3",
+   "libelle": "",
+   "pointille": false,
+   "points": [
+    [
+     1180.0,
+     920.0
+    ],
+    [
+     1400.0,
+     920.0
     ]
    ]
   }

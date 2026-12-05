@@ -1,20 +1,21 @@
 # Calculette Gaine technique logement (outils B27)
 
-> Gaines techniques des logements collectifs, saisies sur une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8 et P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical ; chutes EU et EV (NF DTU 60.11 P2), descentes EP (NF DTU 60.11 P3), colonnes EF et ECS (NF DTU 60.11 P1-1), retour de bouclage, chauffage ; gaz, fumées, électricité et courants faibles saisis ; encombrement intérieur minimal et plan de chaque gaine, dévoiements en chaîne. Un agent peut calculer, contrôler la conformité et produire la note de calcul : mêmes outils dans la page (window.B27 et WebMCP), en Node et par un serveur MCP local.
+> Gaines techniques des logements collectifs, pour une gaine type en réunion ou pour tout un projet saisi sur une grille étages × gaines : débits VMC par bouche (arrêté du 24 mars 1982 en autoréglable, annexe de l'avis technique choisi en hygroréglable), foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1 § 5.1.8 et P1-1-2, CPT VMC Hygro / habitat collectif, cahier du CSTB 3827_V1), diamètre du conduit vertical ; chutes EU et EV (NF DTU 60.11 P2) ; en option descente EP (NF DTU 60.11 P3) et conduit de fumée saisi ; conduits rangés en biseau, encombrement intérieur minimal et plan de chaque gaine, dévoiements en chaîne. Colonnes d'eau et de chauffage, gaz, électricité et trappes sont hors de l'outil (gaine palière). Un agent peut calculer, contrôler la conformité et produire la note de calcul : mêmes outils dans la page (window.B27 et WebMCP), en Node et par un serveur MCP local.
 
 Outil d'aide au dimensionnement à usage professionnel : il ne remplace pas le jugement de l'ingénieur, qui vérifie les hypothèses et signe la note. Un avis technique ne vaut que dans son domaine d'emploi et sa période de validité. Rien n'est envoyé à un serveur : le calcul tourne dans le navigateur ou dans Node.
 
 ## Trois façons de piloter
 
-1. Agent qui pilote un navigateur : ouvrir `index.html`, puis en JavaScript `B27.outils()` pour la liste et `await B27.appeler(nom, entree)` pour lancer un outil. Raccourcis : `B27.catalogue()`, `B27.exemple()`, `B27.calculer(projet)`, `B27.charger(projet)`, `B27.lire()`, `B27.restaurer()`, `B27.note({ sortie: "ouvrir" })`. Dans un navigateur qui propose WebMCP, les mêmes outils sont déclarés par `document.modelContext.registerTool`.
-2. Agent qui exécute du code : `node -e "const IA = require('./src/api_ia.js'); console.log(JSON.stringify(IA.calculer(IA.exemple()).resume, null, 1))"` depuis le dossier de la calculette (le module charge `src/gaine.js`, `src/donnees.js`, `src/avis_techniques.js` et `src/moteurs/`). Fonctions : `IA.catalogue()`, `IA.exemple()`, `IA.calculer(projet)`, qui rend `{ projet, resultat, resume }` : le projet complété, le résultat brut du moteur et le résumé, seul à lire.
+1. Agent qui pilote un navigateur : ouvrir `index.html`, puis en JavaScript `B27.outils()` pour la liste et `await B27.appeler(nom, entree)` pour lancer un outil. Raccourcis : `B27.catalogue()`, `B27.exemple()`, `B27.type(gaine)`, `B27.calculer(projet)`, `B27.charger(projet)`, `B27.lire()`, `B27.restaurer()`, `B27.note({ sortie: "ouvrir" })`. Dans un navigateur qui propose WebMCP, les mêmes outils sont déclarés par `document.modelContext.registerTool`.
+2. Agent qui exécute du code : `node -e "const IA = require('./src/api_ia.js'); console.log(JSON.stringify(IA.calculer(IA.exemple()).resume, null, 1))"` depuis le dossier de la calculette (le module charge `src/gaine.js`, `src/donnees.js`, `src/avis_techniques.js` et `src/moteurs/`). Fonctions : `IA.catalogue()`, `IA.exemple()`, `IA.gaineType(gaine)`, `IA.calculer(projet)`, qui rend `{ projet, resultat, resume }` : le projet complété, le résultat brut du moteur et le résumé, seul à lire.
 3. Serveur MCP local (transport stdio, MCP 2026-07-28 et 2025-11-25) : `claude mcp add calculette-gaine-technique -- node <dossier de la calculette>/src/mcp_serveur.js`.
 
 ## Outils
 
-- `gaine_technique_catalogue` : réseaux d'une gaine, hypothèses par défaut, typologies et pièces humides par défaut, appareils d'évacuation et d'alimentation, avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes).
+- `gaine_technique_catalogue` : réseaux d'une gaine, hypothèses par défaut, typologies et pièces humides par défaut, appareils évacués, avis techniques de VMC hygroréglable collective relevés (identifiant, référence, validité, systèmes).
 - `gaine_technique_exemple` : une cage de trois niveaux et onze gaines en hygroréglable B, au bon format, à recopier.
-- `gaine_technique_calculer { projet }` : par gaine, débits et diamètres de chaque réseau, dimensions intérieures finies par compartiment (fluides, gaz, électricité, courants faibles), accès et trappes à reporter sur les plans, contrôle de la gaine prévue, alertes.
+- `gaine_technique_type { etages, raccordements, ep, fumees, proposee }` : gaine type du mode réunion, mêmes logements et pièces raccordés à chaque étage ; débits, diamètres, dimensions intérieures finies, contrôle de la gaine proposée par l'architecte.
+- `gaine_technique_calculer { projet }` : par gaine, débits et diamètres de chaque réseau, dimensions intérieures finies (conduits en biseau, positions en mm), contrôle de la gaine prévue, alertes.
 - Dans la page seulement : `gaine_technique_lire`, `gaine_technique_charger { projet }`, `gaine_technique_restaurer`, `gaine_technique_note { document, affaire, sortie }` (`document` : `note` pour la note de calcul, `rapport` pour le rapport à l'architecte).
 
 Chaque calcul rend un résumé : `conforme`, `verdict`, par cage et par gaine les valeurs en unités explicites (`qmax_m3h`, `diametre_mm`, `dn`, `q_ls`, `de_mm`, `encombrement_mm`...), `alertes` qui citent le texte, `hypotheses`, `prescriptions` à reporter, `erreurs` et `completions` (valeurs prises par défaut).
@@ -24,28 +25,29 @@ Chaque calcul rend un résumé : `conforme`, `verdict`, par cage et par gaine le
 Le schéma JSON complet est dans `b27-outil.json` (outil `gaine_technique_calculer`).
 
 - `hypotheses.vmc.systeme` : `auto` (autoréglable, arrêté de 1982) ou `avis` ; avec `avis`, `hypotheses.vmc.avis` est l'identifiant d'un avis du catalogue et `systemeAvis` l'indice de son système (hygro A, hygro B, hygro gaz...).
-- `typologies` : code du logement vers `{ nom, principales, pieces, chauffage }` ; `pieces` liste les pièces humides du logement entier (codes du catalogue : `cuisine`, `sdb`, `sde`, `sdbwc`, `wc`, `wc2`, `sde2`, `cellier`...).
-- `cages` : `etages` du bas vers le haut, `gaines` (`id`, `nom`, `ep` en m² de toiture raccordée, `gaz` et `fumees` en mm de diamètre extérieur, `colonnes: true` sur la gaine qui porte les colonnes EF, ECS et chauffage, `elec { capacite }` (200, 200ps, 400, 400ps, NF C 14-100 tableau 18 ; `l`, `p` seulement pour agrandir), `cf { l, p }` mm, `devoiement { vers, etage }`, `dimensions { l, p }` de la gaine prévue), et `cellules[idGaine][indiceEtage]` = liste de raccordements `{ typo, pieces, alim }`.
-- Un raccordement relie à la gaine les pièces humides `pieces` d'un logement de la typologie `typo` (bouches VMC et appareils évacués) ; le logement entier (EF, ECS, chauffage) est alimenté par la gaine qui a `colonnes: true` (ou, pour ce seul raccordement, `alim: true`). Un logement n'est alimenté que par une gaine.
-- Une gaine est une colonne VMC : son coefficient de foisonnement se calcule sur ses propres bouches ; une gaine dévoyée garde son coefficient. Ses réseaux passent dans la gaine d'arrivée à l'étage du dévoiement dans leur sens d'écoulement : chutes, descente EP et colonnes si la gaine dévoyée est au-dessus de cet étage, VMC si elle est au-dessous ; une gaine raccordée de part et d'autre de cet étage est refusée.
+- `typologies` : code du logement vers `{ nom, principales, pieces }` ; `pieces` liste les pièces humides du logement entier (codes du catalogue : `cuisine`, `sdb`, `sde`, `sdbwc`, `wc`, `wc2`, `sde2`, `cellier`...).
+- `hypotheses.ep.dansGaine` et `hypotheses.fumees.dansGaine` : les descentes EP, les conduits de fumée des chaudières individuelles passent-ils dans les gaines de logement ; sinon ils ne sont pas comptés. `hypotheses.encombrement.biseau` : place entre l'axe d'un conduit et le bord de ses voisins (50 mm par défaut, valeur de l'outil).
+- `cages` : `etages` du bas vers le haut, `gaines` (`id`, `nom`, `ep` en m² de toiture raccordée, `fumees` en mm de diamètre extérieur, `devoiement { vers, etage }`, `dimensions { l, p }` de la gaine prévue), et `cellules[idGaine][indiceEtage]` = liste de raccordements `{ typo, pieces }`.
+- Un raccordement relie à la gaine les pièces humides `pieces` d'un logement de la typologie `typo` (bouches VMC et appareils évacués).
+- Une gaine est une colonne VMC : son coefficient de foisonnement se calcule sur ses propres bouches ; une gaine dévoyée garde son coefficient. Ses réseaux passent dans la gaine d'arrivée à l'étage du dévoiement dans leur sens d'écoulement : chutes et descente EP si la gaine dévoyée est au-dessus de cet étage, VMC si elle est au-dessous ; une gaine raccordée de part et d'autre de cet étage est refusée.
 
 ## Déroulé type
 
-1. Lire `gaine_technique_catalogue` et `gaine_technique_exemple`.
+1. Lire `gaine_technique_catalogue` et `gaine_technique_exemple`. Pour une réponse rapide en réunion : `gaine_technique_type`.
 2. Choisir le système de ventilation et l'avis technique, décrire les typologies, puis la grille de chaque cage.
 3. `gaine_technique_calculer`, corriger les erreurs, rapporter le verdict, les alertes, les prescriptions et les completions à l'utilisateur.
-4. Note de calcul ou rapport pour l'architecte : dans la page, `gaine_technique_charger` puis `gaine_technique_note` (`document: "rapport"` pour le rapport : dimensions des gaines, plans cotés, accès et trappes, schéma de colonne). L'indice de la note ne change qu'à une nouvelle diffusion.
+4. Note de calcul ou rapport pour l'architecte : dans la page, `gaine_technique_charger` puis `gaine_technique_note` (`document: "rapport"` pour le rapport : dimensions des gaines, plans cotés, schéma de colonne). L'indice de la note ne change qu'à une nouvelle diffusion.
 
 ## Règles pour l'agent
 
 - Ne jamais rendre un débit, un diamètre ou un encombrement sans le verdict, les alertes et les valeurs prises par défaut.
-- Le choix de l'avis technique, l'équipement des pièces, les puissances de chauffage et les épaisseurs d'isolant sont des choix de l'ingénieur : les lui faire confirmer.
+- Le choix de l'avis technique, l'équipement des pièces, le passage des descentes EP et des conduits de fumée dans les gaines, l'isolant VMC et le jeu en biseau sont des choix de l'ingénieur : les lui faire confirmer.
 - `charger` remplace le projet saisi par l'utilisateur dans la page ; `restaurer` le remet.
 
 ## Documents
 
 - [Description des outils](b27-outil.json): noms, rôles et schémas JSON des entrées, page, moteurs, serveur MCP
-- [Calculette](index.html): grille étages × gaines, résultats, plans et note de calcul
+- [Calculette](index.html): mode réunion, grille étages × gaines, résultats, plans et note de calcul
 - [Module des outils](src/api_ia.js): schémas, calcul et résumé, page et Node
 - [Moteur des gaines](src/gaine.js): charges par étage, dévoiements, réseaux, encombrement
 - [Données](src/donnees.js): valeurs relevées dans les textes, source rappelée sur chacune

@@ -3,32 +3,29 @@
 
    Le projet décrit, pour chaque cage, ses étages (du bas vers le haut), ses gaines et, dans une
    grille étages × gaines comme l'ancien Excel, les raccordements de chaque case : un logement
-   (typologie), les pièces humides raccordées à cette gaine et, si ses colonnes l'alimentent, le
-   logement entier (eau froide, eau chaude, chauffage, gaz).
+   (typologie) et les pièces humides raccordées à cette gaine.
 
-   Chaque réseau est calculé par le moteur repris de la calculette B27 correspondante (copies à
-   l'identique dans src/moteurs/) :
+   Version 3 : la gaine technique de logement porte la VMC et les chutes EU et EV, et en option la
+   descente EP et le conduit de fumée (chaudières individuelles). Les colonnes d'eau et de
+   chauffage, le gaz et l'électricité vont en gaine palière, hors de l'outil ; les trappes aussi.
    - VMC : arrêté du 24 mars 1982 (autoréglable) ou avis technique choisi (hygroréglable), débits
      de dimensionnement par bouche, foisonnement colonne par colonne et fuites (NF DTU 68.3 P1-1-1
      § 5.1.8, P1-1-2 § 5.1.4 à 5.1.7, CPT VMC Hygro / habitat collectif § 3.3), diamètre par le
      tableau 1 du NF DTU 68.3 P1-1-2 ;
    - chutes EU et EV : NF DTU 60.11 P2 (moteur de la Calculette Eau usée) ;
-   - descente EP : NF DTU 60.11 P3 (moteur de la Calculette Eaux pluviales) ;
-   - colonnes EF et ECS : NF DTU 60.11 P1-1 (moteur de la Calculette Eau froide) ; retour de
-     bouclage : méthode des pertes de la Calculette ECS et Bouclage (guide COSTIC 2021) ;
-   - chauffage : moteur hydraulique de la Calculette Chauffage et eau glacée ;
-   - gaz, conduit de fumée, électricité, courants faibles : encombrement saisi.
+   - descente EP : NF DTU 60.11 P3 (moteur de la Calculette Eaux pluviales), surface saisie ;
+   - conduit de fumée : diamètre saisi.
    Les charges se cumulent vers l'extrémité de chaque réseau : vers le haut pour la VMC (groupe
-   d'extraction en toiture), vers le bas pour les autres (collecteur, production, comptage).
-   Une gaine dévoyée porte ses réseaux dans une autre gaine à un étage donné, en chaîne. */
+   d'extraction en toiture), vers le bas pour les chutes et la descente.
+   Une gaine dévoyée porte ses réseaux dans une autre gaine à un étage donné, en chaîne.
+   Les conduits sont rangés en biseau : chacun décalé de ses voisins en largeur et en profondeur,
+   pour que ses piquages partent de part et d'autre sans buter sur la colonne d'un autre réseau. */
 (function (racine) {
   "use strict";
   const charger = (g, f) => (racine && racine[g]) || (typeof require === "function" ? require(f) : null);
   const DON = charger("DONNEES_GT", "./donnees.js");
   const P2 = charger("DTU6011P2", "./moteurs/dtu6011p2.js");
   const P3 = charger("DTU6011P3", "./moteurs/dtu6011p3.js");
-  const P11 = charger("DTU6011", "./moteurs/dtu6011.js");
-  const HY = charger("HYDRAULIQUE", "./moteurs/hydraulique.js");
   let AVIS = null;
   function avisTechniques() {
     if (!AVIS) AVIS = charger("AVIS_TECHNIQUES", "./avis_techniques.js") || { liste: [] };
@@ -41,18 +38,11 @@
 
   /* ------------------------------------------------------------------ réseaux */
   const RESEAUX = {
-    vmc:       { nom: "VMC",            court: "VMC", couleur: "#2f7fb8", sens: "haut", auto: true },
-    eu:        { nom: "Chute EU",       court: "EU",  couleur: "#8a6d3b", sens: "bas",  auto: true },
-    ev:        { nom: "Chute EV",       court: "EV",  couleur: "#5b4a2e", sens: "bas",  auto: true },
-    ep:        { nom: "Descente EP",    court: "EP",  couleur: "#3a9fb0", sens: "bas" },
-    ef:        { nom: "Colonne EF",     court: "EF",  couleur: "#2e6fd1", sens: "bas",  alim: true },
-    ecs:       { nom: "Colonne ECS",    court: "ECS", couleur: "#d1452e", sens: "bas",  alim: true },
-    bouclage:  { nom: "Retour bouclage ECS", court: "BCL", couleur: "#e08a6e", sens: "bas", alim: true },
-    chauffage: { nom: "Chauffage aller et retour", court: "CH", couleur: "#c0392b", sens: "bas", alim: true },
-    gaz:       { nom: "Conduite de gaz", court: "GAZ", couleur: "#d4a017", sens: "bas" },
-    fumees:    { nom: "Conduit de fumée", court: "FUM", couleur: "#666666", sens: "haut" },
-    elec:      { nom: "Électricité",     court: "ÉLEC", couleur: "#7b52ab" },
-    cf:        { nom: "Courants faibles", court: "CF", couleur: "#9b7fc9" }
+    vmc:    { nom: "VMC",              court: "VMC", couleur: "#2f7fb8", sens: "haut" },
+    eu:     { nom: "Chute EU",         court: "EU",  couleur: "#8a6d3b", sens: "bas" },
+    ev:     { nom: "Chute EV",         court: "EV",  couleur: "#5b4a2e", sens: "bas" },
+    ep:     { nom: "Descente EP",      court: "EP",  couleur: "#3a9fb0", sens: "bas" },
+    fumees: { nom: "Conduit de fumée", court: "FUM", couleur: "#666666", sens: "haut" }
   };
   const ORDRE = Object.keys(RESEAUX);
 
@@ -62,18 +52,20 @@
     return {
       vmc: { systeme: "autoreglable", avis: "", systemeAvis: 0, fuites: "neuf", cuisineBiDebit: true, temporisation2030: true, cellier: 15, lignes: {} },
       eu: { materiau: "pvc", embranchement: "sup45", utilisation: "collectif" },
-      ep: { zone: "metropole" },
-      ef: { materiau: "cuivre", sansEcs: ["wc", "lavelinge", "lavevaisselle"] },
-      ecs: { materiau: "cuivre", bouclage: true, classe: 4, tDepart: 60, chute: 5, tAmbiance: 20 },
-      chauffage: { materiau: "acier", depart: 70, retour: 50 },
+      ep: { dansGaine: false, zone: "metropole" },
+      fumees: { dansGaine: false },
       batiment: { famille: "3A", hauteurEtage: 2.8 },
-      encombrement: { ecart: E.ecart, jeu: E.jeu, piquage: E.piquage, isolantVmc: E.isolantVmc, isolantEcs: E.isolantEcs, isolantBouclage: E.isolantBouclage, isolantChauffage: E.isolantChauffage, isolantEf: E.isolantEf, cloison: E.cloison, rangees: 0, profondeurMax: 0, largeurMax: 0 }
+      encombrement: { ecart: E.ecart, jeu: E.jeu, biseau: E.biseau, isolantVmc: E.isolantVmc, profondeurMax: 0, largeurMax: 0 }
     };
   }
   function typologiesParDefaut() {
     const T = {};
-    for (const [id, t] of Object.entries(DON.TYPES)) T[id] = { nom: t.nom, principales: t.principales, pieces: t.pieces.slice(), chauffage: t.chauffage, gazCuisson: false, gazChaudiere: 0 };
+    for (const [id, t] of Object.entries(DON.TYPES)) T[id] = { nom: t.nom, principales: t.principales, pieces: t.pieces.slice() };
     return T;
+  }
+  /* Gaine type du mode réunion : mêmes raccordements à chacun de ses étages. */
+  function reunionParDefaut() {
+    return { etages: 5, raccordements: [{ typo: "T3", pieces: ["cuisine", "sdb", "wc"] }], ep: 0, fumees: 0, proposee: null };
   }
   function nouveauProjet() {
     return {
@@ -82,7 +74,8 @@
       hypotheses: hypothesesParDefaut(),
       typologies: typologiesParDefaut(),
       pieces: clone(DON.PIECES),
-      cages: [nouvelleCage("A")]
+      cages: [nouvelleCage("A")],
+      reunion: reunionParDefaut()
     };
   }
   function nouvelleCage(nom) {
@@ -94,7 +87,7 @@
     };
   }
   function nouvelleGaine(nom) {
-    return { id: "g" + Math.random().toString(36).slice(2, 7), nom, colonnes: false, ep: 0, gaz: 0, fumees: 0, elec: null, cf: null, devoiement: null, dimensions: null };
+    return { id: "g" + Math.random().toString(36).slice(2, 7), nom, ep: 0, fumees: 0, devoiement: null, dimensions: null };
   }
 
   /* Complète un projet lu (fichier, agent) avec les valeurs par défaut, sans écraser la saisie. */
@@ -110,8 +103,6 @@
     for (const t of Object.values(p.typologies)) {
       t.principales = Math.max(1, Math.round(num(t.principales, 1)));
       t.pieces = Array.isArray(t.pieces) ? t.pieces : [];
-      t.chauffage = num(t.chauffage, 0);
-      t.gazChaudiere = num(t.gazChaudiere, 0);
     }
     p.pieces = Object.assign(clone(DON.PIECES), p.pieces || {});
     p.cages = Array.isArray(p.cages) && p.cages.length ? p.cages : [nouvelleCage("A")];
@@ -122,6 +113,7 @@
       c.gaines.forEach((g, i) => { g.id = g.id || "g" + (i + 1); g.nom = g.nom != null ? String(g.nom) : String(i + 1); });
       c.cellules = c.cellules || {};
     }
+    p.reunion = Object.assign(reunionParDefaut(), p.reunion || {});
     return p;
   }
 
@@ -236,7 +228,7 @@
     const n = cage.etages.length;
     const ch = [];
     for (let e = 0; e < n; e++) {
-      const c = { bouches: [], eu: {}, ev: {}, ef: {}, ecs: {}, chauffage: 0, logementsAlim: 0, gazLogements: [] };
+      const c = { bouches: [], eu: {}, ev: {} };
       for (const r of raccordements(cage, g.id, e)) {
         const typo = T[r.typo];
         if (!typo) { alertes.push({ niveau: "erreur", texte: `${cage.nom}, gaine ${g.nom}, ${cage.etages[e]} : typologie "${r.typo}" inconnue` }); continue; }
@@ -252,16 +244,6 @@
             const cible = app.reseau === "ev" ? c.ev : c.eu;
             cible[a] = (cible[a] || 0) + nb;
           }
-        }
-        if (r.alim || g.colonnes) {
-          c.logementsAlim++;
-          for (const pid of typo.pieces) for (const [a, nb] of Object.entries((P[pid] || {}).appareils || {})) {
-            if (!P11.APPAREILS.find(x => x.id === a)) continue;
-            c.ef[a] = (c.ef[a] || 0) + nb;
-            if (!H.ef.sansEcs.includes(a)) c.ecs[a] = (c.ecs[a] || 0) + nb;
-          }
-          c.chauffage += num(typo.chauffage, 0);
-          c.gazLogements.push(r.typo);
         }
       }
       ch.push(c);
@@ -299,10 +281,9 @@
     }
 
     /* Dévoiements : chaque réseau passe dans la gaine d'arrivée dans son sens d'écoulement.
-       Gaine dévoyée au-dessus de l'étage du dévoiement : ses chutes, sa descente EP et ses
-       colonnes (alimentées par le bas) rejoignent la gaine d'arrivée, sa VMC continue seule
-       jusqu'en toiture. Gaine dévoyée au-dessous : sa VMC rejoint la gaine d'arrivée vers le
-       haut, ses chutes et colonnes restent dans la gaine. Raccordements de part et d'autre :
+       Gaine dévoyée au-dessus de l'étage du dévoiement : ses chutes et sa descente EP rejoignent
+       la gaine d'arrivée, sa VMC continue seule jusqu'en toiture. Gaine dévoyée au-dessous : sa
+       VMC rejoint la gaine d'arrivée vers le haut, ses chutes restent dans la gaine. Raccordements de part et d'autre :
        refusé. Ordre de calcul : sources avant cibles, cycles refusés. */
     const injections = {};   // cible -> [{ de, etage, bas, haut }]
     const sorties = {};      // source -> la même injection
@@ -331,10 +312,9 @@
     /* Charges cumulées par réseau et par section (section e = conduit au niveau de l'étage e). */
     const total = {};   // id -> réseau -> charge totale envoyée à l'extrémité (pour l'injection)
     const res = {};
-    const vide = r => r === "vmc" ? { qmax: 0, qmin: 0, nb: 0 } : r === "chauffage" ? 0 : {};
+    const vide = r => r === "vmc" ? { qmax: 0, qmin: 0, nb: 0 } : {};
     const ajouter = (r, a, b) => {
       if (r === "vmc") return { qmax: a.qmax + b.qmax, qmin: a.qmin + b.qmin, nb: a.nb + b.nb };
-      if (r === "chauffage") return a + b;
       const o = Object.assign({}, a);
       for (const [k, v] of Object.entries(b)) o[k] = (o[k] || 0) + v;
       return o;
@@ -342,11 +322,10 @@
     const proprePour = (gid, r, e) => {
       const c = propres[gid][e];
       if (r === "vmc") { const x = colonnes[gid].parEtage[e]; return { qmax: x.qmax, qmin: x.qmin, nb: c.bouches.length }; }
-      if (r === "eu" || r === "ev" || r === "ef" || r === "ecs") return c[r];
-      if (r === "chauffage") return c.chauffage;
+      if (r === "eu" || r === "ev") return c[r];
       return null;
     };
-    const RES_CUMUL = ["vmc", "eu", "ev", "ef", "ecs", "chauffage"];
+    const RES_CUMUL = ["vmc", "eu", "ev"];
     for (const gid of ordre) {
       res[gid] = {}; total[gid] = {};
       for (const r of RES_CUMUL) {
@@ -388,16 +367,10 @@
       const d = g.devoyee, R = g.reseaux;
       const garde = (e, sens) => !d || (sens === "haut" ? !d.haut || e <= d.indice : !d.bas || e >= d.indice);
       const compter = (sections, sens) => (sections || []).filter((s, e) => s && garde(e, sens)).length;
-      const parTube = (reseau, sections, sens, cle, fois) => {
-        (sections || []).forEach((s, e) => { if (s && s[cle] && garde(e, sens)) ajouter(reseau, s[cle], fois || 1, 0); });
-      };
       if (R.vmc && R.vmc.d) ajouter("vmc", `Ø ${R.vmc.d}`, compter(R.vmc.sections, "haut"), R.vmc.d);
       for (const r of ["eu", "ev"]) if (R[r] && R[r].dn) ajouter(r, `DN ${R[r].dn}`, compter(R[r].sections, "bas"), R[r].dn);
       if (R.ep && R.ep.dn) ajouter("ep", `DN ${R.ep.dn}`, Array.from({ length: n }, (_, e) => e).filter(e => garde(e, "bas")).length, R.ep.dn);
-      for (const r of ["ef", "ecs"]) if (R[r]) parTube(r, R[r].sections, "bas", "tube");
-      if (R.bouclage) ajouter("bouclage", R.bouclage.tube, Math.round(R.bouclage.La / h), R.bouclage.de);
-      if (R.chauffage) parTube("chauffage", R.chauffage.sections, "bas", "tube", 2);
-      for (const r of ["gaz", "fumees"]) if (R[r]) ajouter(r, `Ø ${fmt(R[r].de)}`, n, R[r].de);
+      if (R.fumees) ajouter("fumees", `Ø ${fmt(R.fumees.de)}`, Array.from({ length: n }, (_, e) => e).filter(e => garde(e, "haut")).length, R.fumees.de);
     }
     const rang = r => ORDRE.indexOf(r);
     return [...L.values()].sort((a, b) => (rang(a.reseau) - rang(b.reseau)) || (a.ordre - b.ordre) || String(a.nom).localeCompare(String(b.nom), "fr", { numeric: true }))
@@ -406,17 +379,12 @@
 
   const videCompte = o => !o || !Object.values(o).some(v => v > 0);
   function sommeCompte(o) { return Object.values(o || {}).reduce((s, v) => s + v, 0); }
-  function exterieurTube(lib, de) {
-    if (de) return de;
-    const m = String(lib || "").match(/^(\d+(?:[.,]\d+)?)\s*[x×]/);
-    return m ? Number(m[1].replace(",", ".")) : null;
-  }
 
   function calculerGaine(cage, g, p, S, T, col, inj, sortie, parId, alertes, hypotheses) {
     const H = p.hypotheses, n = cage.etages.length, et = cage.etages;
     const R = {}, conduits = [], loc = `${cage.nom}, gaine ${g.nom}`;
     const devoyee = sortie ? parId[g.devoiement.vers] : null;
-    const transmis = x => x.bas && x.haut ? "tous ses réseaux" : x.bas ? "ses chutes, sa descente EP et ses colonnes" : "sa VMC";
+    const transmis = x => x.bas && x.haut ? "tous ses réseaux" : x.bas ? "ses chutes et sa descente EP" : "sa VMC";
     const injTxt = inj.length ? " ; reçoit " + inj.map(x => `${transmis(x)} de la gaine ${parId[x.de].nom} à ${et[x.etage]}`).join(", ") : "";
 
     // ---- VMC
@@ -449,7 +417,7 @@
     }
 
     // ---- EP : descente (NF DTU 60.11 P3, tableau 3), surface raccordée saisie
-    const sEp = num(T.ep, 0);
+    const sEp = H.ep.dansGaine ? num(T.ep, 0) : 0;
     if (sEp > 0) {
       const i = P3.INTENSITE[H.ep.zone] || P3.INTENSITE.metropole;
       const q = i * sEp;
@@ -460,83 +428,13 @@
       if (tube) conduits.push({ reseau: "ep", nom: `EP DN ${tube.dn}`, d: tube.dn, isolant: 0 });
     }
 
-    // ---- EF et ECS : colonnes (NF DTU 60.11 P1-1, méthode générale, 1,5 m/s en colonne montante)
-    const E = H.encombrement;
-    for (const r of ["ef", "ecs"]) {
-      const pied = S[r][0];
-      if (videCompte(pied)) continue;
-      const mat = H[r].materiau, cat = P11.catalogue(mat);
-      const sections = S[r].map((c, e) => {
-        if (videCompte(c)) return null;
-        const d = P11.debitGeneral(c);
-        const t = cat.find(x => P11.vitesse(d.q, x.di) <= P11.V_CALCUL.colonne + 1e-9);
-        return { etage: e, q: d.q, x: d.x, y: d.y, tube: t ? t.tube : null, di: t ? t.di : null, v: t ? P11.vitesse(d.q, t.di) : null };
-      });
-      const s0 = sections[0] || sections.find(Boolean);
-      const de = exterieurTube(s0 && s0.tube);
-      R[r] = { q: s0.q, x: s0.x, y: s0.y, tube: s0.tube, di: s0.di, de, sections, materiau: (P11.MATERIAUX[mat] || {}).nom || mat,
-        regle: `NF DTU 60.11 P1-1, méthode générale (§ 3.2.2), y = 0,8/√(x-1), 1,5 m/s en colonne montante (§ 3.1)` };
-      if (!s0.tube) alertes.push({ niveau: "erreur", texte: `${loc} : colonne ${RESEAUX[r].court} au-delà de la gamme ${mat}` });
-      const iso = r === "ecs" ? num(E.isolantEcs, 0) : num(E.isolantEf, 0);
-      if (de) conduits.push({ reseau: r, nom: `${RESEAUX[r].court} ${s0.tube}`, d: de, isolant: iso });
+    // ---- conduit de fumée (chaudières individuelles) : diamètre extérieur saisi
+    if (H.fumees.dansGaine && num(g.fumees, 0) > 0) {
+      R.fumees = { de: num(g.fumees, 0), regle: "diamètre extérieur saisi (conduit d'évacuation des produits de combustion)" };
+      conduits.push({ reseau: "fumees", nom: `Fumées Ø ${fmt(num(g.fumees, 0))}`, d: num(g.fumees, 0), isolant: 0 });
     }
 
-    // ---- retour de bouclage ECS (méthode des pertes, guide COSTIC 2021)
-    if (R.ecs && H.ecs.bouclage) {
-      const etagesServis = S.ecs.filter(c => !videCompte(c)).length;
-      const La = Math.max(1, etagesServis) * num(H.batiment.hauteurEtage, 2.8);
-      const B = DON.BOUCLAGE, cl = B.classes[num(H.ecs.classe, 4)] || B.classes[4];
-      const kA = cl.a * (R.ecs.de / 1000) + cl.b;
-      const dT = (num(H.ecs.tDepart, 60) - num(H.ecs.chute, 5) / 2) - num(H.ecs.tAmbiance, 20);
-      let iR = 0, q = 0, pertes = 0;
-      for (let it = 0; it < 6; it++) {
-        const kR = cl.a * (B.retourCuivre[iR].de / 1000) + cl.b;
-        pertes = (kA * La + kR * La) * dT;
-        q = pertes / (1.16 * num(H.ecs.chute, 5));
-        const j = B.retourCuivre.findIndex(t => q <= t.qmax);
-        const nj = j < 0 ? B.retourCuivre.length - 1 : j;
-        if (nj === iR) break;
-        iR = nj;
-      }
-      const t = B.retourCuivre[iR];
-      R.bouclage = { La, pertes, q, tube: `${t.de} × ${(t.de - t.di) / 2}`.replace(".", ","), de: t.de, di: t.di,
-        regle: `pertes de la colonne aller et retour (k de la classe ${num(H.ecs.classe, 4)}, ${fmt(La, 1)} m chacune), débit = pertes / (1,16 × ${fmt(num(H.ecs.chute, 5), 0)} K), retour cuivre à 0,3 m/s au plus (guide COSTIC 2021, repris de la Calculette ECS et Bouclage)` };
-      if (dT <= 0) alertes.push({ niveau: "erreur", texte: `${loc} : température de boucle inférieure à l'ambiance de la gaine` });
-      conduits.push({ reseau: "bouclage", nom: `BCL ${R.bouclage.tube}`, d: t.de, isolant: num(E.isolantBouclage, 0) });
-    }
-
-    // ---- chauffage : aller et retour, perte linéique au plus près de 10 mmCE/m sans dépasser 15
-    if (S.chauffage[0] > 0) {
-      const mat = H.chauffage.materiau, cat = HY.catalogue(mat);
-      const prop = HY.proprietes(null, (num(H.chauffage.depart, 70) + num(H.chauffage.retour, 50)) / 2);
-      const dT = num(H.chauffage.depart, 70) - num(H.chauffage.retour, 50);
-      const k = (HY.MATERIAUX[mat] || {}).k || 0.05;
-      const choisir = P => {
-        const q = HY.debitPuissance(P, dT, prop);
-        const ok = cat.map(t => Object.assign({}, t, HY.lineique(q, t.di, prop, k))).filter(t => t.R <= HY.DEFAUTS.jMax + 1e-9);
-        ok.sort((a, b) => Math.abs(a.R - HY.DEFAUTS.jCible) - Math.abs(b.R - HY.DEFAUTS.jCible));
-        return { q, t: ok[0] || null };
-      };
-      const sections = S.chauffage.map((P, e) => { if (!(P > 0)) return null; const c = choisir(P); return { etage: e, P, q: c.q, tube: c.t ? c.t.tube : null, di: c.t ? c.t.di : null, v: c.t ? c.t.v : null, R: c.t ? c.t.R : null, de: c.t ? exterieurTube(c.t.tube, c.t.de) : null }; });
-      const s0 = sections[0];
-      R.chauffage = { P: S.chauffage[0], q: s0.q, tube: s0.tube, di: s0.di, de: s0.de, R: s0.R, v: s0.v, sections, materiau: (HY.MATERIAUX[mat] || {}).nom || mat, dT,
-        regle: `régime ${fmt(num(H.chauffage.depart, 70))}/${fmt(num(H.chauffage.retour, 50))} °C, débit P/(ρ cp ΔT), tube à la perte linéique la plus proche de 10 mmCE/m sans dépasser 15 mmCE/m (guide RAGE Circuits hydrauliques 2015, § 4.2, repris de la Calculette Chauffage et eau glacée)` };
-      if (!s0.tube) alertes.push({ niveau: "erreur", texte: `${loc} : colonne de chauffage au-delà de la gamme ${mat}` });
-      if (s0.de) { conduits.push({ reseau: "chauffage", nom: `CH aller ${s0.tube}`, d: s0.de, isolant: num(E.isolantChauffage, 0) }); conduits.push({ reseau: "chauffage", nom: `CH retour ${s0.tube}`, d: s0.de, isolant: num(E.isolantChauffage, 0) }); }
-    }
-
-    // ---- saisis : gaz, fumées (avec les fluides) ; électricité et courants faibles (compartiments)
-    if (num(g.gaz, 0) > 0) R.gaz = { de: num(g.gaz, 0), regle: "diamètre extérieur saisi (conduite fixée par le distributeur ou le lot gaz) ; conduite montante dans une gaine réservée au gaz (NF DTU 61.1 P3 § 4.3.1.2.1, P5 § 7.2.1)" };
-    if (num(g.fumees, 0) > 0) { R.fumees = { de: num(g.fumees, 0), regle: "diamètre extérieur saisi (conduit d'évacuation des produits de combustion)" }; conduits.push({ reseau: "fumees", nom: `Fumées Ø ${fmt(num(g.fumees, 0))}`, d: num(g.fumees, 0), isolant: 0 }); }
-    const el = lireElec(g.elec);
-    if (el) {
-      R.elec = el;
-      if (el.court) alertes.push({ niveau: "attention", texte: `${loc} : gaine électrique saisie plus petite que le minimum du NF C 14-100 (tableau 18 : ${fmt(el.lMin)} mm de largeur utile, 300 mm de profondeur utile) ; minimum retenu` });
-    }
-    if (g.cf && num(g.cf.l, 0) > 0 && num(g.cf.p, 0) > 0) R.cf = { l: num(g.cf.l, 0), p: num(g.cf.p, 0), regle: "réservation saisie (aucun texte lu sur les dimensions)" };
-
-    const enc = encombrementGaine(conduits, R, H.encombrement);
-    const trappes = trappesGaine(R, enc, H, et);
+    const enc = encombrement(conduits, H.encombrement);
     // dimensions imposées de la gaine
     let controleDim = null;
     if (g.dimensions && num(g.dimensions.l, 0) > 0 && num(g.dimensions.p, 0) > 0 && enc) {
@@ -546,197 +444,66 @@
       if (!ok) alertes.push({ niveau: "erreur", texte: `${loc} : la gaine prévue de ${fmt(l)} × ${fmt(pr)} mm est plus petite que l'encombrement calculé de ${fmt(enc.l)} × ${fmt(enc.p)} mm` });
     }
     const presents = ORDRE.filter(r => R[r]);
-    return { id: g.id, nom: g.nom, colonnes: !!g.colonnes, reseaux: R, presents, conduits, encombrement: enc, trappes, controleDim,
+    return { id: g.id, nom: g.nom, reseaux: R, presents, conduits, encombrement: enc, controleDim,
       devoyee: devoyee ? { vers: devoyee.nom, etage: et[sortie.etage], indice: sortie.etage, bas: sortie.bas, haut: sortie.haut, position: sortie.bas && sortie.haut ? "à l'étage du dévoiement" : sortie.bas ? "au-dessus" : "au-dessous", transmet: transmis(sortie) } : null, recoit: injTxt };
   }
 
-  /* ------------------------------------------------------------------ électricité
-     Gaine de colonne : NF C 14-100 (juillet 2021), § 7.3.2.3 et tableau 18. La saisie peut
-     agrandir la gaine, jamais la réduire sous le minimum. Ancien format { l, p } : colonne 200 A. */
-  function lireElec(x) {
-    if (!x || x === true) return x === true ? lireElec({ capacite: "200" }) : null;
-    if (!x.capacite && !(num(x.l, 0) > 0)) return null;
-    const cap = DON.ELEC.capacites[x.capacite] ? x.capacite : "200";
-    const c = DON.ELEC.capacites[cap];
-    const lS = num(x.l, 0), pS = num(x.p, 0);
-    return { capacite: cap, nom: c.nom, l: Math.max(c.l, lS), p: Math.max(DON.ELEC.profondeur, pS), porte: c.porte, lMin: c.l,
-      court: (lS > 0 && lS < c.l) || (pS > 0 && pS < DON.ELEC.profondeur),
-      regle: `${DON.ELEC.source} : ${c.nom}, largeur utile ${fmt(c.l)} mm, profondeur utile ${fmt(DON.ELEC.profondeur)} mm, porte de ${fmt(c.porte)} mm au moins` };
+  /* ------------------------------------------------------------------ encombrement en biseau
+     Conduits ronds (diamètre extérieur + 2 épaisseurs d'isolant). Rangement en biseau : chaque
+     conduit a sa place en largeur et sa place en profondeur, l'axe de chacun passant à
+     max(rayons) + biseau du centre de chacun des autres dans les deux sens. Ainsi ses piquages
+     partent à droite et à gauche (et devant) sans buter sur la colonne d'un autre réseau, à
+     "biseau" mm au moins du bord du voisin. Les enveloppes restent à "ecart" l'une de l'autre et
+     à "jeu" des parois. On essaie tous les ordres en largeur et en profondeur (jusqu'à cinq
+     conduits) et l'on retient la plus petite surface dans les limites saisies ; à surface égale,
+     la gaine la moins allongée. Dimensions intérieures finies, arrondies aux 10 mm. */
+  function permutations(n) {
+    if (n <= 1) return [[0].slice(0, n)];
+    const out = [];
+    for (const q of permutations(n - 1)) for (let k = 0; k <= q.length; k++) out.push([...q.slice(0, k), n - 1, ...q.slice(k)]);
+    return out;
   }
-
-  /* ------------------------------------------------------------------ compartiments
-     Une gaine se compose de compartiments côte à côte le long de la face d'accès, chacun avec son
-     accès : les fluides (VMC, chutes, EP, colonnes d'eau, chauffage, fumées), la gaine réservée au
-     gaz (NF DTU 61.1 P3 § 4.3.1.2.1 et P5 § 7.2.1), la gaine de colonne électrique séparée par une
-     cloison EI60 (NF C 14-100 § 7.2.1), les courants faibles. Avec des colonnes d'eau, la face
-     d'accès des fluides mesure au moins 400 mm pour la trappe de 0,40 m x 0,60 m (NF DTU 60.1
-     P1-1-1 § 5.6) ; cette largeur entre dans la comparaison des rangements. Dimensions intérieures
-     finies, isolants compris, hors épaisseur des parois extérieures ; les cloisons entre
-     compartiments sont comptées. */
-  function encombrementGaine(conduits, R, E) {
-    const cloison = Math.max(0, num(E.cloison, 50)), jeu = num(E.jeu, 20);
-    const comps = [];
-    const eau = !!(R.ef || R.ecs);
-    const fl = encombrement(conduits, E, { lMin: eau ? DON.TRAPPE.l : 0 });
-    if (fl) {
-      // trappe des fluides : 400 mm au moins avec de l'eau, et assez large pour découvrir tous
-      // les colonnes à organes (eau, chauffage), centrée sur elles
-      const besoin = fl.acces ? Math.ceil((fl.acces.l + 2 * jeu) / 10) * 10 : 0;
-      const tl = Math.min(fl.l, Math.max(DON.TRAPPE.l, besoin));
-      const tx = fl.acces ? Math.min(fl.l - tl / 2, Math.max(tl / 2, fl.acces.x)) : fl.l / 2;
-      comps.push({ type: "fluides", nom: "Fluides", l: fl.l, p: fl.p, rangees: fl.rangees, horsLimites: fl.horsLimites, bande: fl.bande,
-        trappe: { l: tl, x: tx, elargie: tl > DON.TRAPPE.l }, positions: fl.positions });
-    }
-    if (R.gaz) {
-      const d = R.gaz.de, c = Math.ceil((d + 2 * jeu) / 10) * 10;
-      comps.push({ type: "gaz", nom: "Gaz (gaine réservée)", l: c, p: c, cloison: Math.max(cloison, DON.ENCOMBREMENT.cloisonGazMin), minimum: true,
-        positions: [{ x: c / 2, y: c / 2, w: d, h: d, d, isolant: 0, reseau: "gaz", nom: `Gaz Ø ${fmt(d)}`, face: true }] });
-    }
-    if (R.elec) comps.push({ type: "elec", nom: "Électricité", l: R.elec.l, p: R.elec.p, positions: [] });
-    if (R.cf) comps.push({ type: "cf", nom: "Courants faibles", l: R.cf.l, p: R.cf.p, positions: [] });
-    if (!comps.length) return null;
-    let x = 0;
-    comps.forEach((c, i) => {
-      if (i) { c.cloisonAvant = Math.max(c.cloison || cloison, comps[i - 1].cloison || cloison); x += c.cloisonAvant; }
-      c.x0 = x; x += c.l;
-    });
-    const p = Math.max(...comps.map(c => c.p));
-    return { l: x, p, surface: x * p, rangees: fl ? fl.rangees : 0, compartiments: comps,
-      positions: comps.flatMap(c => c.positions.map(q => Object.assign({}, q, { x: q.x + c.x0, comp: c.type }))),
-      ecart: num(E.ecart, 20), jeu, cloison, horsLimites: !!(fl && fl.horsLimites) };
-  }
-
-  /* ------------------------------------------------------------------ accès et trappes
-     Ce que l'architecte doit dessiner : où, quelle taille, pour quoi, et le texte. Dimensions en mm
-     (largeur x hauteur). niveaux : indices des étages où l'accès est à prévoir (schéma). */
-  function trappesGaine(R, enc, H, et) {
-    if (!enc) return [];
-    const T = DON.TRAPPE, A = DON.ACCES, L = [];
-    const nomE = e => (et && et[e]) || `niveau ${e}`;
-    const cfReq = ["2", "3A", "3B", "4"].includes(String(H.batiment.famille));
-    const cfTxt = (l, h) => cfReq && l && h ? (l * h < 250000 ? "coupe-feu 1/4 h si la gaine est coupe-feu (arrêté du 31 janvier 1986, art. 48 : moins de 0,25 m²)" : "coupe-feu 1/2 h si la gaine est coupe-feu (arrêté du 31 janvier 1986, art. 48 : 0,25 m² ou plus)") : "";
-    const etendue = sec => { const i = (sec || []).map((s, e) => s ? e : -1).filter(e => e >= 0); return i.length ? i : null; };
-    const fl = enc.compartiments.find(c => c.type === "fluides");
-    if (fl) {
-      const tl = fl.trappe.l, tx = fl.trappe.x;
-      const face = [...new Set(fl.positions.filter(c => c.face).map(c => RESEAUX[c.reseau] ? RESEAUX[c.reseau].court : c.reseau))].join(", ");
-      const fond = [...new Set(fl.positions.filter(c => !c.face && ["eu", "ev", "ep"].includes(c.reseau)).map(c => RESEAUX[c.reseau].court))].join(", ");
-      const vmcDerriere = fl.positions.some(c => c.reseau === "vmc" && c.rang > 0);
-      const largeur = fl.trappe.elargie ? `, élargie par l'outil à ${fmt(tl)} mm pour couvrir toutes les colonnes d'eau et de chauffage` : "";
-      // étages desservis : là où une colonne d'eau ou de chauffage a un piquage (sa charge y
-      // augmente en descendant), donc des vannes et des raccords
-      const piq = new Set();
-      for (const [k, cle] of [["ef", "x"], ["ecs", "x"], ["chauffage", "P"]]) {
-        const sec = (R[k] && R[k].sections) || [];
-        sec.forEach((s, e) => { if (s && (s[cle] || 0) > ((sec[e + 1] && sec[e + 1][cle]) || 0) + 1e-9) piq.add(e); });
-      }
-      const eauNiv = [...piq].sort((a, b) => a - b);
-      if (R.ef || R.ecs) L.push({ comp: "fluides", ou: `à chaque étage desservi par les colonnes d'eau et de chauffage${eauNiv.length ? ` (${eauNiv.map(nomE).join(", ")})` : ""}`, l: tl, h: T.h, x: tx, niveaux: eauNiv,
-        objet: `piquages, vannes d'arrêt et raccords démontables des colonnes (trappe ou panneau démontable), dans la bande de ${fmt(fl.bande || 0)} mm réservée devant ${face}${largeur} ; démontables sans dépose des canalisations`,
-        source: "NF DTU 60.1 P1-1-1 § 4.1, 5.6 et 6.4.1 ; NF EN 806-2 § 7.1 et 7.2 ; NF EN 14336 § 4.5.5 ; profondeur de la bande : valeur de l'outil", propose: fl.trappe.elargie, cf: cfTxt(tl, T.h) });
-      if (R.vmc) {
-        const niv = etendue(R.vmc.sections);
-        if (niv) {
-          const bas = niv[0], haut = niv[niv.length - 1], h = num(H.batiment.hauteurEtage, 2.8);
-          const pas = Math.max(1, Math.floor(2 * A.panneauxVmc.distance / h));
-          // obligatoires : aucun point à plus de 7,5 m d'un panneau ; en tête : recommandé par la
-          // note du § 4.4, obligatoire si le dernier panneau en est à plus de 7,5 m
-          const panneaux = [];
-          for (let e = bas; e <= haut; e += pas) panneaux.push(e);
-          const dernier = panneaux[panneaux.length - 1];
-          const teteExigee = (haut - dernier) * h > A.panneauxVmc.distance;
-          if (dernier !== haut) panneaux.push(haut);
-          const ouv = A.panneauxVmc.ouvertures.find(o => (R.vmc.d || 0) <= o.dMax) || A.panneauxVmc.ouvertures[0];
-          const lv = tl;
-          L.push({ comp: "fluides", ou: `au pied du collecteur VMC (${nomE(bas)})`, l: lv, h: T.h, x: tx, niveaux: [bas], objet: "accès au bouchon de pied du collecteur VMC, trappe munie de joints, depuis les parties communes ou à défaut privatives", source: "NF DTU 68.3 P1-1-2 § 7.4.5.1 ; taille proposée par l'outil, aucun texte ne la fixe", propose: true, cf: cfTxt(lv, T.h) });
-          const autres = [...new Set(panneaux)].filter(e => e !== bas);
-          const libNiv = e => e === haut && dernier !== haut && !teteExigee ? `${nomE(e)} en tête (recommandé)` : e === haut ? `${nomE(e)} en tête` : nomE(e);
-          if (autres.length) L.push({ comp: "fluides", ou: `au droit des panneaux d'accès du conduit VMC : ${autres.map(libNiv).join(", ")} (${fmt(2 * A.panneauxVmc.distance, 0)} m au plus entre deux panneaux)`, l: lv, h: T.h, x: tx, niveaux: autres,
-            objet: `panneau d'accès du conduit VMC Ø ${fmt(R.vmc.d)}, ouverture de ${fmt(ouv.a)} × ${fmt(ouv.b)} mm au moins dans sa paroi, à libre accès${vmcDerriere ? " : conduit derrière les colonnes, garder le panneau dégagé à ces niveaux" : ""}`, source: `${A.panneauxVmc.source} ; taille de trappe proposée par l'outil`, propose: true, cf: cfTxt(lv, T.h) });
-        }
-      }
-      if (R.bouclage) { const n = etendue((R.ecs || {}).sections); L.push({ comp: "fluides", ou: "au point haut de la colonne ECS", l: tl, h: T.h, x: tx, niveaux: n ? [n[n.length - 1]] : [], objet: "purgeur d'air du bouclage", source: "NF DTU 60.1 P1-1-1 § 6.4.3 ; taille proposée par l'outil", propose: true, cf: cfTxt(tl, T.h) }); }
-      if (R.fumees) L.push({ comp: "fluides", ou: "au pied du conduit de fumée", l: tl, h: T.h, x: tx, niveaux: [0], objet: "trappe ou tampon de ramonage du conduit de fumée", source: "NF DTU 24.1 P1-1-1 § 5.4.4.1.2 ; taille proposée par l'outil", propose: true, cf: cfTxt(tl, T.h) });
-      if (fond) L.push({ comp: "fluides", ou: "chutes et descentes, sans accès", l: null, h: null, niveaux: [], objet: `${fond} : en PVC, assemblages collés et manchons de dilatation seulement (en fonte, comme en apparent) ; tout raccord démontable ou té de visite doit rester accessible`, source: "NF DTU 60.33 P1-1 § 4.3.2.2 ; NF DTU 60.2 P1-1 § 5.3.2.2 ; NF DTU 60.1 P1-1-2 § 5.3" });
-    }
-    if (R.gaz) L.push({ comp: "gaz", ou: "à chaque niveau où la gaine contient des accessoires", l: null, h: null, niveaux: [], objet: "porte ou trappe depuis les parties communes, verrouillage automatique à clé amovible ; ventilation de 100 cm² en bas et à chaque plancher, 150 cm² en toiture", source: "NF DTU 61.1 P5 § 7.1.4 et 7.2.3.1" });
-    if (R.elec) L.push({ comp: "elec", ou: "à chaque niveau, depuis les parties communes", l: R.elec.porte, h: null, niveaux: [], objet: "porte dédiée (passage libre), 70 cm libres devant, seuil de 5 à 10 cm", source: "NF C 14-100 § 7.3.2.2 et tableau 18" });
-    if (R.cf) L.push({ comp: "cf", ou: "selon les équipements", l: null, h: null, niveaux: [], objet: "accès à définir avec le lot courants faibles", source: "aucun texte lu" });
-    return L;
-  }
-
-  /* ------------------------------------------------------------------ encombrement des fluides
-     Conduits ronds (diamètre extérieur + 2 épaisseurs d'isolant), rangés en rangées parallèles à la
-     face d'accès : écart entre conduits, jeu aux parois. Les colonnes qui portent des organes à leurs
-     piquages (DON.ACCES : eau, bouclage, chauffage) sont au premier rang, côté trappe, groupées et
-     centrées ; devant elles, une bande de profondeur E.piquage reste libre pour leurs piquages,
-     vannes et raccords, face à la trappe. VMC, fumées, chutes et EP vont derrière ou à côté. On
-     essaie 1 à 3 rangées (ou le nombre imposé), avec la largeur minimale lMin de la trappe, et on
-     retient la plus petite surface qui respecte les limites saisies ; à surface égale, le moins de
-     rangées. */
-  function encombrement(conduits, E, opts) {
+  function encombrement(conduits, E) {
     if (!conduits.length) return null;
-    const ecart = num(E.ecart, 20), jeu = num(E.jeu, 20), lMin = num(opts && opts.lMin, 0);
-    const avecOrganes = conduits.some(c => DON.ACCES.reseaux[c.reseau] && DON.ACCES.reseaux[c.reseau].face);
-    const bande = avecOrganes ? Math.max(jeu, num(E.piquage, 0)) : jeu;   // devant le premier rang
-    const faceDe = r => !!(DON.ACCES.reseaux[r] && DON.ACCES.reseaux[r].face);
-    const items = conduits.map((c, i) => {
-      const w = c.rect ? c.l : c.d + 2 * num(c.isolant, 0);
-      const h = c.rect ? c.p : w;
-      return Object.assign({ i, w, h, face: faceDe(c.reseau) }, c);
-    });
-    const larg = r => r.reduce((s, x, j) => s + x.w + (j ? ecart : 0), 0);
-    const parTaille = (a, b) => b.w - a.w;
-    const disposer = nR => {
-      const devant = items.filter(x => x.face).sort(parTaille);
-      const fond = items.filter(x => !x.face).sort(parTaille);
-      const rangs = Array.from({ length: nR }, () => []);
-      const cotes = [[], []];                 // réseaux sans accès posés au premier rang, à gauche et à droite
-      const largeur0 = () => larg([...cotes[0], ...devant, ...cotes[1]]);
-      for (const it of fond) {
-        let best = -1, w0 = devant.length || cotes[0].length || cotes[1].length ? largeur0() : 0;
-        let bw = nR === 1 ? -1 : Infinity;
-        if (nR === 1) best = 0;
-        else {
-          best = 0; bw = w0;
-          for (let r = 1; r < nR; r++) if (larg(rangs[r]) < bw) { best = r; bw = larg(rangs[r]); }
-        }
-        if (best === 0) (cotes[0].length <= cotes[1].length ? cotes[0] : cotes[1]).push(it);
-        else rangs[best].push(it);
-      }
-      rangs[0] = [...cotes[0].reverse(), ...devant, ...cotes[1]];
-      const pleins = rangs.filter(r => r.length);
-      const L = Math.max(...pleins.map(larg));
-      const prof = pleins.map(r => Math.max(...r.map(x => x.h)));
-      const P = prof.reduce((s, x) => s + x, 0) + ecart * (pleins.length - 1);
-      const l = Math.max(Math.ceil((L + 2 * jeu) / 10) * 10, lMin), p = Math.ceil((P + bande + jeu) / 10) * 10;
-      const Li = l - 2 * jeu;                 // largeur intérieure utile : les rangées y sont centrées
-      // positions (mm), origine en bas à gauche du plan, rangée 0 côté accès (en bas)
-      const pos = [];
-      let y = bande, acces = null;
-      pleins.forEach((r, j) => {
-        let x = jeu + (Li - larg(r)) / 2;
-        r.forEach((it, k) => {
-          if (k) x += ecart;
-          pos.push({ i: it.i, x: x + it.w / 2, y: y + prof[j] / 2, w: it.w, h: it.h, rect: !!it.rect, d: it.d, isolant: it.isolant || 0, reseau: it.reseau, nom: it.nom, face: it.face, rang: j });
-          if (it.face) acces = acces ? { g: Math.min(acces.g, x), d: Math.max(acces.d, x + it.w) } : { g: x, d: x + it.w };
-          x += it.w;
-        });
-        y += prof[j] + ecart;
+    const ecart = num(E.ecart, 20), jeu = num(E.jeu, 20), biseau = Math.max(0, num(E.biseau, 50));
+    // du plus gros au plus petit : à surface égale, le premier essai met le plus gros devant à gauche
+    const items = conduits.map((c, i) => { const w = c.d + 2 * num(c.isolant, 0); return Object.assign({ i, w, h: w, R: w / 2 }, c); }).sort((a, b) => b.w - a.w);
+    const n = items.length;
+    const axe = ordre => {
+      const v = new Array(n);
+      ordre.forEach((k, j) => {
+        let x = jeu + items[k].R;
+        for (let m = 0; m < j; m++) { const q = ordre[m]; x = Math.max(x, v[q] + Math.max(items[q].R, items[k].R) + biseau); }
+        v[k] = x;
       });
-      return { rangees: pleins.length, l, p, surface: l * p, positions: pos, bande: bande > jeu ? bande : 0, acces: acces ? { l: acces.d - acces.g, x: (acces.g + acces.d) / 2 } : null };
+      return v;
     };
-    const imposees = Math.round(num(E.rangees, 0));
-    const essais = imposees > 0 ? [Math.min(imposees, items.length)] : [1, 2, 3].filter(x => x <= items.length);
-    const sol = essais.map(disposer);
+    const placer = (px, py) => {
+      const x = axe(px), y = axe(py);
+      // écart entre enveloppes, rarement limitant : on décale en largeur ceux qui suivent
+      for (let it = 0; it < n * n; it++) {
+        let bouge = false;
+        for (let a = 0; a < n; a++) for (let c = a + 1; c < n; c++) {
+          const i = px[a], k = px[c], dmin = items[i].R + items[k].R + ecart, dy = y[k] - y[i], dx = x[k] - x[i];
+          if (Math.hypot(dx, dy) < dmin - 1e-6) { const pas = Math.sqrt(dmin * dmin - dy * dy) - dx; for (let z = c; z < n; z++) x[px[z]] += pas; bouge = true; }
+        }
+        if (!bouge) break;
+      }
+      const L = Math.max(...items.map((it, k) => x[k] + it.R)) + jeu, P = Math.max(...items.map((it, k) => y[k] + it.R)) + jeu;
+      const l = Math.ceil(L / 10 - 1e-9) * 10, p = Math.ceil(P / 10 - 1e-9) * 10;
+      const ox = (l - L) / 2, oy = (p - P) / 2;   // composition centrée dans la gaine arrondie
+      const positions = items.map((it, k) => ({ i: it.i, x: x[k] + ox, y: y[k] + oy, w: it.w, h: it.h, d: it.d, isolant: it.isolant || 0, reseau: it.reseau, nom: it.nom })).sort((a, b) => a.i - b.i);
+      return { l, p, surface: l * p, positions };
+    };
+    const ordres = n <= 5 ? permutations(n) : [items.map((_, k) => k)];
+    const sol = [];
+    for (const px of ordres) for (const py of ordres) sol.push(placer(px, py));
     const pMax = num(E.profondeurMax, 0), lMax = num(E.largeurMax, 0);
     const dansLimites = sol.filter(s => (!pMax || s.p <= pMax) && (!lMax || s.l <= lMax));
     const retenues = dansLimites.length ? dansLimites : sol;
-    retenues.sort((a, b) => (a.surface - b.surface) || (a.rangees - b.rangees));
-    const r = retenues[0];
-    r.horsLimites = !dansLimites.length && (pMax > 0 || lMax > 0);
-    r.ecart = ecart; r.jeu = jeu;
-    return r;
+    let r = retenues[0];
+    for (const s of retenues) if (s.surface < r.surface - 1e-6 || (Math.abs(s.surface - r.surface) <= 1e-6 && Math.abs(s.l - s.p) < Math.abs(r.l - r.p))) r = s;
+    return Object.assign(r, { horsLimites: !dansLimites.length && (pMax > 0 || lMax > 0), ecart, jeu, biseau });
   }
 
   /* ------------------------------------------------------------------ calcul du projet */
@@ -756,18 +523,18 @@
     }
     hyp.add(`Fuites du réseau VMC : ${fmt((DON.VMC.fuites[H.vmc.fuites] || 0.12) * 100)} % du débit foisonné de chaque bouche (NF DTU 68.3 P1-1-2 § 5.1.5.1 ; CPT 3827_V1 § 3.3.4.1).`);
     hyp.add("Colonnes VMC : foisonnement colonne par colonne, une gaine étant une colonne ; une gaine dévoyée garde son propre coefficient k (CPT 3827_V1 § 3.3.3.1.3).");
-    hyp.add(`Encombrement : dimensions intérieures finies, isolants compris. Écart de ${fmt(num(H.encombrement.ecart, 20))} mm entre conduits, jeu de ${fmt(num(H.encombrement.jeu, 20))} mm aux parois, isolant VMC ${fmt(num(H.encombrement.isolantVmc, 0))} mm, ECS ${fmt(num(H.encombrement.isolantEcs, 0))} mm, bouclage ${fmt(num(H.encombrement.isolantBouclage, 0))} mm, chauffage ${fmt(num(H.encombrement.isolantChauffage, 0))} mm, EF ${fmt(num(H.encombrement.isolantEf, 0))} mm, cloisons entre compartiments ${fmt(num(H.encombrement.cloison, 50))} mm : valeurs de l'outil sans texte, à confirmer. Aucun texte n'impose d'isoler le collecteur VMC dans une gaine en volume chauffé (NF DTU 68.3 P1-1-2 § 7.6.2.1 : obligatoire hors volume chauffé, en maison individuelle). Cloison de 5 cm au moins autour du gaz (NF DTU 61.1 P5 § 7.1.3). Face d'accès des fluides de 400 mm au moins quand la gaine porte des colonnes d'eau (trappe de 0,40 m x 0,60 m, NF DTU 60.1 P1-1-1 § 5.6), comptée dans le choix du rangement.`);
-    hyp.add(`Accès : aucun texte lu ne définit une gaine accessible ni de distance d'intervention ; le critère retenu est celui des textes, fonctionnel : pouvoir manoeuvrer et remplacer les organes sans déposer les canalisations, y compris après calorifugeage. Les colonnes qui portent des organes à leurs piquages (eau froide, ECS, bouclage, chauffage) sont au premier rang, côté trappe, et une bande de ${fmt(num(H.encombrement.piquage, 150))} mm reste libre devant elles pour les piquages, vannes et raccords démontables de chaque niveau (NF DTU 60.1 P1-1-1 § 4.1, 5.6, 6.4.1 et 6.4.3 ; NF EN 806-2 § 7.1 et 7.2 ; NF EN 14336 § 4.5.3 et 4.5.5) ; la trappe, de 0,40 m x 0,60 m au moins, est élargie s'il le faut pour couvrir ces colonnes. Profondeur de la bande : valeur de l'outil, à confirmer. Les conduits VMC et de fumées peuvent être derrière ou à côté : leurs accès se font à des niveaux donnés, à garder dégagés (pied du collecteur ; panneaux d'accès à libre accès, 7,5 m au plus d'un panneau, NF EN 12097 § 4.2.2 et 4.4 par le NF DTU 68.3 P1-1-1 § 6.4.2 ; ramonage, NF DTU 24.1 P1-1-1 § 5.4.4.1.2). Les chutes et la descente EP sont admises en gaine sans accès (NF DTU 60.33 P1-1 § 4.3.2.2 en PVC collé ; NF DTU 60.2 P1-1 § 5.3.2.2 en fonte).`);
-    hyp.add("Équipement des pièces humides et des typologies, puissance de chauffage des logements : hypothèses du projet, modifiables.");
+    const E = H.encombrement;
+    hyp.add(`Encombrement : dimensions intérieures finies, isolant VMC compris (${fmt(num(E.isolantVmc, 0))} mm ; aucun texte ne l'impose dans une gaine en volume chauffé, le NF DTU 68.3 P1-1-2 § 7.6.2.1 ne l'impose que hors volume chauffé, en maison individuelle). Écart de ${fmt(num(E.ecart, 20))} mm entre conduits et jeu de ${fmt(num(E.jeu, 20))} mm aux parois : valeurs de l'outil sans texte, à confirmer.`);
+    hyp.add(`Rangement en biseau : chaque conduit est décalé de ses voisins en largeur et en profondeur, son axe passant à ${fmt(num(E.biseau, 50))} mm au moins du bord de chaque voisin, pour que ses piquages partent de part et d'autre (et devant) sans buter sur la colonne d'un autre réseau. Aucun texte lu ne chiffre cette place : valeur de l'outil, à confirmer.`);
+    hyp.add(H.ep.dansGaine ? "Descentes EP dans les gaines : surface de toiture saisie par gaine, NF DTU 60.11 P3." : "Descentes EP hors des gaines de logement (façade ou autre gaine) : non comptées.");
+    hyp.add(H.fumees.dansGaine ? "Conduits de fumée des chaudières individuelles dans les gaines : diamètre extérieur saisi par gaine." : "Pas de conduit de fumée dans les gaines (production collective ou sans combustion).");
+    hyp.add("Colonnes d'eau froide, d'eau chaude et de chauffage, gaz et électricité : en gaine palière, hors de cet outil. Trappes et accès : hors de cet outil.");
+    hyp.add("Équipement des pièces humides et typologies : hypothèses du projet, modifiables.");
     const contr = [];
     const toutes = cages.flatMap(c => c.gaines);
-    if (toutes.some(g => g.reseaux.vmc)) contr.push(DON.REGLES.trappePied, DON.REGLES.fixationEtage);
-    if (toutes.some(g => g.reseaux.eu || g.reseaux.ev)) contr.push(DON.REGLES.chuteConstante);
-    if (toutes.some(g => g.reseaux.ef || g.reseaux.ecs)) contr.push(DON.REGLES.trappeEau);
-    if (toutes.some(g => g.reseaux.eu || g.reseaux.ev)) contr.push(DON.REGLES.trappeChute);
-    if (toutes.some(g => g.reseaux.gaz)) contr.push(DON.REGLES.gaz);
-    if (toutes.some(g => g.reseaux.elec)) contr.push(DON.REGLES.elec);
-    if (["2", "3A", "3B", "4"].includes(String(H.batiment.famille))) contr.push(DON.REGLES.coffrage, DON.REGLES.gaineCF, DON.REGLES.trappeCF);
+    if (toutes.some(g => g.reseaux.vmc)) contr.push(DON.REGLES.fixationEtage);
+    if (toutes.some(g => g.reseaux.eu || g.reseaux.ev)) contr.push(DON.REGLES.chuteConstante, DON.REGLES.chutesGaine);
+    if (["2", "3A", "3B", "4"].includes(String(H.batiment.famille))) contr.push(DON.REGLES.coffrage, DON.REGLES.gaineCF);
     return { projet: p, cages, alertes, hypotheses: [...hyp], controles: contr, conforme: !alertes.some(a => a.niveau === "erreur") };
   }
 
@@ -778,11 +545,11 @@
     const p = nouveauProjet();
     p.affaire = { projet: "Exemple : cage A de l'affaire de contrôle", lieu: "", phase: "PRO" };
     p.typologies = {
-      T1: { nom: "T1 (studio)", principales: 1, pieces: ["cuisine", "sdbwc"], chauffage: 2000, gazCuisson: false, gazChaudiere: 0 },
-      T2: { nom: "T2", principales: 2, pieces: ["cuisine", "sdbwc"], chauffage: 3000, gazCuisson: false, gazChaudiere: 0 },
-      T3: { nom: "T3", principales: 3, pieces: ["cuisine", "sdb", "wc"], chauffage: 4000, gazCuisson: false, gazChaudiere: 0 },
-      T3b: { nom: "T3 SdB/WC", principales: 3, pieces: ["cuisine", "sdbwc"], chauffage: 4000, gazCuisson: false, gazChaudiere: 0 },
-      T4: { nom: "T4", principales: 4, pieces: ["cuisine", "sdb", "sde2", "wc"], chauffage: 5000, gazCuisson: false, gazChaudiere: 0 }
+      T1: { nom: "T1 (studio)", principales: 1, pieces: ["cuisine", "sdbwc"] },
+      T2: { nom: "T2", principales: 2, pieces: ["cuisine", "sdbwc"] },
+      T3: { nom: "T3", principales: 3, pieces: ["cuisine", "sdb", "wc"] },
+      T3b: { nom: "T3 SdB/WC", principales: 3, pieces: ["cuisine", "sdbwc"] },
+      T4: { nom: "T4", principales: 4, pieces: ["cuisine", "sdb", "sde2", "wc"] }
     };
     const A = avisTechniques();
     const bahia = (A.liste || []).find(x => /BAHIA-collective/.test(x.fichier));
@@ -797,14 +564,32 @@
     const L = [["T1", ["cuisine", "sdbwc"]], ["T2", ["cuisine"]], ["T2", ["sdbwc"]], ["T3", ["wc"]], ["T3", ["cuisine"]], ["T3", ["sdb"]],
       ["T2", ["sdbwc"]], ["T2", ["cuisine"]], ["T4", ["sdb", "wc"]], ["T4", ["cuisine", "sde2"]], ["T3b", ["cuisine", "sdbwc"]]];
     cage.cellules = {};
-    L.forEach(([t, pcs], i) => { cage.cellules["g" + (i + 1)] = { 1: [{ typo: t, pieces: pcs.slice(), alim: false }], 2: [{ typo: t, pieces: pcs.slice(), alim: false }] }; });
-    // colonnes EF, ECS et chauffage : une gaine par logement, celle de sa salle de bains
-    for (const id of ["g1", "g3", "g6", "g7", "g9", "g11"]) cage.gaines.find(g => g.id === id).colonnes = true;
+    L.forEach(([t, pcs], i) => { cage.cellules["g" + (i + 1)] = { 1: [{ typo: t, pieces: pcs.slice() }], 2: [{ typo: t, pieces: pcs.slice() }] }; });
     return p;
   }
 
-  const API = { RESEAUX, ORDRE, nouveauProjet, nouvelleCage, nouvelleGaine, completer, calculer, encombrement, encombrementGaine, trappesGaine, lireElec, kFoisonnement, diametreVmc,
-    boucheVmc, choisirLigne, systemeAvis, avisTechniques, exemple, fmt };
+  /* ------------------------------------------------------------------ mode réunion : gaine type
+     Une gaine qui reçoit les mêmes raccordements à chacun de ses étages, avec les hypothèses du
+     projet : ses réseaux, ses dimensions et, si l'architecte en propose une, le contrôle de la gaine
+     proposée (dans un sens ou dans l'autre). reunion : { etages, raccordements: [{ typo, pieces }],
+     ep (m², si les descentes EP passent dans les gaines), fumees (Ø mm, si conduits de fumée),
+     proposee: { l, p } }. */
+  function gaineType(projet, reunion) {
+    const p = completer(clone(projet || {}));
+    const R = Object.assign(reunionParDefaut(), reunion || p.reunion || {});
+    const n = Math.max(1, Math.min(60, Math.round(num(R.etages, 1))));
+    const L = (R.raccordements || []).filter(r => r && p.typologies[r.typo]).map(r => ({ typo: r.typo, pieces: (r.pieces || []).filter(pid => p.pieces[pid]) }));
+    const g = Object.assign(nouvelleGaine("type"), { id: "type", ep: num(R.ep, 0), fumees: num(R.fumees, 0) });
+    if (R.proposee && num(R.proposee.l, 0) > 0 && num(R.proposee.p, 0) > 0) g.dimensions = { l: num(R.proposee.l, 0), p: num(R.proposee.p, 0) };
+    p.cages = [{ id: "reunion", nom: "Gaine type", etages: Array.from({ length: n }, (_, e) => "R+" + e), gaines: [g],
+      cellules: { type: Object.fromEntries(Array.from({ length: n }, (_, e) => [e, clone(L)])) } }];
+    const r = calculer(p);
+    const gr = r.cages[0] ? r.cages[0].gaines[0] : null;
+    return { etages: n, raccordements: L, gaine: gr, cage: r.cages[0] || null, alertes: r.alertes, hypotheses: r.hypotheses, controles: r.controles, conforme: r.conforme };
+  }
+
+  const API = { RESEAUX, ORDRE, nouveauProjet, nouvelleCage, nouvelleGaine, completer, calculer, encombrement, kFoisonnement, diametreVmc,
+    boucheVmc, choisirLigne, systemeAvis, avisTechniques, exemple, gaineType, reunionParDefaut, fmt };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else racine.GAINE = API;
 })(typeof window !== "undefined" ? window : this);

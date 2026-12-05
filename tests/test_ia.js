@@ -32,7 +32,7 @@ function client() {
   };
 }
 const META = { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": { name: "test", version: "1" } };
-const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_technique_calculer"];
+const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_technique_type", "gaine_technique_calculer"];
 
 (async () => {
   await test("exemple : conforme, mêmes valeurs que le moteur", () => {
@@ -46,6 +46,17 @@ const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_tec
       if (b.encombrement) assert.strictEqual(g.encombrement_mm.largeur, b.encombrement.l, g.nom);
     }
     assert.ok(r.hypotheses.some(h => /CPT VMC Hygro/.test(h)), "méthode du CPT annoncée");
+  });
+  await test("gaine type en réunion : mêmes valeurs que le moteur, gaine proposée contrôlée", () => {
+    const e = { etages: 2, raccordements: [{ typo: "T1", pieces: ["cuisine", "sdbwc"] }], proposee: { l: 400, p: 600 }, typologies: IA.exemple().typologies };
+    const t = IA.gaineType(e);
+    const brut = G.gaineType(G.completer({ typologies: e.typologies, cages: [] }), e).gaine;
+    assert.strictEqual(t.gaine.encombrement_mm.largeur, brut.encombrement.l);
+    assert.strictEqual(t.gaine.reseaux.vmc.diametre_mm, brut.reseaux.vmc.d);
+    assert.strictEqual(t.gaine.gaine_prevue.suffisante, false);
+    assert.ok(/trop petite/.test(t.verdict), t.verdict);
+    assert.strictEqual(IA.gaineType({ etages: 2, raccordements: [{ typo: "T9", pieces: ["cuisine"] }] }).conforme, false);
+    assert.strictEqual(IA.gaineType({}).conforme, false);
   });
   await test("projet incomplet : erreurs lisibles, rien n'est inventé", () => {
     const e = IA.exemple();
@@ -111,7 +122,7 @@ const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_tec
     assert.deepStrictEqual(d.result.supportedVersions, ["2026-07-28"]);
     assert.ok(d.result._meta["io.modelcontextprotocol/serverInfo"].name === IA.OUTIL.id);
     const l = await c.demander("tools/list", { _meta: META });
-    assert.strictEqual(l.result.tools.length, 3);
+    assert.strictEqual(l.result.tools.length, NOMS.length);
     const r = await c.demander("tools/call", { name: "gaine_technique_calculer", arguments: { projet: IA.exemple() }, _meta: META });
     assert.strictEqual(r.result.resultType, "complete");
     assert.strictEqual(r.result.structuredContent.conforme, true);
@@ -154,10 +165,9 @@ const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_tec
     assert.deepStrictEqual(desc.inputSchema.properties.document.enum, ["note", "rapport"]);
     const r = IA.calculer(IA.exemple()).resume;
     const g1 = r.cages[0].gaines.find(g => g.id === "g1");
-    assert.ok(g1.acces.length && g1.encombrement_mm.interieur_fini && g1.colonnes === true, "accès, dimensions finies et colonnes dans le résumé");
-    assert.ok(g1.acces.some(t => /colonnes d'eau/.test(t.ou) && t.largeur_mm >= 400 && t.hauteur_mm === 600), "trappe de 400 × 600 au moins pour les colonnes d'eau");
-    assert.ok(g1.encombrement_mm.face_trappe.length && g1.encombrement_mm.face_trappe.every(n => /^(EF|ECS|BCL|CH)/.test(n)) && g1.encombrement_mm.derriere_ou_a_cote.every(n => /^(VMC|EU|EV|EP)/.test(n)), "colonnes d'eau et de chauffage face à la trappe, VMC et chutes derrière ou à côté");
-    assert.strictEqual(g1.encombrement_mm.bande_piquages, 150, "bande des piquages de 150 mm");
+    assert.ok(g1.encombrement_mm.interieur_fini && g1.encombrement_mm.rangement === "biseau" && g1.encombrement_mm.jeu_biseau === 50, "dimensions finies, rangement en biseau dans le résumé");
+    assert.ok(!("acces" in g1) && !("colonnes" in g1) && Object.keys(g1.reseaux).every(k => ["vmc", "eu", "ev", "ep", "fumees"].includes(k)), "ni trappes ni colonnes dans le résumé");
+    assert.strictEqual(g1.encombrement_mm.positions.length, g1.encombrement_mm.conduits.length);
   });
   console.log(`${n} tests passés`);
 })().catch(e => { console.error(e); process.exit(1); });

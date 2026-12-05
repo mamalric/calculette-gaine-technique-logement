@@ -21,7 +21,7 @@ $EXTMIN
   9
 $EXTMAX
  10
-2128.072
+2104.744
  20
 -19.49915
  30
@@ -437,7 +437,7 @@ $DIMJOGANG
   9
 $HANDSEED
   5
-13FD
+14AB
   0
 ENDSEC
   0
@@ -535,7 +535,7 @@ TABLE
   2
 VPORT
   5
-13CC
+147A
 330
 0
 100
@@ -545,9 +545,9 @@ AcDbSymbolTable
   0
 VPORT
   5
-13CD
+147B
 330
-13CC
+147A
 100
 AcDbSymbolTableRecord
 100
@@ -565,7 +565,7 @@ AcDbViewportTableRecord
  21
 1.0
  12
-1076.475
+1064.811
  22
 -700.0
  13
@@ -609,7 +609,7 @@ TABLE
   2
 LTYPE
   5
-13CE
+147C
 330
 0
 100
@@ -619,9 +619,9 @@ AcDbSymbolTable
   0
 LTYPE
   5
-13CF
+147D
 330
-13CE
+147C
 100
 AcDbSymbolTableRecord
 100
@@ -641,9 +641,9 @@ ByBlock
   0
 LTYPE
   5
-13D0
+147E
 330
-13CE
+147C
 100
 AcDbSymbolTableRecord
 100
@@ -663,9 +663,9 @@ ByLayer
   0
 LTYPE
   5
-13D1
+147F
 330
-13CE
+147C
 100
 AcDbSymbolTableRecord
 100
@@ -689,7 +689,7 @@ TABLE
   2
 LAYER
   5
-13D2
+1480
 330
 0
 100
@@ -699,9 +699,9 @@ AcDbSymbolTable
   0
 LAYER
   5
-13D3
+1481
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -717,13 +717,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D4
+1482
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -741,13 +741,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D5
+1483
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -765,13 +765,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D6
+1484
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -789,13 +789,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D7
+1485
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -813,13 +813,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D8
+1486
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -837,13 +837,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13D9
+1487
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -861,13 +861,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DA
+1488
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -885,13 +885,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DB
+1489
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -909,13 +909,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DC
+148A
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -933,13 +933,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DD
+148B
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -957,13 +957,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DE
+148C
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -981,13 +981,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13DF
+148D
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1005,13 +1005,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13E0
+148E
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1029,13 +1029,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13E1
+148F
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1053,13 +1053,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13E2
+1490
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1077,13 +1077,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13E3
+1491
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1101,13 +1101,13 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 LAYER
   5
-13E4
+1492
 330
-13D2
+1480
 100
 AcDbSymbolTableRecord
 100
@@ -1125,7 +1125,7 @@ Continuous
 370
 -3
 390
-13C8
+1476
   0
 ENDTAB
   0
@@ -1133,7 +1133,7 @@ TABLE
   2
 STYLE
   5
-13E5
+1493
 330
 0
 100
@@ -1143,9 +1143,9 @@ AcDbSymbolTable
   0
 STYLE
   5
-13E6
+1494
 330
-13E5
+1493
 100
 AcDbSymbolTableRecord
 100
@@ -1177,9 +1177,9 @@ CADCraft Stroke
   0
 STYLE
   5
-13E7
+1495
 330
-13E5
+1493
 100
 AcDbSymbolTableRecord
 100
@@ -1205,9 +1205,9 @@ seguisb.ttf
   0
 STYLE
   5
-13E8
+1496
 330
-13E5
+1493
 100
 AcDbSymbolTableRecord
 100
@@ -1233,9 +1233,9 @@ segoeui.ttf
   0
 STYLE
   5
-13E9
+1497
 330
-13E5
+1493
 100
 AcDbSymbolTableRecord
 100
@@ -1265,7 +1265,7 @@ TABLE
   2
 VIEW
   5
-13EA
+1498
 330
 0
 100
@@ -1279,7 +1279,7 @@ TABLE
   2
 UCS
   5
-13EB
+1499
 330
 0
 100
@@ -1293,7 +1293,7 @@ TABLE
   2
 APPID
   5
-13EC
+149A
 330
 0
 100
@@ -1303,9 +1303,9 @@ AcDbSymbolTable
   0
 APPID
   5
-13ED
+149B
 330
-13EC
+149A
 100
 AcDbSymbolTableRecord
 100
@@ -1317,9 +1317,9 @@ ACAD
   0
 APPID
   5
-13EE
+149C
 330
-13EC
+149A
 100
 AcDbSymbolTableRecord
 100
@@ -1331,9 +1331,9 @@ CADCRAFT
   0
 APPID
   5
-13EF
+149D
 330
-13EC
+149A
 100
 AcDbSymbolTableRecord
 100
@@ -1345,9 +1345,9 @@ AcadAnnotative
   0
 APPID
   5
-13F0
+149E
 330
-13EC
+149A
 100
 AcDbSymbolTableRecord
 100
@@ -1359,9 +1359,9 @@ AcCmTransparency
   0
 APPID
   5
-13F1
+149F
 330
-13EC
+149A
 100
 AcDbSymbolTableRecord
 100
@@ -1377,7 +1377,7 @@ TABLE
   2
 DIMSTYLE
   5
-13F2
+14A0
 330
 0
 100
@@ -1391,9 +1391,9 @@ AcDbDimStyleTable
   0
 DIMSTYLE
 105
-13F3
+14A1
 330
-13F2
+14A0
 100
 AcDbSymbolTableRecord
 100
@@ -1487,7 +1487,7 @@ Standard
 285
 0
 340
-13E6
+1494
  49
 1.0
  50
@@ -1523,9 +1523,9 @@ Standard
   0
 DIMSTYLE
 105
-13F4
+14A2
 330
-13F2
+14A0
 100
 AcDbSymbolTableRecord
 100
@@ -1619,7 +1619,7 @@ ISO-25
 285
 0
 340
-13E6
+1494
  49
 1.0
  50
@@ -1659,7 +1659,7 @@ TABLE
   2
 BLOCK_RECORD
   5
-13F5
+14A3
 330
 0
 100
@@ -1669,9 +1669,9 @@ AcDbSymbolTable
   0
 BLOCK_RECORD
   5
-13A8
+1456
 330
-13F5
+14A3
 100
 AcDbSymbolTableRecord
 100
@@ -1679,13 +1679,13 @@ AcDbBlockTableRecord
   2
 *Model_Space
 340
-13C9
+1477
   0
 BLOCK_RECORD
   5
-13A9
+1457
 330
-13F5
+14A3
 100
 AcDbSymbolTableRecord
 100
@@ -1693,13 +1693,13 @@ AcDbBlockTableRecord
   2
 *Paper_Space
 340
-13CA
+1478
   0
 BLOCK_RECORD
   5
-13AA
+1458
 330
-13F5
+14A3
 100
 AcDbSymbolTableRecord
 100
@@ -1707,7 +1707,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space0
 340
-13CB
+1479
   0
 ENDTAB
   0
@@ -1719,9 +1719,9 @@ BLOCKS
   0
 BLOCK
   5
-13F6
+14A4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -1745,9 +1745,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-13F7
+14A5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -1757,9 +1757,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-13F8
+14A6
 330
-13A9
+1457
 100
 AcDbEntity
  67
@@ -1785,9 +1785,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-13F9
+14A7
 330
-13A9
+1457
 100
 AcDbEntity
  67
@@ -1799,9 +1799,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-13FA
+14A8
 330
-13AA
+1458
 100
 AcDbEntity
  67
@@ -1827,9 +1827,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-13FB
+14A9
 330
-13AA
+1458
 100
 AcDbEntity
  67
@@ -1849,7 +1849,7 @@ TEXT
   5
 100
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -1883,7 +1883,7 @@ TEXT
   5
 101
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -1899,7 +1899,7 @@ AcDbText
  40
 9.36
   1
-Version 2, validée le 2026-12-05
+Version 3, validée le 2026-12-05
   7
 CARTE_GRAS
  11
@@ -1917,7 +1917,7 @@ TEXT
   5
 102
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -1933,7 +1933,7 @@ AcDbText
  40
 9.36
   1
-Recentrée sur le besoin précisé par Marius le 2026-12-05 : pré-dimensionner les gaines en réunion avec l'architecte et lui donner des images des gaines.
+Recentrée le 2026-12-05 : VMC, EV et EU, EP et fumées en option ; colonnes, gaz, électricité et trappes hors de l'outil ; conduits en biseau ; mode réunion.
   7
 CARTE_NORMAL
  11
@@ -1957,7 +1957,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2013,7 +2013,7 @@ HATCH
   5
 104
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2117,7 +2117,7 @@ LWPOLYLINE
   5
 105
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2175,7 +2175,7 @@ TEXT
   5
 106
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2215,7 +2215,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2271,7 +2271,7 @@ HATCH
   5
 108
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2375,7 +2375,7 @@ LWPOLYLINE
   5
 109
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2433,7 +2433,7 @@ TEXT
   5
 10A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2469,7 +2469,7 @@ TEXT
   5
 10B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2511,7 +2511,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2567,7 +2567,7 @@ HATCH
   5
 10D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2671,7 +2671,7 @@ LWPOLYLINE
   5
 10E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2729,7 +2729,7 @@ TEXT
   5
 10F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2765,7 +2765,7 @@ TEXT
   5
 110
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2807,7 +2807,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2863,7 +2863,7 @@ HATCH
   5
 112
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -2967,7 +2967,7 @@ LWPOLYLINE
   5
 113
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3025,7 +3025,7 @@ TEXT
   5
 114
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3067,7 +3067,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3123,7 +3123,7 @@ HATCH
   5
 116
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3227,7 +3227,7 @@ LWPOLYLINE
   5
 117
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3261,7 +3261,7 @@ LWPOLYLINE
   5
 118
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3295,7 +3295,7 @@ LWPOLYLINE
   5
 119
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3321,7 +3321,7 @@ LWPOLYLINE
   5
 11A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3347,7 +3347,7 @@ LWPOLYLINE
   5
 11B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3373,7 +3373,7 @@ LWPOLYLINE
   5
 11C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3399,7 +3399,7 @@ LWPOLYLINE
   5
 11D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3425,7 +3425,7 @@ LWPOLYLINE
   5
 11E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3451,7 +3451,7 @@ LWPOLYLINE
   5
 11F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3477,7 +3477,7 @@ LWPOLYLINE
   5
 120
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3503,7 +3503,7 @@ LWPOLYLINE
   5
 121
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3529,7 +3529,7 @@ LWPOLYLINE
   5
 122
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3555,7 +3555,7 @@ LWPOLYLINE
   5
 123
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3593,7 +3593,7 @@ LWPOLYLINE
   5
 124
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3627,7 +3627,7 @@ LWPOLYLINE
   5
 125
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3653,7 +3653,7 @@ LWPOLYLINE
   5
 126
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3679,7 +3679,7 @@ LWPOLYLINE
   5
 127
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3709,7 +3709,7 @@ LWPOLYLINE
   5
 128
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3747,7 +3747,7 @@ LWPOLYLINE
   5
 129
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3773,7 +3773,7 @@ LWPOLYLINE
   5
 12A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3799,7 +3799,7 @@ LWPOLYLINE
   5
 12B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3825,7 +3825,7 @@ LWPOLYLINE
   5
 12C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3851,7 +3851,7 @@ LWPOLYLINE
   5
 12D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3877,7 +3877,7 @@ LWPOLYLINE
   5
 12E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3903,7 +3903,7 @@ LWPOLYLINE
   5
 12F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3929,7 +3929,7 @@ LWPOLYLINE
   5
 130
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3955,7 +3955,7 @@ LWPOLYLINE
   5
 131
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -3981,7 +3981,7 @@ LWPOLYLINE
   5
 132
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4007,7 +4007,7 @@ LWPOLYLINE
   5
 133
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4037,7 +4037,7 @@ LWPOLYLINE
   5
 134
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4071,7 +4071,7 @@ LWPOLYLINE
   5
 135
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4097,7 +4097,7 @@ LWPOLYLINE
   5
 136
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4123,7 +4123,7 @@ LWPOLYLINE
   5
 137
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4149,7 +4149,7 @@ LWPOLYLINE
   5
 138
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4175,7 +4175,7 @@ TEXT
   5
 139
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4217,7 +4217,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4273,7 +4273,7 @@ HATCH
   5
 13B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4377,7 +4377,7 @@ LWPOLYLINE
   5
 13C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4411,7 +4411,7 @@ LWPOLYLINE
   5
 13D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4445,7 +4445,7 @@ LWPOLYLINE
   5
 13E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4471,7 +4471,7 @@ LWPOLYLINE
   5
 13F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4497,7 +4497,7 @@ LWPOLYLINE
   5
 140
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4523,7 +4523,7 @@ LWPOLYLINE
   5
 141
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4549,7 +4549,7 @@ LWPOLYLINE
   5
 142
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4575,7 +4575,7 @@ LWPOLYLINE
   5
 143
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4601,7 +4601,7 @@ LWPOLYLINE
   5
 144
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4627,7 +4627,7 @@ LWPOLYLINE
   5
 145
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4653,7 +4653,7 @@ LWPOLYLINE
   5
 146
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4679,7 +4679,7 @@ LWPOLYLINE
   5
 147
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4705,7 +4705,7 @@ LWPOLYLINE
   5
 148
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4743,7 +4743,7 @@ LWPOLYLINE
   5
 149
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4777,7 +4777,7 @@ LWPOLYLINE
   5
 14A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4803,7 +4803,7 @@ LWPOLYLINE
   5
 14B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4829,7 +4829,7 @@ LWPOLYLINE
   5
 14C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4859,7 +4859,7 @@ LWPOLYLINE
   5
 14D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4897,7 +4897,7 @@ LWPOLYLINE
   5
 14E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4923,7 +4923,7 @@ LWPOLYLINE
   5
 14F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4949,7 +4949,7 @@ LWPOLYLINE
   5
 150
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -4975,7 +4975,7 @@ LWPOLYLINE
   5
 151
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5001,7 +5001,7 @@ LWPOLYLINE
   5
 152
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5027,7 +5027,7 @@ LWPOLYLINE
   5
 153
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5053,7 +5053,7 @@ LWPOLYLINE
   5
 154
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5079,7 +5079,7 @@ LWPOLYLINE
   5
 155
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5105,7 +5105,7 @@ LWPOLYLINE
   5
 156
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5131,7 +5131,7 @@ LWPOLYLINE
   5
 157
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5157,7 +5157,7 @@ LWPOLYLINE
   5
 158
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5187,7 +5187,7 @@ LWPOLYLINE
   5
 159
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5221,7 +5221,7 @@ LWPOLYLINE
   5
 15A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5247,7 +5247,7 @@ LWPOLYLINE
   5
 15B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5273,7 +5273,7 @@ LWPOLYLINE
   5
 15C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5299,7 +5299,7 @@ LWPOLYLINE
   5
 15D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5325,7 +5325,7 @@ TEXT
   5
 15E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5367,7 +5367,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5423,7 +5423,7 @@ HATCH
   5
 160
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5527,7 +5527,7 @@ LWPOLYLINE
   5
 161
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5585,7 +5585,7 @@ TEXT
   5
 162
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5625,7 +5625,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5681,7 +5681,7 @@ HATCH
   5
 164
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5785,7 +5785,7 @@ LWPOLYLINE
   5
 165
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5843,7 +5843,7 @@ TEXT
   5
 166
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5883,7 +5883,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -5939,7 +5939,7 @@ HATCH
   5
 168
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6043,7 +6043,7 @@ LWPOLYLINE
   5
 169
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6101,7 +6101,7 @@ TEXT
   5
 16A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6141,7 +6141,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6197,7 +6197,7 @@ HATCH
   5
 16C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6301,7 +6301,7 @@ LWPOLYLINE
   5
 16D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6359,7 +6359,7 @@ TEXT
   5
 16E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6399,7 +6399,7 @@ LWPOLYLINE
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6455,7 +6455,7 @@ HATCH
   5
 170
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6559,7 +6559,7 @@ LWPOLYLINE
   5
 171
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6617,7 +6617,7 @@ TEXT
   5
 172
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6651,7 +6651,7 @@ TEXT
   5
 173
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6685,7 +6685,7 @@ TEXT
   5
 174
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6719,7 +6719,7 @@ TEXT
   5
 175
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6735,7 +6735,7 @@ AcDbText
  40
 8.64
   1
-Décidé le 2026-12-04 : tous les réseaux d'un logement ; encombrement et plan dès la version 1 ; tous les avis hygro au choix ; saisie dans l'esprit
+Décidé le 2026-12-04 : encombrement et plan dès la version 1 ; tous les avis hygro au choix ; saisie dans l'esprit de la grille Excel. Validé le
   7
 CARTE_NORMAL
  11
@@ -6753,7 +6753,7 @@ TEXT
   5
 176
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6769,7 +6769,7 @@ AcDbText
  40
 8.64
   1
-de la grille Excel. Validé le 2026-12-05 : un dévoiement suit le sens de chaque réseau ; version 2 de la carte.
+2026-12-05 : dévoiement dans le sens de chaque réseau ; versions 2 et 3.
   7
 CARTE_NORMAL
  11
@@ -6787,7 +6787,7 @@ TEXT
   5
 177
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6803,7 +6803,7 @@ AcDbText
  40
 8.64
   1
-Besoin précisé le 2026-12-05 (idée d'un collègue) : prendre les devants en esquisse et APS, répondre en quelques secondes à l'architecte et lui
+Version 3 validée le 2026-12-05 : gaine de logement à VMC, EV et EU, descente EP et conduit de fumée en option ; colonnes, gaz, électricité et
   7
 CARTE_NORMAL
  11
@@ -6821,7 +6821,7 @@ TEXT
   5
 178
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6837,7 +6837,7 @@ AcDbText
  40
 8.64
   1
-donner des images des gaines.
+trappes hors de l'outil ; conduits en biseau au lieu de la bande de piquages ; mode réunion.
   7
 CARTE_NORMAL
  11
@@ -6855,7 +6855,7 @@ TEXT
   5
 179
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6871,7 +6871,7 @@ AcDbText
  40
 8.64
   1
-Choix par défaut, à confirmer : images PNG par plan et rapport PDF ; gaz en option, dans son compartiment ; courants faibles dans un
+À confirmer : jeu en biseau de 50 mm (un piquage DN 50 passe avec 25 mm de jeu), écart, jeux et isolant VMC de l'outil.
   7
 CARTE_NORMAL
  11
@@ -6889,7 +6889,7 @@ TEXT
   5
 17A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6905,7 +6905,7 @@ AcDbText
  40
 8.64
   1
-compartiment à part.
+Questions ouvertes : calculette de trappes à part, une autre fois ; un outil pour la gaine palière (colonnes, gaz, électricité) ?
   7
 CARTE_NORMAL
  11
@@ -6919,45 +6919,11 @@ AcDbText
  73
 1
   0
-TEXT
+LWPOLYLINE
   5
 17B
 330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-985.0
- 20
--1307.5030962343092
- 30
-0.0
- 40
-8.64
-  1
-Question ouverte : pour le mode réunion, partir d'une gaine type (logements par étage, nombre d'étages) suffit-il ?
-  7
-CARTE_NORMAL
- 11
-985.0
- 21
--1310.5999999999995
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-LWPOLYLINE
-  5
-17C
-330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -6981,15 +6947,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17D
+17C
 102
 {ACAD_REACTORS
 330
-17E
+17D
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7015,9 +6981,9 @@ AcDbPolyline
   0
 HATCH
   5
-17E
+17D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7067,7 +7033,7 @@ SOLID
  97
 1
 330
-17D
+17C
  75
 2
  76
@@ -7083,9 +7049,9 @@ SOLID
   0
 LWPOLYLINE
   5
-17F
+17E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7109,15 +7075,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-180
+17F
 102
 {ACAD_REACTORS
 330
-181
+180
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7143,9 +7109,9 @@ AcDbPolyline
   0
 HATCH
   5
-181
+180
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7195,7 +7161,7 @@ SOLID
  97
 1
 330
-180
+17F
  75
 2
  76
@@ -7211,9 +7177,9 @@ SOLID
   0
 LWPOLYLINE
   5
-182
+181
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7237,15 +7203,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-183
+182
 102
 {ACAD_REACTORS
 330
-184
+183
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7271,9 +7237,9 @@ AcDbPolyline
   0
 HATCH
   5
-184
+183
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7323,7 +7289,7 @@ SOLID
  97
 1
 330
-183
+182
  75
 2
  76
@@ -7339,9 +7305,9 @@ SOLID
   0
 LWPOLYLINE
   5
-185
+184
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7365,15 +7331,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-186
+185
 102
 {ACAD_REACTORS
 330
-187
+186
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7399,9 +7365,9 @@ AcDbPolyline
   0
 HATCH
   5
-187
+186
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7451,7 +7417,7 @@ SOLID
  97
 1
 330
-186
+185
  75
 2
  76
@@ -7467,9 +7433,9 @@ SOLID
   0
 LWPOLYLINE
   5
-188
+187
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7513,15 +7479,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-189
+188
 102
 {ACAD_REACTORS
 330
-18A
+189
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7547,9 +7513,9 @@ AcDbPolyline
   0
 HATCH
   5
-18A
+189
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7599,7 +7565,7 @@ SOLID
  97
 1
 330
-189
+188
  75
 2
  76
@@ -7615,9 +7581,9 @@ SOLID
   0
 LWPOLYLINE
   5
-18B
+18A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7661,15 +7627,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18C
+18B
 102
 {ACAD_REACTORS
 330
-18D
+18C
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7695,9 +7661,9 @@ AcDbPolyline
   0
 HATCH
   5
-18D
+18C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7747,7 +7713,7 @@ SOLID
  97
 1
 330
-18C
+18B
  75
 2
  76
@@ -7763,9 +7729,9 @@ SOLID
   0
 LWPOLYLINE
   5
-18E
+18D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7809,15 +7775,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18F
+18E
 102
 {ACAD_REACTORS
 330
-190
+18F
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7843,9 +7809,9 @@ AcDbPolyline
   0
 HATCH
   5
-190
+18F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7895,7 +7861,7 @@ SOLID
  97
 1
 330
-18F
+18E
  75
 2
  76
@@ -7911,9 +7877,9 @@ SOLID
   0
 LWPOLYLINE
   5
-191
+190
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7947,15 +7913,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-192
+191
 102
 {ACAD_REACTORS
 330
-193
+192
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -7981,9 +7947,9 @@ AcDbPolyline
   0
 HATCH
   5
-193
+192
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8033,7 +7999,7 @@ SOLID
  97
 1
 330
-192
+191
  75
 2
  76
@@ -8049,9 +8015,9 @@ SOLID
   0
 LWPOLYLINE
   5
-194
+193
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8095,15 +8061,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-195
+194
 102
 {ACAD_REACTORS
 330
-196
+195
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8129,9 +8095,9 @@ AcDbPolyline
   0
 HATCH
   5
-196
+195
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8181,7 +8147,7 @@ SOLID
  97
 1
 330
-195
+194
  75
 2
  76
@@ -8197,15 +8163,15 @@ SOLID
   0
 LWPOLYLINE
   5
-197
+196
 102
 {ACAD_REACTORS
 330
-198
+197
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8259,9 +8225,9 @@ AcDbPolyline
   0
 HATCH
   5
-198
+197
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8347,7 +8313,7 @@ SOLID
  97
 1
 330
-197
+196
  75
 2
  76
@@ -8363,9 +8329,9 @@ SOLID
   0
 LWPOLYLINE
   5
-199
+198
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8421,9 +8387,9 @@ AcDbPolyline
   0
 TEXT
   5
-19A
+199
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8457,9 +8423,9 @@ AcDbText
   0
 LWPOLYLINE
   5
-19B
+19A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8483,15 +8449,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19C
+19B
 102
 {ACAD_REACTORS
 330
-19D
+19C
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8517,9 +8483,9 @@ AcDbPolyline
   0
 HATCH
   5
-19D
+19C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8569,7 +8535,7 @@ SOLID
  97
 1
 330
-19C
+19B
  75
 2
  76
@@ -8585,9 +8551,9 @@ SOLID
   0
 LWPOLYLINE
   5
-19E
+19D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8611,15 +8577,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19F
+19E
 102
 {ACAD_REACTORS
 330
-1A0
+19F
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8645,9 +8611,9 @@ AcDbPolyline
   0
 HATCH
   5
-1A0
+19F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8697,7 +8663,7 @@ SOLID
  97
 1
 330
-19F
+19E
  75
 2
  76
@@ -8713,9 +8679,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1A1
+1A0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8739,15 +8705,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A2
+1A1
 102
 {ACAD_REACTORS
 330
-1A3
+1A2
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8773,9 +8739,9 @@ AcDbPolyline
   0
 HATCH
   5
-1A3
+1A2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8825,7 +8791,7 @@ SOLID
  97
 1
 330
-1A2
+1A1
  75
 2
  76
@@ -8838,44 +8804,44 @@ SOLID
 0
  98
 0
+  0
+LWPOLYLINE
+  5
+1A3
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.5
+ 10
+920.0
+ 20
+-580.0
+ 10
+970.0
+ 20
+-580.0
   0
 LWPOLYLINE
   5
 1A4
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-920.0
- 20
--580.0
- 10
-970.0
- 20
--580.0
-  0
-LWPOLYLINE
-  5
-1A5
 102
 {ACAD_REACTORS
 330
-1A6
+1A5
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8901,9 +8867,9 @@ AcDbPolyline
   0
 HATCH
   5
-1A6
+1A5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -8953,7 +8919,7 @@ SOLID
  97
 1
 330
-1A5
+1A4
  75
 2
  76
@@ -8966,44 +8932,44 @@ SOLID
 0
  98
 0
+  0
+LWPOLYLINE
+  5
+1A6
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.5
+ 10
+920.0
+ 20
+-700.0
+ 10
+970.0
+ 20
+-700.0
   0
 LWPOLYLINE
   5
 1A7
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-920.0
- 20
--700.0
- 10
-970.0
- 20
--700.0
-  0
-LWPOLYLINE
-  5
-1A8
 102
 {ACAD_REACTORS
 330
-1A9
+1A8
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9029,9 +8995,9 @@ AcDbPolyline
   0
 HATCH
   5
-1A9
+1A8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9081,7 +9047,7 @@ SOLID
  97
 1
 330
-1A8
+1A7
  75
 2
  76
@@ -9094,44 +9060,44 @@ SOLID
 0
  98
 0
+  0
+LWPOLYLINE
+  5
+1A9
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.5
+ 10
+1220.0
+ 20
+-580.0
+ 10
+1270.0
+ 20
+-580.0
   0
 LWPOLYLINE
   5
 1AA
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-920.0
- 20
--820.0
- 10
-970.0
- 20
--820.0
-  0
-LWPOLYLINE
-  5
-1AB
 102
 {ACAD_REACTORS
 330
-1AC
+1AB
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9143,23 +9109,23 @@ AcDbPolyline
  70
 1
  10
-980.0
+1280.0
  20
--820.0
+-580.0
  10
-970.0
+1270.0
  20
--823.5
+-583.5
  10
-970.0
+1270.0
  20
--816.5
+-576.5
   0
 HATCH
   5
-1AC
+1AB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9195,21 +9161,21 @@ SOLID
  93
 3
  10
-980.0
+1280.0
  20
--820.0
+-580.0
  10
-970.0
+1270.0
  20
--823.5
+-583.5
  10
-970.0
+1270.0
  20
--816.5
+-576.5
  97
 1
 330
-1AB
+1AA
  75
 2
  76
@@ -9222,172 +9188,44 @@ SOLID
 0
  98
 0
+  0
+LWPOLYLINE
+  5
+1AC
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.5
+ 10
+1100.0
+ 20
+-860.0
+ 10
+1100.0
+ 20
+-990.0
   0
 LWPOLYLINE
   5
 1AD
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-1220.0
- 20
--580.0
- 10
-1270.0
- 20
--580.0
-  0
-LWPOLYLINE
-  5
-1AE
 102
 {ACAD_REACTORS
 330
-1AF
-102
-}
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-3
- 70
-1
- 10
-1280.0
- 20
--580.0
- 10
-1270.0
- 20
--583.5
- 10
-1270.0
- 20
--576.5
-  0
-HATCH
-  5
-1AF
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-1
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-3
- 10
-1280.0
- 20
--580.0
- 10
-1270.0
- 20
--583.5
- 10
-1270.0
- 20
--576.5
- 97
-1
-330
 1AE
- 75
-2
- 76
-1
- 52
-0.0
- 41
-1.0
- 77
-0
- 98
-0
-  0
-LWPOLYLINE
-  5
-1B0
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-1100.0
- 20
--860.0
- 10
-1100.0
- 20
--990.0
-  0
-LWPOLYLINE
-  5
-1B1
-102
-{ACAD_REACTORS
-330
-1B2
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9413,9 +9251,9 @@ AcDbPolyline
   0
 HATCH
   5
-1B2
+1AE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9465,7 +9303,7 @@ SOLID
  97
 1
 330
-1B1
+1AD
  75
 2
  76
@@ -9481,393 +9319,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1B3
+1AF
 330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-1220.0
- 20
--700.0
- 10
-1270.0
- 20
--700.0
-  0
-LWPOLYLINE
-  5
-1B4
-102
-{ACAD_REACTORS
-330
-1B5
-102
-}
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-3
- 70
-1
- 10
-1280.0
- 20
--700.0
- 10
-1270.0
- 20
--703.5
- 10
-1270.0
- 20
--696.5
-  0
-HATCH
-  5
-1B5
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-1
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-3
- 10
-1280.0
- 20
--700.0
- 10
-1270.0
- 20
--703.5
- 10
-1270.0
- 20
--696.5
- 97
-1
-330
-1B4
- 75
-2
- 76
-1
- 52
-0.0
- 41
-1.0
- 77
-0
- 98
-0
-  0
-LWPOLYLINE
-  5
-1B6
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-1400.0
- 20
--740.0
- 10
-1400.0
- 20
--770.0
-  0
-LWPOLYLINE
-  5
-1B7
-102
-{ACAD_REACTORS
-330
-1B8
-102
-}
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-3
- 70
-1
- 10
-1400.0
- 20
--780.0
- 10
-1396.5
- 20
--770.0
- 10
-1403.5
- 20
--770.0
-  0
-HATCH
-  5
-1B8
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-1
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-3
- 10
-1400.0
- 20
--780.0
- 10
-1396.5
- 20
--770.0
- 10
-1403.5
- 20
--770.0
- 97
-1
-330
-1B7
- 75
-2
- 76
-1
- 52
-0.0
- 41
-1.0
- 77
-0
- 98
-0
-  0
-LWPOLYLINE
-  5
-1B9
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 43
-1.5
- 10
-1400.0
- 20
--860.0
- 10
-1400.0
- 20
--990.0
-  0
-LWPOLYLINE
-  5
-1BA
-102
-{ACAD_REACTORS
-330
-1BB
-102
-}
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbPolyline
- 90
-3
- 70
-1
- 10
-1400.0
- 20
--1000.0
- 10
-1396.5
- 20
--990.0
- 10
-1403.5
- 20
--990.0
-  0
-HATCH
-  5
-1BB
-330
-13A8
-100
-AcDbEntity
-  8
-C-4A3A42
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-1
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-3
- 10
-1400.0
- 20
--1000.0
- 10
-1396.5
- 20
--990.0
- 10
-1403.5
- 20
--990.0
- 97
-1
-330
-1BA
- 75
-2
- 76
-1
- 52
-0.0
- 41
-1.0
- 77
-0
- 98
-0
-  0
-LWPOLYLINE
-  5
-1BC
-330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9891,15 +9345,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BD
+1B0
 102
 {ACAD_REACTORS
 330
-1BE
+1B1
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9925,9 +9379,9 @@ AcDbPolyline
   0
 HATCH
   5
-1BE
+1B1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -9977,7 +9431,7 @@ SOLID
  97
 1
 330
-1BD
+1B0
  75
 2
  76
@@ -9993,9 +9447,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1BF
+1B2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10029,15 +9483,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C0
+1B3
 102
 {ACAD_REACTORS
 330
-1C1
+1B4
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10063,9 +9517,9 @@ AcDbPolyline
   0
 HATCH
   5
-1C1
+1B4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10115,7 +9569,7 @@ SOLID
  97
 1
 330
-1C0
+1B3
  75
 2
  76
@@ -10131,9 +9585,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1C2
+1B5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10157,15 +9611,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C3
+1B6
 102
 {ACAD_REACTORS
 330
-1C4
+1B7
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10191,9 +9645,9 @@ AcDbPolyline
   0
 HATCH
   5
-1C4
+1B7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10243,7 +9697,7 @@ SOLID
  97
 1
 330
-1C3
+1B6
  75
 2
  76
@@ -10259,9 +9713,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1C5
+1B8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10305,15 +9759,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C6
+1B9
 102
 {ACAD_REACTORS
 330
-1C7
+1BA
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10339,9 +9793,9 @@ AcDbPolyline
   0
 HATCH
   5
-1C7
+1BA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10391,7 +9845,7 @@ SOLID
  97
 1
 330
-1C6
+1B9
  75
 2
  76
@@ -10407,15 +9861,163 @@ SOLID
   0
 LWPOLYLINE
   5
-1C8
+1BB
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+6
+ 70
+0
+ 43
+1.5
+ 10
+1180.0
+ 20
+-860.0
+ 10
+1180.0
+ 20
+-912.0
+ 42
+0.41421356237309503
+ 10
+1188.0
+ 20
+-920.0
+ 10
+1392.0
+ 20
+-920.0
+ 42
+-0.41421356237309503
+ 10
+1400.0
+ 20
+-928.0
+ 10
+1400.0
+ 20
+-990.0
+  0
+LWPOLYLINE
+  5
+1BC
 102
 {ACAD_REACTORS
 330
-1C9
+1BD
 102
 }
 330
-13A8
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+1400.0
+ 20
+-1000.0
+ 10
+1396.5
+ 20
+-990.0
+ 10
+1403.5
+ 20
+-990.0
+  0
+HATCH
+  5
+1BD
+330
+1456
+100
+AcDbEntity
+  8
+C-4A3A42
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+1
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+3
+ 10
+1400.0
+ 20
+-1000.0
+ 10
+1396.5
+ 20
+-990.0
+ 10
+1403.5
+ 20
+-990.0
+ 97
+1
+330
+1BC
+ 75
+2
+ 76
+1
+ 52
+0.0
+ 41
+1.0
+ 77
+0
+ 98
+0
+  0
+LWPOLYLINE
+  5
+1BE
+102
+{ACAD_REACTORS
+330
+1BF
+102
+}
+330
+1456
 100
 AcDbEntity
   8
@@ -10469,9 +10071,9 @@ AcDbPolyline
   0
 HATCH
   5
-1C9
+1BF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10557,7 +10159,7 @@ SOLID
  97
 1
 330
-1C8
+1BE
  75
 2
  76
@@ -10573,9 +10175,9 @@ SOLID
   0
 LWPOLYLINE
   5
-1CA
+1C0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10607,9 +10209,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CB
+1C1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10641,9 +10243,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CC
+1C2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10667,9 +10269,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CD
+1C3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10693,9 +10295,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CE
+1C4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10719,9 +10321,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CF
+1C5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10745,9 +10347,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D0
+1C6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10771,9 +10373,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D1
+1C7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10797,9 +10399,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D2
+1C8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10823,9 +10425,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D3
+1C9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10849,9 +10451,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D4
+1CA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10875,9 +10477,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D5
+1CB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10901,9 +10503,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D6
+1CC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10927,9 +10529,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D7
+1CD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10953,9 +10555,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D8
+1CE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -10979,9 +10581,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D9
+1CF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11005,9 +10607,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DA
+1D0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11031,9 +10633,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DB
+1D1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11057,9 +10659,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DC
+1D2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11083,9 +10685,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DD
+1D3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11109,9 +10711,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DE
+1D4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11135,9 +10737,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DF
+1D5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11161,9 +10763,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E0
+1D6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11187,9 +10789,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E1
+1D7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11213,9 +10815,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E2
+1D8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11251,9 +10853,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E3
+1D9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11277,9 +10879,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E4
+1DA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11303,9 +10905,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E5
+1DB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11329,9 +10931,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E6
+1DC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11355,9 +10957,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E7
+1DD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11381,9 +10983,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E8
+1DE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11407,9 +11009,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E9
+1DF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11441,9 +11043,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EA
+1E0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11479,9 +11081,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EB
+1E1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11505,9 +11107,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EC
+1E2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11531,9 +11133,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1ED
+1E3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11557,9 +11159,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EE
+1E4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11583,9 +11185,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EF
+1E5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11609,9 +11211,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F0
+1E6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11635,9 +11237,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F1
+1E7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11661,9 +11263,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F2
+1E8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11687,9 +11289,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F3
+1E9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11713,9 +11315,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F4
+1EA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11739,9 +11341,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F5
+1EB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11765,9 +11367,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F6
+1EC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11791,9 +11393,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F7
+1ED
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11817,9 +11419,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F8
+1EE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11843,9 +11445,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F9
+1EF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11869,9 +11471,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FA
+1F0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11895,9 +11497,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FB
+1F1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11921,9 +11523,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FC
+1F2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11947,9 +11549,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FD
+1F3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11973,9 +11575,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FE
+1F4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -11999,9 +11601,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FF
+1F5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12025,9 +11627,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-200
+1F6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12051,9 +11653,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-201
+1F7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12089,9 +11691,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-202
+1F8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12123,9 +11725,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-203
+1F9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12149,9 +11751,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-204
+1FA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12175,9 +11777,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-205
+1FB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12201,9 +11803,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-206
+1FC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12227,9 +11829,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-207
+1FD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12253,9 +11855,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-208
+1FE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12279,9 +11881,9 @@ AcDbPolyline
   0
 TEXT
   5
-209
+1FF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12315,9 +11917,9 @@ AcDbText
   0
 TEXT
   5
-20A
+200
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12351,9 +11953,9 @@ AcDbText
   0
 TEXT
   5
-20B
+201
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12387,15 +11989,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-20C
+202
 102
 {ACAD_REACTORS
 330
-20D
+203
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12449,9 +12051,9 @@ AcDbPolyline
   0
 HATCH
   5
-20D
+203
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12537,7 +12139,7 @@ SOLID
  97
 1
 330
-20C
+202
  75
 2
  76
@@ -12553,9 +12155,9 @@ SOLID
   0
 LWPOLYLINE
   5
-20E
+204
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12611,9 +12213,9 @@ AcDbPolyline
   0
 TEXT
   5
-20F
+205
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12647,9 +12249,9 @@ AcDbText
   0
 TEXT
   5
-210
+206
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12683,9 +12285,9 @@ AcDbText
   0
 TEXT
   5
-211
+207
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12719,15 +12321,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-212
+208
 102
 {ACAD_REACTORS
 330
-213
+209
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12781,9 +12383,9 @@ AcDbPolyline
   0
 HATCH
   5
-213
+209
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12869,7 +12471,7 @@ SOLID
  97
 1
 330
-212
+208
  75
 2
  76
@@ -12885,9 +12487,9 @@ SOLID
   0
 LWPOLYLINE
   5
-214
+20A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12943,9 +12545,9 @@ AcDbPolyline
   0
 TEXT
   5
-215
+20B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -12979,9 +12581,9 @@ AcDbText
   0
 TEXT
   5
-216
+20C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13015,9 +12617,9 @@ AcDbText
   0
 TEXT
   5
-217
+20D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13051,15 +12653,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-218
+20E
 102
 {ACAD_REACTORS
 330
-219
+20F
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13113,9 +12715,9 @@ AcDbPolyline
   0
 HATCH
   5
-219
+20F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13201,7 +12803,7 @@ SOLID
  97
 1
 330
-218
+20E
  75
 2
  76
@@ -13217,9 +12819,9 @@ SOLID
   0
 LWPOLYLINE
   5
-21A
+210
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13275,9 +12877,9 @@ AcDbPolyline
   0
 TEXT
   5
-21B
+211
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13311,9 +12913,9 @@ AcDbText
   0
 TEXT
   5
-21C
+212
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13321,7 +12923,7 @@ C-2B1D24
 100
 AcDbText
  10
-986.1471129707113
+990.2813389121338
  20
 -234.1821338912134
  30
@@ -13329,7 +12931,7 @@ AcDbText
  40
 8.28
   1
-réseaux ; gaine qui porte les colonnes d'eau
+VMC, EV et EU ; descente EP et conduit de
   7
 CARTE_NORMAL
  72
@@ -13347,9 +12949,9 @@ AcDbText
   0
 TEXT
   5
-21D
+213
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13357,7 +12959,7 @@ C-2B1D24
 100
 AcDbText
  10
-987.6743514644352
+1002.894769874477
  20
 -248.5571338912134
  30
@@ -13365,7 +12967,7 @@ AcDbText
  40
 8.28
   1
-; gaz et électricité dans leur compartiment ;
+fumée en option (hypothèses) ; gaine
   7
 CARTE_NORMAL
  72
@@ -13383,9 +12985,9 @@ AcDbText
   0
 TEXT
   5
-21E
+214
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13393,7 +12995,7 @@ C-2B1D24
 100
 AcDbText
  10
-1035.1659832635983
+1051.145690376569
  20
 -262.93213389121337
  30
@@ -13401,7 +13003,7 @@ AcDbText
  40
 8.28
   1
-gaine dessinée contrôlée
+dessinée contrôlée
   7
 CARTE_NORMAL
  72
@@ -13419,15 +13021,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-21F
+215
 102
 {ACAD_REACTORS
 330
-220
+216
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13481,9 +13083,9 @@ AcDbPolyline
   0
 HATCH
   5
-220
+216
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13569,7 +13171,7 @@ SOLID
  97
 1
 330
-21F
+215
  75
 2
  76
@@ -13585,9 +13187,9 @@ SOLID
   0
 LWPOLYLINE
   5
-221
+217
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13643,9 +13245,9 @@ AcDbPolyline
   0
 TEXT
   5
-222
+218
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13679,9 +13281,9 @@ AcDbText
   0
 TEXT
   5
-223
+219
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13715,9 +13317,9 @@ AcDbText
   0
 TEXT
   5
-224
+21A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13751,9 +13353,9 @@ AcDbText
   0
 TEXT
   5
-225
+21B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13787,15 +13389,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-226
+21C
 102
 {ACAD_REACTORS
 330
-227
+21D
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13849,9 +13451,9 @@ AcDbPolyline
   0
 HATCH
   5
-227
+21D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -13937,7 +13539,7 @@ SOLID
  97
 1
 330
-226
+21C
  75
 2
  76
@@ -13953,9 +13555,9 @@ SOLID
   0
 LWPOLYLINE
   5
-228
+21E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14011,9 +13613,9 @@ AcDbPolyline
   0
 TEXT
   5
-229
+21F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14047,9 +13649,9 @@ AcDbText
   0
 TEXT
   5
-22A
+220
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14083,19 +13685,19 @@ AcDbText
   0
 LWPOLYLINE
   5
-22B
+221
 102
 {ACAD_REACTORS
 330
-22C
+222
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-F3DEE2
+C-E3ECE5
 100
 AcDbPolyline
  90
@@ -14145,13 +13747,13 @@ AcDbPolyline
   0
 HATCH
   5
-22C
+222
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-F3DEE2
+C-E3ECE5
 100
 AcDbHatch
  10
@@ -14233,7 +13835,7 @@ SOLID
  97
 1
 330
-22B
+221
  75
 2
  76
@@ -14249,13 +13851,13 @@ SOLID
   0
 LWPOLYLINE
   5
-22D
+223
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-7A2E3A
+C-5B8266
 100
 AcDbPolyline
  90
@@ -14263,7 +13865,7 @@ AcDbPolyline
  70
 1
  43
-2.0
+1.5
  10
 1548.0
  20
@@ -14307,9 +13909,9 @@ AcDbPolyline
   0
 TEXT
   5
-22E
+224
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14319,7 +13921,7 @@ AcDbText
  10
 1615.2644351464435
  20
--339.5405962343096
+-332.3530962343096
  30
 0.0
  40
@@ -14333,7 +13935,7 @@ CARTE_GRAS
  11
 1655.0
  21
--342.6375
+-335.45
  31
 0.0
 100
@@ -14343,9 +13945,9 @@ AcDbText
   0
 TEXT
   5
-22F
+225
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14353,15 +13955,15 @@ C-2B1D24
 100
 AcDbText
  10
-1560.334309623431
+1547.282050209205
  20
--354.18213389121337
+-346.99463389121337
  30
 0.0
  40
 8.28
   1
-une gaine en quelques clics : étages,
+une gaine type en quelques clics : étages,
   7
 CARTE_NORMAL
  72
@@ -14369,7 +13971,7 @@ CARTE_NORMAL
  11
 1655.0
  21
--357.15
+-349.9625
  31
 0.0
 100
@@ -14379,9 +13981,9 @@ AcDbText
   0
 TEXT
   5
-230
+226
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14389,15 +13991,15 @@ C-2B1D24
 100
 AcDbText
  10
-1552.7558577405857
+1563.9257740585774
  20
--368.55713389121337
+-361.36963389121337
  30
 0.0
  40
 8.28
   1
-logements par étage, réseaux ; réponse
+pièces raccordées par étage, VMC ;
   7
 CARTE_NORMAL
  72
@@ -14405,7 +14007,7 @@ CARTE_NORMAL
  11
 1655.0
  21
--371.525
+-364.3375
  31
 0.0
 100
@@ -14415,9 +14017,9 @@ AcDbText
   0
 TEXT
   5
-231
+227
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14425,15 +14027,15 @@ C-2B1D24
 100
 AcDbText
  10
-1627.2729707112971
+1567.6211715481172
  20
--382.93213389121337
+-375.74463389121337
  30
 0.0
  40
 8.28
   1
-immédiate
+dimensions, plan, gaine proposée
   7
 CARTE_NORMAL
  72
@@ -14441,7 +14043,43 @@ CARTE_NORMAL
  11
 1655.0
  21
--385.9
+-378.7125
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+228
+330
+1456
+100
+AcDbEntity
+  8
+C-2B1D24
+100
+AcDbText
+ 10
+1630.3187866108788
+ 20
+-390.11963389121337
+ 30
+0.0
+ 40
+8.28
+  1
+contrôlée
+  7
+CARTE_NORMAL
+ 72
+1
+ 11
+1655.0
+ 21
+-393.0875
  31
 0.0
 100
@@ -14451,15 +14089,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-232
+229
 102
 {ACAD_REACTORS
 330
-233
+22A
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14513,9 +14151,9 @@ AcDbPolyline
   0
 HATCH
   5
-233
+22A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14601,7 +14239,7 @@ SOLID
  97
 1
 330
-232
+229
  75
 2
  76
@@ -14617,9 +14255,9 @@ SOLID
   0
 LWPOLYLINE
   5
-234
+22B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14675,9 +14313,9 @@ AcDbPolyline
   0
 TEXT
   5
-235
+22C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14711,9 +14349,9 @@ AcDbText
   0
 TEXT
   5
-236
+22D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14747,9 +14385,9 @@ AcDbText
   0
 TEXT
   5
-237
+22E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14783,9 +14421,9 @@ AcDbText
   0
 TEXT
   5
-238
+22F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14819,15 +14457,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-239
+230
 102
 {ACAD_REACTORS
 330
-23A
+231
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14881,9 +14519,9 @@ AcDbPolyline
   0
 HATCH
   5
-23A
+231
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -14969,7 +14607,7 @@ SOLID
  97
 1
 330
-239
+230
  75
 2
  76
@@ -14985,9 +14623,9 @@ SOLID
   0
 LWPOLYLINE
   5
-23B
+232
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15043,9 +14681,9 @@ AcDbPolyline
   0
 TEXT
   5
-23C
+233
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15079,9 +14717,9 @@ AcDbText
   0
 TEXT
   5
-23D
+234
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15115,9 +14753,9 @@ AcDbText
   0
 TEXT
   5
-23E
+235
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15151,9 +14789,9 @@ AcDbText
   0
 TEXT
   5
-23F
+236
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15187,15 +14825,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-240
+237
 102
 {ACAD_REACTORS
 330
-241
+238
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15249,9 +14887,9 @@ AcDbPolyline
   0
 HATCH
   5
-241
+238
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15337,7 +14975,7 @@ SOLID
  97
 1
 330
-240
+237
  75
 2
  76
@@ -15353,9 +14991,9 @@ SOLID
   0
 LWPOLYLINE
   5
-242
+239
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15411,9 +15049,9 @@ AcDbPolyline
   0
 TEXT
   5
-243
+23A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15447,9 +15085,9 @@ AcDbText
   0
 TEXT
   5
-244
+23B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15483,9 +15121,9 @@ AcDbText
   0
 TEXT
   5
-245
+23C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15519,15 +15157,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-246
+23D
 102
 {ACAD_REACTORS
 330
-247
+23E
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15581,9 +15219,9 @@ AcDbPolyline
   0
 HATCH
   5
-247
+23E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15669,7 +15307,7 @@ SOLID
  97
 1
 330
-246
+23D
  75
 2
  76
@@ -15685,9 +15323,9 @@ SOLID
   0
 LWPOLYLINE
   5
-248
+23F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15743,9 +15381,9 @@ AcDbPolyline
   0
 TEXT
   5
-249
+240
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15779,9 +15417,9 @@ AcDbText
   0
 TEXT
   5
-24A
+241
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15815,9 +15453,9 @@ AcDbText
   0
 TEXT
   5
-24B
+242
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15851,15 +15489,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-24C
+243
 102
 {ACAD_REACTORS
 330
-24D
+244
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -15913,9 +15551,9 @@ AcDbPolyline
   0
 HATCH
   5
-24D
+244
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16001,7 +15639,7 @@ SOLID
  97
 1
 330
-24C
+243
  75
 2
  76
@@ -16017,9 +15655,9 @@ SOLID
   0
 LWPOLYLINE
   5
-24E
+245
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16075,9 +15713,9 @@ AcDbPolyline
   0
 TEXT
   5
-24F
+246
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16085,15 +15723,15 @@ C-2B1D24
 100
 AcDbText
  10
-745.5481171548117
+718.911129707113
  20
--686.7280962343096
+-679.5405962343096
  30
 0.0
  40
 8.64
   1
-Chutes EU, EV et EP
+Chutes EU et EV, descente EP
   7
 CARTE_GRAS
  72
@@ -16101,7 +15739,7 @@ CARTE_GRAS
  11
 800.0
  21
--689.825
+-682.6375
  31
 0.0
 100
@@ -16111,9 +15749,9 @@ AcDbText
   0
 TEXT
   5
-250
+247
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16123,7 +15761,7 @@ AcDbText
  10
 705.9954393305438
  20
--701.3696338912133
+-694.1821338912133
  30
 0.0
  40
@@ -16137,7 +15775,7 @@ CARTE_NORMAL
  11
 800.0
  21
--704.3375
+-697.15
  31
 0.0
 100
@@ -16147,9 +15785,9 @@ AcDbText
   0
 TEXT
   5
-251
+248
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16157,15 +15795,15 @@ C-2B1D24
 100
 AcDbText
  10
-702.4934728033473
+691.6700000000001
  20
--715.7446338912133
+-708.5571338912133
  30
 0.0
  40
 8.28
   1
-Calculettes Eau usée et Eaux pluviales
+Calculettes Eau usée et Eaux pluviales ; EP
   7
 CARTE_NORMAL
  72
@@ -16173,7 +15811,43 @@ CARTE_NORMAL
  11
 800.0
  21
--718.7125
+-711.525
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+249
+330
+1456
+100
+AcDbEntity
+  8
+C-2B1D24
+100
+AcDbText
+ 10
+774.7558158995816
+ 20
+-722.9321338912133
+ 30
+0.0
+ 40
+8.28
+  1
+en option
+  7
+CARTE_NORMAL
+ 72
+1
+ 11
+800.0
+ 21
+-725.9
  31
 0.0
 100
@@ -16183,19 +15857,19 @@ AcDbText
   0
 LWPOLYLINE
   5
-252
+24A
 102
 {ACAD_REACTORS
 330
-253
+24B
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbPolyline
  90
@@ -16245,13 +15919,13 @@ AcDbPolyline
   0
 HATCH
   5
-253
+24B
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbHatch
  10
@@ -16333,7 +16007,7 @@ SOLID
  97
 1
 330
-252
+24A
  75
 2
  76
@@ -16349,83 +16023,1731 @@ SOLID
   0
 LWPOLYLINE
   5
-254
+24C
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-5B8266
+C-9E9E9E
 100
 AcDbPolyline
  90
-8
+4
  70
-1
+0
  43
-1.5
- 10
-688.0
- 20
--860.0
- 10
-912.0
- 20
--860.0
- 42
-0.41421356237309503
- 10
-920.0
- 20
--852.0
- 10
-920.0
- 20
--788.0
- 42
-0.41421356237309503
- 10
-912.0
- 20
--780.0
- 10
-688.0
- 20
--780.0
- 42
-0.41421356237309503
+1.0
  10
 680.0
  20
 -788.0
  10
-680.0
+680.2725933896875
  20
--852.0
- 42
-0.41421356237309503
+-785.9294476391798
+ 10
+681.0717967697245
+ 20
+-784.0
+ 10
+682.1816673822105
+ 20
+-782.5535884572373
   0
-TEXT
+LWPOLYLINE
   5
-255
+24D
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+685.5210047683935
+ 20
+-780.4417759662217
+ 10
+685.9294476391798
+ 20
+-780.2725933896875
+ 10
+688.0
+ 20
+-780.0
+ 10
+691.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+24E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+695.469485546875
+ 20
+-780.0
+ 10
+701.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+24F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+705.469485546875
+ 20
+-780.0
+ 10
+711.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+250
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+715.469485546875
+ 20
+-780.0
+ 10
+721.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+251
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+725.469485546875
+ 20
+-780.0
+ 10
+731.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+252
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+735.469485546875
+ 20
+-780.0
+ 10
+741.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+253
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+745.469485546875
+ 20
+-780.0
+ 10
+751.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+254
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+755.469485546875
+ 20
+-780.0
+ 10
+761.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+255
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+765.469485546875
+ 20
+-780.0
+ 10
+771.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+256
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+775.469485546875
+ 20
+-780.0
+ 10
+781.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+257
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+785.469485546875
+ 20
+-780.0
+ 10
+791.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+258
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+795.469485546875
+ 20
+-780.0
+ 10
+801.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+259
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+805.469485546875
+ 20
+-780.0
+ 10
+811.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+815.469485546875
+ 20
+-780.0
+ 10
+821.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25B
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+825.469485546875
+ 20
+-780.0
+ 10
+831.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+835.469485546875
+ 20
+-780.0
+ 10
+841.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25D
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+845.469485546875
+ 20
+-780.0
+ 10
+851.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+855.469485546875
+ 20
+-780.0
+ 10
+861.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+25F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+865.469485546875
+ 20
+-780.0
+ 10
+871.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+260
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+875.469485546875
+ 20
+-780.0
+ 10
+881.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+261
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+885.469485546875
+ 20
+-780.0
+ 10
+891.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+262
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+895.469485546875
+ 20
+-780.0
+ 10
+901.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+263
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+905.469485546875
+ 20
+-780.0
+ 10
+911.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+264
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+915.3464914067418
+ 20
+-780.8011046472697
+ 10
+916.0
+ 20
+-781.0717967697245
+ 10
+917.6568542494924
+ 20
+-782.3431457505076
+ 10
+918.9282032302755
+ 20
+-784.0
+ 10
+919.3552049419371
+ 20
+-785.03087332345
+  0
+LWPOLYLINE
+  5
+265
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-788.9389710937501
+ 10
+920.0
+ 20
+-794.9389710937501
+  0
+LWPOLYLINE
+  5
+266
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-798.9389710937501
+ 10
+920.0
+ 20
+-804.9389710937501
+  0
+LWPOLYLINE
+  5
+267
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-808.9389710937501
+ 10
+920.0
+ 20
+-814.9389710937501
+  0
+LWPOLYLINE
+  5
+268
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-818.9389710937501
+ 10
+920.0
+ 20
+-824.9389710937501
+  0
+LWPOLYLINE
+  5
+269
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-828.9389710937501
+ 10
+920.0
+ 20
+-834.9389710937501
+  0
+LWPOLYLINE
+  5
+26A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-838.9389710937501
+ 10
+920.0
+ 20
+-844.9389710937501
+  0
+LWPOLYLINE
+  5
+26B
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+920.0
+ 20
+-848.9389710937501
+ 10
+920.0
+ 20
+-852.0
+ 10
+919.7274066103125
+ 20
+-854.0705523608202
+ 10
+919.4019144445715
+ 20
+-854.8563599617984
+  0
+LWPOLYLINE
+  5
+26C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+917.1223611025586
+ 20
+-858.0669852660245
+ 10
+916.0
+ 20
+-858.9282032302755
+ 10
+914.0705523608202
+ 20
+-859.7274066103125
+ 10
+912.0
+ 20
+-860.0
+ 10
+911.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+26D
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+907.5915433593749
+ 20
+-860.0
+ 10
+901.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+26E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+897.5915433593749
+ 20
+-860.0
+ 10
+891.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+26F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+887.5915433593749
+ 20
+-860.0
+ 10
+881.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+270
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+877.5915433593749
+ 20
+-860.0
+ 10
+871.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+271
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+867.5915433593749
+ 20
+-860.0
+ 10
+861.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+272
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+857.5915433593749
+ 20
+-860.0
+ 10
+851.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+273
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+847.5915433593749
+ 20
+-860.0
+ 10
+841.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+274
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+837.5915433593749
+ 20
+-860.0
+ 10
+831.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+275
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+827.5915433593749
+ 20
+-860.0
+ 10
+821.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+276
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+817.5915433593749
+ 20
+-860.0
+ 10
+811.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+277
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+807.5915433593749
+ 20
+-860.0
+ 10
+801.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+278
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+797.5915433593749
+ 20
+-860.0
+ 10
+791.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+279
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+787.5915433593749
+ 20
+-860.0
+ 10
+781.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+777.5915433593749
+ 20
+-860.0
+ 10
+771.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27B
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+767.5915433593749
+ 20
+-860.0
+ 10
+761.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+757.5915433593749
+ 20
+-860.0
+ 10
+751.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27D
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+747.5915433593749
+ 20
+-860.0
+ 10
+741.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+737.5915433593749
+ 20
+-860.0
+ 10
+731.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+27F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+727.5915433593749
+ 20
+-860.0
+ 10
+721.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+280
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+717.5915433593749
+ 20
+-860.0
+ 10
+711.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+281
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+707.5915433593749
+ 20
+-860.0
+ 10
+701.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+282
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+697.5915433593749
+ 20
+-860.0
+ 10
+691.5915433593749
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+283
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+687.5950377625581
+ 20
+-859.9466857100122
+ 10
+685.9294476391798
+ 20
+-859.7274066103125
+ 10
+684.0
+ 20
+-858.9282032302755
+ 10
+682.3431457505076
+ 20
+-857.6568542494924
+ 10
+682.2559714705695
+ 20
+-857.543246516018
+  0
+LWPOLYLINE
+  5
+284
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+680.285466377015
+ 20
+-854.1016305014145
+ 10
+680.2725933896875
+ 20
+-854.0705523608202
+ 10
+680.0
+ 20
+-852.0
+ 10
+680.0
+ 20
+-848.1220578124999
+  0
+LWPOLYLINE
+  5
+285
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-844.1220578124999
+ 10
+680.0
+ 20
+-838.1220578124999
+  0
+LWPOLYLINE
+  5
+286
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-834.1220578124999
+ 10
+680.0
+ 20
+-828.1220578124999
+  0
+LWPOLYLINE
+  5
+287
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-824.1220578124999
+ 10
+680.0
+ 20
+-818.1220578124999
+  0
+LWPOLYLINE
+  5
+288
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-814.1220578124999
+ 10
+680.0
+ 20
+-808.1220578124999
+  0
+LWPOLYLINE
+  5
+289
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-804.1220578124999
+ 10
+680.0
+ 20
+-798.1220578124999
+  0
+LWPOLYLINE
+  5
+28A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+680.0
+ 20
+-794.1220578124999
+ 10
+680.0
+ 20
+-788.1220578124999
+  0
+TEXT
+  5
+28B
+330
+1456
+100
+AcDbEntity
+  8
+C-6B6B6B
 100
 AcDbText
  10
-708.5389121338912
+721.5260251046025
  20
--799.5405962343096
+-806.7280962343096
  30
 0.0
  40
 8.64
   1
-Colonnes EF, ECS, chauffage, gaz
+Colonnes EF, ECS, chauffage
   7
 CARTE_GRAS
  72
@@ -16433,7 +17755,7 @@ CARTE_GRAS
  11
 800.0
  21
--802.6375
+-809.825
  31
 0.0
 100
@@ -16443,25 +17765,25 @@ AcDbText
   0
 TEXT
   5
-256
+28C
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-703.128619246862
+688.1564853556484
  20
--814.1821338912133
+-821.3696338912133
  30
 0.0
  40
 8.28
   1
-moteurs des Calculettes Eau froide et
+en gaine palière, avec d'autres règles : hors
   7
 CARTE_NORMAL
  72
@@ -16469,7 +17791,7 @@ CARTE_NORMAL
  11
 800.0
  21
--817.15
+-824.3375
  31
 0.0
 100
@@ -16479,25 +17801,25 @@ AcDbText
   0
 TEXT
   5
-257
+28D
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-690.8933891213389
+736.569079497908
  20
--828.5571338912133
+-835.7446338912133
  30
 0.0
  40
 8.28
   1
-Chauffage, méthode de la Calculette ECS ;
+de la gaine de logement
   7
 CARTE_NORMAL
  72
@@ -16505,43 +17827,7 @@ CARTE_NORMAL
  11
 800.0
  21
--831.525
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-TEXT
-  5
-258
-330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-703.0275732217574
- 20
--842.9321338912133
- 30
-0.0
- 40
-8.28
-  1
-colonnes portées par la gaine cochée
-  7
-CARTE_NORMAL
- 72
-1
- 11
-800.0
- 21
--845.9
+-838.7125
  31
 0.0
 100
@@ -16551,15 +17837,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-259
+28E
 102
 {ACAD_REACTORS
 330
-25A
+28F
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16613,9 +17899,9 @@ AcDbPolyline
   0
 HATCH
   5
-25A
+28F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16701,7 +17987,7 @@ SOLID
  97
 1
 330
-259
+28E
  75
 2
  76
@@ -16717,9 +18003,9 @@ SOLID
   0
 LWPOLYLINE
   5
-25B
+290
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16775,9 +18061,9 @@ AcDbPolyline
   0
 TEXT
   5
-25C
+291
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16787,7 +18073,7 @@ AcDbText
  10
 1024.9633472803348
  20
--651.4155962343096
+-658.6030962343096
  30
 0.0
  40
@@ -16801,7 +18087,7 @@ CARTE_GRAS
  11
 1100.0
  21
--654.5125
+-661.7
  31
 0.0
 100
@@ -16811,9 +18097,9 @@ AcDbText
   0
 TEXT
   5
-25D
+292
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16821,15 +18107,15 @@ C-2B1D24
 100
 AcDbText
  10
-1003.3335983263598
+986.5859414225941
  20
--666.0571338912133
+-673.2446338912133
  30
 0.0
  40
 8.28
   1
-dimensions intérieures finies, isolants
+conduits rangés en biseau, chaque axe libre
   7
 CARTE_NORMAL
  72
@@ -16837,7 +18123,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--669.025
+-676.2125
  31
 0.0
 100
@@ -16847,9 +18133,9 @@ AcDbText
   0
 TEXT
   5
-25E
+293
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16857,15 +18143,15 @@ C-2B1D24
 100
 AcDbText
  10
-996.0265271966528
+1003.6194142259415
  20
--680.4321338912133
+-687.6196338912133
  30
 0.0
  40
 8.28
   1
-compris, à partir de tout ce que la gaine
+pour les piquages de part et d'autre ;
   7
 CARTE_NORMAL
  72
@@ -16873,7 +18159,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--683.4
+-690.5875
  31
 0.0
 100
@@ -16883,9 +18169,9 @@ AcDbText
   0
 TEXT
   5
-25F
+294
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16893,15 +18179,15 @@ C-2B1D24
 100
 AcDbText
  10
-1005.383389121339
+991.5805020920502
  20
--694.8071338912133
+-701.9946338912133
  30
 0.0
  40
 8.28
   1
-contient ; variantes de forme pour la
+dimensions intérieures finies, isolant VMC
   7
 CARTE_NORMAL
  72
@@ -16909,7 +18195,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--697.775
+-704.9625
  31
 0.0
 100
@@ -16919,9 +18205,9 @@ AcDbText
   0
 TEXT
   5
-260
+295
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -16929,15 +18215,15 @@ C-2B1D24
 100
 AcDbText
  10
-1001.0903765690376
+990.0734728033473
  20
--709.1821338912133
+-716.3696338912133
  30
 0.0
  40
 8.28
   1
-profondeur ou la largeur que propose
+compris ; profondeur ou largeur maximale
   7
 CARTE_NORMAL
  72
@@ -16945,7 +18231,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--712.15
+-719.3375
  31
 0.0
 100
@@ -16955,45 +18241,9 @@ AcDbText
   0
 TEXT
   5
-261
+296
 330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-1071.7128870292886
- 20
--723.5571338912133
- 30
-0.0
- 40
-8.28
-  1
-l'architecte
-  7
-CARTE_NORMAL
- 72
-1
- 11
-1100.0
- 21
--726.525
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-TEXT
-  5
-262
-330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -17001,15 +18251,15 @@ C-5A4A52
 100
 AcDbText
  10
-991.2684518828452
+989.4955648535565
  20
--737.5736715481172
+-730.3861715481172
  30
 0.0
  40
 7.92
   1
-écarts, jeux, isolants et bande des piquages à
+jeu en biseau (50 mm), écart, jeux et isolant à
   7
 CARTE_ITALIQUE
  72
@@ -17017,7 +18267,7 @@ CARTE_ITALIQUE
  11
 1100.0
  21
--740.4125
+-733.225
  31
 0.0
 100
@@ -17027,9 +18277,9 @@ AcDbText
   0
 TEXT
   5
-263
+297
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -17037,15 +18287,15 @@ C-5A4A52
 100
 AcDbText
  10
-1009.5965690376569
+1076.5769037656903
  20
--751.3236715481172
+-744.1361715481172
  30
 0.0
  40
 7.92
   1
-confirmer ; variantes de forme à faire
+confirmer
   7
 CARTE_ITALIQUE
  72
@@ -17053,7 +18303,7 @@ CARTE_ITALIQUE
  11
 1100.0
  21
--754.1625
+-746.975
  31
 0.0
 100
@@ -17063,19 +18313,19 @@ AcDbText
   0
 LWPOLYLINE
   5
-264
+298
 102
 {ACAD_REACTORS
 330
-265
+299
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbPolyline
  90
@@ -17125,13 +18375,13 @@ AcDbPolyline
   0
 HATCH
   5
-265
+299
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbHatch
  10
@@ -17213,7 +18463,7 @@ SOLID
  97
 1
 330
-264
+298
  75
 2
  76
@@ -17229,83 +18479,1731 @@ SOLID
   0
 LWPOLYLINE
   5
-266
+29A
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-5B8266
+C-9E9E9E
 100
 AcDbPolyline
  90
-8
+4
  70
-1
+0
  43
-1.5
- 10
-1288.0
- 20
--740.0
- 10
-1512.0
- 20
--740.0
- 42
-0.41421356237309503
- 10
-1520.0
- 20
--732.0
- 10
-1520.0
- 20
--668.0
- 42
-0.41421356237309503
- 10
-1512.0
- 20
--660.0
- 10
-1288.0
- 20
--660.0
- 42
-0.41421356237309503
+1.0
  10
 1280.0
  20
 -668.0
  10
-1280.0
+1280.2725933896875
  20
--732.0
- 42
-0.41421356237309503
+-665.9294476391798
+ 10
+1281.0717967697244
+ 20
+-664.0
+ 10
+1282.1816673822104
+ 20
+-662.5535884572373
   0
-TEXT
+LWPOLYLINE
   5
-267
+29B
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1285.5210047683936
+ 20
+-660.4417759662218
+ 10
+1285.92944763918
+ 20
+-660.2725933896875
+ 10
+1288.0
+ 20
+-660.0
+ 10
+1291.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+29C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1295.469485546875
+ 20
+-660.0
+ 10
+1301.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+29D
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1305.469485546875
+ 20
+-660.0
+ 10
+1311.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+29E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1315.469485546875
+ 20
+-660.0
+ 10
+1321.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+29F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1325.4694855468751
+ 20
+-660.0
+ 10
+1331.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1335.4694855468751
+ 20
+-660.0
+ 10
+1341.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1345.4694855468751
+ 20
+-660.0
+ 10
+1351.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1355.4694855468751
+ 20
+-660.0
+ 10
+1361.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1365.4694855468751
+ 20
+-660.0
+ 10
+1371.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1375.4694855468751
+ 20
+-660.0
+ 10
+1381.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1385.4694855468751
+ 20
+-660.0
+ 10
+1391.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1395.4694855468751
+ 20
+-660.0
+ 10
+1401.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1405.4694855468751
+ 20
+-660.0
+ 10
+1411.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1415.4694855468751
+ 20
+-660.0
+ 10
+1421.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2A9
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1425.4694855468751
+ 20
+-660.0
+ 10
+1431.4694855468751
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AA
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1435.469485546875
+ 20
+-660.0
+ 10
+1441.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AB
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1445.469485546875
+ 20
+-660.0
+ 10
+1451.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AC
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1455.469485546875
+ 20
+-660.0
+ 10
+1461.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AD
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1465.469485546875
+ 20
+-660.0
+ 10
+1471.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AE
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1475.469485546875
+ 20
+-660.0
+ 10
+1481.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2AF
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1485.469485546875
+ 20
+-660.0
+ 10
+1491.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2B0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1495.469485546875
+ 20
+-660.0
+ 10
+1501.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2B1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1505.469485546875
+ 20
+-660.0
+ 10
+1511.469485546875
+ 20
+-660.0
+  0
+LWPOLYLINE
+  5
+2B2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1515.346491406742
+ 20
+-660.8011046472697
+ 10
+1516.0
+ 20
+-661.0717967697245
+ 10
+1517.6568542494924
+ 20
+-662.3431457505076
+ 10
+1518.9282032302756
+ 20
+-664.0
+ 10
+1519.3552049419372
+ 20
+-665.0308733234499
+  0
+LWPOLYLINE
+  5
+2B3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-668.9389710937501
+ 10
+1520.0
+ 20
+-674.9389710937501
+  0
+LWPOLYLINE
+  5
+2B4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-678.9389710937501
+ 10
+1520.0
+ 20
+-684.9389710937501
+  0
+LWPOLYLINE
+  5
+2B5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-688.9389710937501
+ 10
+1520.0
+ 20
+-694.9389710937501
+  0
+LWPOLYLINE
+  5
+2B6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-698.9389710937501
+ 10
+1520.0
+ 20
+-704.9389710937501
+  0
+LWPOLYLINE
+  5
+2B7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-708.9389710937501
+ 10
+1520.0
+ 20
+-714.9389710937501
+  0
+LWPOLYLINE
+  5
+2B8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-718.9389710937501
+ 10
+1520.0
+ 20
+-724.9389710937501
+  0
+LWPOLYLINE
+  5
+2B9
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-728.9389710937501
+ 10
+1520.0
+ 20
+-732.0
+ 10
+1519.7274066103125
+ 20
+-734.0705523608202
+ 10
+1519.4019144445715
+ 20
+-734.8563599617984
+  0
+LWPOLYLINE
+  5
+2BA
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1517.1223611025587
+ 20
+-738.0669852660245
+ 10
+1516.0
+ 20
+-738.9282032302755
+ 10
+1514.07055236082
+ 20
+-739.7274066103125
+ 10
+1512.0
+ 20
+-740.0
+ 10
+1511.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2BB
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1507.591543359375
+ 20
+-740.0
+ 10
+1501.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2BC
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1497.591543359375
+ 20
+-740.0
+ 10
+1491.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2BD
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1487.591543359375
+ 20
+-740.0
+ 10
+1481.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2BE
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1477.591543359375
+ 20
+-740.0
+ 10
+1471.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2BF
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1467.591543359375
+ 20
+-740.0
+ 10
+1461.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1457.591543359375
+ 20
+-740.0
+ 10
+1451.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1447.591543359375
+ 20
+-740.0
+ 10
+1441.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1437.591543359375
+ 20
+-740.0
+ 10
+1431.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1427.591543359375
+ 20
+-740.0
+ 10
+1421.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1417.591543359375
+ 20
+-740.0
+ 10
+1411.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1407.591543359375
+ 20
+-740.0
+ 10
+1401.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1397.591543359375
+ 20
+-740.0
+ 10
+1391.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1387.591543359375
+ 20
+-740.0
+ 10
+1381.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1377.591543359375
+ 20
+-740.0
+ 10
+1371.591543359375
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2C9
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1367.591543359375
+ 20
+-740.0
+ 10
+1361.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CA
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1357.5915433593748
+ 20
+-740.0
+ 10
+1351.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CB
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1347.5915433593748
+ 20
+-740.0
+ 10
+1341.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CC
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1337.5915433593748
+ 20
+-740.0
+ 10
+1331.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CD
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1327.5915433593748
+ 20
+-740.0
+ 10
+1321.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CE
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1317.5915433593748
+ 20
+-740.0
+ 10
+1311.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2CF
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1307.5915433593748
+ 20
+-740.0
+ 10
+1301.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2D0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1297.5915433593748
+ 20
+-740.0
+ 10
+1291.5915433593748
+ 20
+-740.0
+  0
+LWPOLYLINE
+  5
+2D1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1287.5950377625581
+ 20
+-739.9466857100122
+ 10
+1285.92944763918
+ 20
+-739.7274066103125
+ 10
+1284.0
+ 20
+-738.9282032302755
+ 10
+1282.3431457505076
+ 20
+-737.6568542494924
+ 10
+1282.2559714705696
+ 20
+-737.543246516018
+  0
+LWPOLYLINE
+  5
+2D2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1280.285466377015
+ 20
+-734.1016305014147
+ 10
+1280.2725933896875
+ 20
+-734.0705523608202
+ 10
+1280.0
+ 20
+-732.0
+ 10
+1280.0
+ 20
+-728.1220578124999
+  0
+LWPOLYLINE
+  5
+2D3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-724.1220578124999
+ 10
+1280.0
+ 20
+-718.1220578124999
+  0
+LWPOLYLINE
+  5
+2D4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-714.1220578124999
+ 10
+1280.0
+ 20
+-708.1220578124999
+  0
+LWPOLYLINE
+  5
+2D5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-704.1220578124999
+ 10
+1280.0
+ 20
+-698.1220578124999
+  0
+LWPOLYLINE
+  5
+2D6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-694.1220578124999
+ 10
+1280.0
+ 20
+-688.1220578124999
+  0
+LWPOLYLINE
+  5
+2D7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-684.1220578124999
+ 10
+1280.0
+ 20
+-678.1220578124999
+  0
+LWPOLYLINE
+  5
+2D8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-674.1220578124999
+ 10
+1280.0
+ 20
+-668.1220578124999
+  0
+TEXT
+  5
+2D9
+330
+1456
+100
+AcDbEntity
+  8
+C-6B6B6B
 100
 AcDbText
  10
-1313.2354811715481
+1353.5012552301255
  20
--679.5405962343096
+-686.7280962343096
  30
 0.0
  40
 8.64
   1
-Compartiments réglementaires
+Gaz et électricité
   7
 CARTE_GRAS
  72
@@ -17313,7 +20211,7 @@ CARTE_GRAS
  11
 1400.0
  21
--682.6375
+-689.825
  31
 0.0
 100
@@ -17323,25 +20221,25 @@ AcDbText
   0
 TEXT
   5
-268
+2DA
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-1291.0637238493723
+1298.6623849372386
  20
--694.1821338912133
+-701.3696338912133
  30
 0.0
  40
 8.28
   1
-gaz en gaine réservée et ventilée (NF DTU
+en gaine palière (NF DTU 61.1 P5, NF C
   7
 CARTE_NORMAL
  72
@@ -17349,7 +20247,7 @@ CARTE_NORMAL
  11
 1400.0
  21
--697.15
+-704.3375
  31
 0.0
 100
@@ -17359,25 +20257,25 @@ AcDbText
   0
 TEXT
   5
-269
+2DB
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-1294.447322175732
+1298.968410041841
  20
--708.5571338912133
+-715.7446338912133
  30
 0.0
  40
 8.28
   1
-61.1 P3 et P5), électricité derrière cloison
+14-100) : hors de la gaine de logement
   7
 CARTE_NORMAL
  72
@@ -17385,43 +20283,7 @@ CARTE_NORMAL
  11
 1400.0
  21
--711.525
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-TEXT
-  5
-26A
-330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-1351.3622175732216
- 20
--722.9321338912133
- 30
-0.0
- 40
-8.28
-  1
-EI60 (NF C 14-100)
-  7
-CARTE_NORMAL
- 72
-1
- 11
-1400.0
- 21
--725.9
+-718.7125
  31
 0.0
 100
@@ -17431,19 +20293,19 @@ AcDbText
   0
 LWPOLYLINE
   5
-26B
+2DC
 102
 {ACAD_REACTORS
 330
-26C
+2DD
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbPolyline
  90
@@ -17493,13 +20355,13 @@ AcDbPolyline
   0
 HATCH
   5
-26C
+2DD
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-E3ECE5
+C-EFEFEF
 100
 AcDbHatch
  10
@@ -17581,7 +20443,7 @@ SOLID
  97
 1
 330
-26B
+2DC
  75
 2
  76
@@ -17597,77 +20459,1725 @@ SOLID
   0
 LWPOLYLINE
   5
-26D
+2DE
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-5B8266
+C-9E9E9E
 100
 AcDbPolyline
  90
-8
+4
  70
-1
+0
  43
-1.5
- 10
-1288.0
- 20
--860.0
- 10
-1512.0
- 20
--860.0
- 42
-0.41421356237309503
- 10
-1520.0
- 20
--852.0
- 10
-1520.0
- 20
--788.0
- 42
-0.41421356237309503
- 10
-1512.0
- 20
--780.0
- 10
-1288.0
- 20
--780.0
- 42
-0.41421356237309503
+1.0
  10
 1280.0
  20
 -788.0
  10
-1280.0
+1280.2725933896875
  20
--852.0
- 42
-0.41421356237309503
+-785.9294476391798
+ 10
+1281.0717967697244
+ 20
+-784.0
+ 10
+1282.1816673822104
+ 20
+-782.5535884572373
   0
-TEXT
+LWPOLYLINE
   5
-26E
+2DF
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1285.5210047683936
+ 20
+-780.4417759662218
+ 10
+1285.92944763918
+ 20
+-780.2725933896875
+ 10
+1288.0
+ 20
+-780.0
+ 10
+1291.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1295.469485546875
+ 20
+-780.0
+ 10
+1301.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1305.469485546875
+ 20
+-780.0
+ 10
+1311.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1315.469485546875
+ 20
+-780.0
+ 10
+1321.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1325.4694855468751
+ 20
+-780.0
+ 10
+1331.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1335.4694855468751
+ 20
+-780.0
+ 10
+1341.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1345.4694855468751
+ 20
+-780.0
+ 10
+1351.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1355.4694855468751
+ 20
+-780.0
+ 10
+1361.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1365.4694855468751
+ 20
+-780.0
+ 10
+1371.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1375.4694855468751
+ 20
+-780.0
+ 10
+1381.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2E9
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1385.4694855468751
+ 20
+-780.0
+ 10
+1391.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2EA
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1395.4694855468751
+ 20
+-780.0
+ 10
+1401.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2EB
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1405.4694855468751
+ 20
+-780.0
+ 10
+1411.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2EC
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1415.4694855468751
+ 20
+-780.0
+ 10
+1421.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2ED
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1425.4694855468751
+ 20
+-780.0
+ 10
+1431.4694855468751
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2EE
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1435.469485546875
+ 20
+-780.0
+ 10
+1441.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2EF
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1445.469485546875
+ 20
+-780.0
+ 10
+1451.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F0
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1455.469485546875
+ 20
+-780.0
+ 10
+1461.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F1
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1465.469485546875
+ 20
+-780.0
+ 10
+1471.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F2
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1475.469485546875
+ 20
+-780.0
+ 10
+1481.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F3
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1485.469485546875
+ 20
+-780.0
+ 10
+1491.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F4
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1495.469485546875
+ 20
+-780.0
+ 10
+1501.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F5
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1505.469485546875
+ 20
+-780.0
+ 10
+1511.469485546875
+ 20
+-780.0
+  0
+LWPOLYLINE
+  5
+2F6
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1515.346491406742
+ 20
+-780.8011046472697
+ 10
+1516.0
+ 20
+-781.0717967697245
+ 10
+1517.6568542494924
+ 20
+-782.3431457505076
+ 10
+1518.9282032302756
+ 20
+-784.0
+ 10
+1519.3552049419372
+ 20
+-785.0308733234499
+  0
+LWPOLYLINE
+  5
+2F7
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-788.9389710937501
+ 10
+1520.0
+ 20
+-794.9389710937501
+  0
+LWPOLYLINE
+  5
+2F8
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-798.9389710937501
+ 10
+1520.0
+ 20
+-804.9389710937501
+  0
+LWPOLYLINE
+  5
+2F9
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-808.9389710937501
+ 10
+1520.0
+ 20
+-814.9389710937501
+  0
+LWPOLYLINE
+  5
+2FA
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-818.9389710937501
+ 10
+1520.0
+ 20
+-824.9389710937501
+  0
+LWPOLYLINE
+  5
+2FB
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-828.9389710937501
+ 10
+1520.0
+ 20
+-834.9389710937501
+  0
+LWPOLYLINE
+  5
+2FC
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-838.9389710937501
+ 10
+1520.0
+ 20
+-844.9389710937501
+  0
+LWPOLYLINE
+  5
+2FD
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1520.0
+ 20
+-848.9389710937501
+ 10
+1520.0
+ 20
+-852.0
+ 10
+1519.7274066103125
+ 20
+-854.0705523608202
+ 10
+1519.4019144445715
+ 20
+-854.8563599617984
+  0
+LWPOLYLINE
+  5
+2FE
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1517.1223611025587
+ 20
+-858.0669852660245
+ 10
+1516.0
+ 20
+-858.9282032302755
+ 10
+1514.07055236082
+ 20
+-859.7274066103125
+ 10
+1512.0
+ 20
+-860.0
+ 10
+1511.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+2FF
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1507.591543359375
+ 20
+-860.0
+ 10
+1501.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+300
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1497.591543359375
+ 20
+-860.0
+ 10
+1491.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+301
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1487.591543359375
+ 20
+-860.0
+ 10
+1481.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+302
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1477.591543359375
+ 20
+-860.0
+ 10
+1471.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+303
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1467.591543359375
+ 20
+-860.0
+ 10
+1461.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+304
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1457.591543359375
+ 20
+-860.0
+ 10
+1451.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+305
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1447.591543359375
+ 20
+-860.0
+ 10
+1441.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+306
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1437.591543359375
+ 20
+-860.0
+ 10
+1431.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+307
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1427.591543359375
+ 20
+-860.0
+ 10
+1421.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+308
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1417.591543359375
+ 20
+-860.0
+ 10
+1411.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+309
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1407.591543359375
+ 20
+-860.0
+ 10
+1401.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1397.591543359375
+ 20
+-860.0
+ 10
+1391.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30B
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1387.591543359375
+ 20
+-860.0
+ 10
+1381.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1377.591543359375
+ 20
+-860.0
+ 10
+1371.591543359375
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30D
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1367.591543359375
+ 20
+-860.0
+ 10
+1361.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30E
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1357.5915433593748
+ 20
+-860.0
+ 10
+1351.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+30F
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1347.5915433593748
+ 20
+-860.0
+ 10
+1341.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+310
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1337.5915433593748
+ 20
+-860.0
+ 10
+1331.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+311
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1327.5915433593748
+ 20
+-860.0
+ 10
+1321.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+312
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1317.5915433593748
+ 20
+-860.0
+ 10
+1311.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+313
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1307.5915433593748
+ 20
+-860.0
+ 10
+1301.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+314
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1297.5915433593748
+ 20
+-860.0
+ 10
+1291.5915433593748
+ 20
+-860.0
+  0
+LWPOLYLINE
+  5
+315
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+5
+ 70
+0
+ 43
+1.0
+ 10
+1287.5950377625581
+ 20
+-859.9466857100122
+ 10
+1285.92944763918
+ 20
+-859.7274066103125
+ 10
+1284.0
+ 20
+-858.9282032302755
+ 10
+1282.3431457505076
+ 20
+-857.6568542494924
+ 10
+1282.2559714705696
+ 20
+-857.543246516018
+  0
+LWPOLYLINE
+  5
+316
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 43
+1.0
+ 10
+1280.285466377015
+ 20
+-854.1016305014147
+ 10
+1280.2725933896875
+ 20
+-854.0705523608202
+ 10
+1280.0
+ 20
+-852.0
+ 10
+1280.0
+ 20
+-848.1220578124999
+  0
+LWPOLYLINE
+  5
+317
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-844.1220578124999
+ 10
+1280.0
+ 20
+-838.1220578124999
+  0
+LWPOLYLINE
+  5
+318
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-834.1220578124999
+ 10
+1280.0
+ 20
+-828.1220578124999
+  0
+LWPOLYLINE
+  5
+319
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-824.1220578124999
+ 10
+1280.0
+ 20
+-818.1220578124999
+  0
+LWPOLYLINE
+  5
+31A
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-814.1220578124999
+ 10
+1280.0
+ 20
+-808.1220578124999
+  0
+LWPOLYLINE
+  5
+31B
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-804.1220578124999
+ 10
+1280.0
+ 20
+-798.1220578124999
+  0
+LWPOLYLINE
+  5
+31C
+330
+1456
+100
+AcDbEntity
+  8
+C-9E9E9E
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+1.0
+ 10
+1280.0
+ 20
+-794.1220578124999
+ 10
+1280.0
+ 20
+-788.1220578124999
+  0
+TEXT
+  5
+31D
+330
+1456
+100
+AcDbEntity
+  8
+C-6B6B6B
 100
 AcDbText
  10
 1354.1128033472803
  20
--792.3530962343096
+-799.5405962343096
  30
 0.0
  40
@@ -17681,7 +22191,7 @@ CARTE_GRAS
  11
 1400.0
  21
--795.45
+-802.6375
  31
 0.0
 100
@@ -17691,25 +22201,25 @@ AcDbText
   0
 TEXT
   5
-26F
+31E
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-1285.5408368200838
+1290.8298744769875
  20
--806.9946338912133
+-814.1821338912133
  30
 0.0
  40
 8.28
   1
-colonnes d'eau et de chauffage côté trappe,
+dépendent du niveau et de ce qu'il porte :
   7
 CARTE_NORMAL
  72
@@ -17717,7 +22227,7 @@ CARTE_NORMAL
  11
 1400.0
  21
--809.9625
+-817.15
  31
 0.0
 100
@@ -17727,25 +22237,25 @@ AcDbText
   0
 TEXT
   5
-270
+31F
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-1291.7797071129708
+1284.8450627615061
  20
--821.3696338912133
+-828.5571338912133
  30
 0.0
  40
 8.28
   1
-bande des piquages ; trappe d'eau 0,40 ×
+sortis de l'outil ; calculette de trappes à part,
   7
 CARTE_NORMAL
  72
@@ -17753,7 +22263,7 @@ CARTE_NORMAL
  11
 1400.0
  21
--824.3375
+-831.525
  31
 0.0
 100
@@ -17763,25 +22273,25 @@ AcDbText
   0
 TEXT
   5
-271
+320
 330
-13A8
+1456
 100
 AcDbEntity
   8
-C-2B1D24
+C-6B6B6B
 100
 AcDbText
  10
-1291.3379916317992
+1364.215271966527
  20
--835.7446338912133
+-842.9321338912133
  30
 0.0
  40
 8.28
   1
-0,60 m au moins ; panneaux VMC ; chutes
+une autre fois
   7
 CARTE_NORMAL
  72
@@ -17789,43 +22299,7 @@ CARTE_NORMAL
  11
 1400.0
  21
--838.7125
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-TEXT
-  5
-272
-330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-1372.9369874476988
- 20
--850.1196338912133
- 30
-0.0
- 40
-8.28
-  1
-sans accès
-  7
-CARTE_NORMAL
- 72
-1
- 11
-1400.0
- 21
--853.0875
+-845.9
  31
 0.0
 100
@@ -17835,15 +22309,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-273
+321
 102
 {ACAD_REACTORS
 330
-274
+322
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -17897,9 +22371,9 @@ AcDbPolyline
   0
 HATCH
   5
-274
+322
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -17985,7 +22459,7 @@ SOLID
  97
 1
 330
-273
+321
  75
 2
  76
@@ -18001,9 +22475,9 @@ SOLID
   0
 LWPOLYLINE
   5
-275
+323
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18059,9 +22533,9 @@ AcDbPolyline
   0
 TEXT
   5
-276
+324
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18095,9 +22569,9 @@ AcDbText
   0
 TEXT
   5
-277
+325
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18105,7 +22579,7 @@ C-2B1D24
 100
 AcDbText
  10
-1302.2192050209205
+1297.6346025104601
  20
 -574.1821338912133
  30
@@ -18113,7 +22587,7 @@ AcDbText
  40
 8.28
   1
-trappe au pied (NF DTU 68.3 P1-1-2 §
+gaine prévue trop petite, diamètre hors
   7
 CARTE_NORMAL
  72
@@ -18131,9 +22605,9 @@ AcDbText
   0
 TEXT
   5
-278
+326
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18141,7 +22615,7 @@ C-2B1D24
 100
 AcDbText
  10
-1302.5598744769875
+1291.5025523012553
  20
 -588.5571338912133
  30
@@ -18149,7 +22623,7 @@ AcDbText
  40
 8.28
   1
-7.4.5.1), parois, trappes, recoupement
+tableau, parois et recoupement (arrêté du
   7
 CARTE_NORMAL
  72
@@ -18167,9 +22641,9 @@ AcDbText
   0
 TEXT
   5
-279
+327
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18177,7 +22651,7 @@ C-2B1D24
 100
 AcDbText
  10
-1340.951589958159
+1368.1098744769874
  20
 -602.9321338912133
  30
@@ -18185,7 +22659,7 @@ AcDbText
  40
 8.28
   1
-(arrêté du 31/01/1986)
+31/01/1986)
   7
 CARTE_NORMAL
  72
@@ -18203,15 +22677,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-27A
+328
 102
 {ACAD_REACTORS
 330
-27B
+329
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18265,9 +22739,9 @@ AcDbPolyline
   0
 HATCH
   5
-27B
+329
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18353,7 +22827,7 @@ SOLID
  97
 1
 330
-27A
+328
  75
 2
  76
@@ -18369,9 +22843,9 @@ SOLID
   0
 LWPOLYLINE
   5
-27C
+32A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18403,9 +22877,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-27D
+32B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18437,9 +22911,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-27E
+32C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18463,9 +22937,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-27F
+32D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18489,9 +22963,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-280
+32E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18515,9 +22989,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-281
+32F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18541,9 +23015,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-282
 330
-13A8
+330
+1456
 100
 AcDbEntity
   8
@@ -18567,9 +23041,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-283
+331
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18593,9 +23067,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-284
+332
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18619,9 +23093,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-285
+333
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18645,9 +23119,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-286
+334
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18671,9 +23145,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-287
+335
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18697,9 +23171,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-288
+336
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18723,9 +23197,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-289
+337
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18749,9 +23223,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28A
+338
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18775,9 +23249,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28B
+339
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18801,9 +23275,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28C
+33A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18827,9 +23301,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28D
+33B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18853,9 +23327,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28E
+33C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18879,9 +23353,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-28F
+33D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18905,9 +23379,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-290
+33E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18931,9 +23405,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-291
+33F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18957,9 +23431,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-292
+340
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -18983,9 +23457,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-293
+341
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19009,9 +23483,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-294
+342
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19047,9 +23521,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-295
+343
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19073,9 +23547,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-296
+344
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19099,9 +23573,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-297
+345
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19125,9 +23599,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-298
+346
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19151,9 +23625,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-299
+347
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19177,9 +23651,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29A
+348
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19203,9 +23677,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29B
+349
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19237,9 +23711,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29C
+34A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19275,9 +23749,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29D
+34B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19301,9 +23775,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29E
+34C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19327,9 +23801,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-29F
+34D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19353,9 +23827,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A0
+34E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19379,9 +23853,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A1
+34F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19405,9 +23879,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A2
+350
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19431,9 +23905,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A3
+351
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19457,9 +23931,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A4
+352
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19483,9 +23957,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A5
+353
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19509,9 +23983,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A6
+354
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19535,9 +24009,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A7
+355
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19561,9 +24035,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A8
+356
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19587,9 +24061,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A9
+357
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19613,9 +24087,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AA
+358
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19639,9 +24113,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AB
+359
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19665,9 +24139,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AC
+35A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19691,9 +24165,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AD
+35B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19717,9 +24191,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AE
+35C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19743,9 +24217,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2AF
+35D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19769,9 +24243,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B0
+35E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19795,9 +24269,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B1
+35F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19821,9 +24295,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B2
+360
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19847,9 +24321,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B3
+361
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19885,9 +24359,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B4
+362
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19919,9 +24393,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B5
+363
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19945,9 +24419,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B6
+364
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19971,9 +24445,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B7
+365
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -19997,9 +24471,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B8
+366
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20023,9 +24497,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2B9
+367
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20049,9 +24523,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2BA
+368
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20075,9 +24549,9 @@ AcDbPolyline
   0
 TEXT
   5
-2BB
+369
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20111,9 +24585,9 @@ AcDbText
   0
 TEXT
   5
-2BC
+36A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20147,9 +24621,9 @@ AcDbText
   0
 TEXT
   5
-2BD
+36B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20183,15 +24657,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2BE
+36C
 102
 {ACAD_REACTORS
 330
-2BF
+36D
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20245,9 +24719,9 @@ AcDbPolyline
   0
 HATCH
   5
-2BF
+36D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20333,7 +24807,7 @@ SOLID
  97
 1
 330
-2BE
+36C
  75
 2
  76
@@ -20349,9 +24823,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2C0
+36E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20407,9 +24881,9 @@ AcDbPolyline
   0
 TEXT
   5
-2C1
+36F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20419,7 +24893,7 @@ AcDbText
  10
 446.3133054393305
  20
--1026.7280962343098
+-1019.5405962343096
  30
 0.0
  40
@@ -20433,7 +24907,7 @@ CARTE_GRAS
  11
 500.0
  21
--1029.825
+-1022.6375
  31
 0.0
 100
@@ -20443,9 +24917,9 @@ AcDbText
   0
 TEXT
   5
-2C2
+370
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20455,7 +24929,7 @@ AcDbText
  10
 403.5039330543933
  20
--1041.3696338912134
+-1034.1821338912134
  30
 0.0
  40
@@ -20469,7 +24943,7 @@ CARTE_NORMAL
  11
 500.0
  21
--1044.3375
+-1037.15
  31
 0.0
 100
@@ -20479,9 +24953,9 @@ AcDbText
   0
 TEXT
   5
-2C3
+371
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20489,15 +24963,15 @@ C-2B1D24
 100
 AcDbText
  10
-418.473179916318
+386.2943514644351
  20
--1055.7446338912134
+-1048.5571338912134
  30
 0.0
  40
 8.28
   1
-WebMCP, llms.txt, serveur MCP
+WebMCP, llms.txt, serveur MCP ; outil gaine
   7
 CARTE_NORMAL
  72
@@ -20505,7 +24979,43 @@ CARTE_NORMAL
  11
 500.0
  21
--1058.7125
+-1051.525
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+372
+330
+1456
+100
+AcDbEntity
+  8
+C-2B1D24
+100
+AcDbText
+ 10
+488.5673640167364
+ 20
+-1062.9321338912134
+ 30
+0.0
+ 40
+8.28
+  1
+type
+  7
+CARTE_NORMAL
+ 72
+1
+ 11
+500.0
+ 21
+-1065.9
  31
 0.0
 100
@@ -20515,15 +25025,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2C4
+373
 102
 {ACAD_REACTORS
 330
-2C5
+374
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20577,9 +25087,9 @@ AcDbPolyline
   0
 HATCH
   5
-2C5
+374
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20665,7 +25175,7 @@ SOLID
  97
 1
 330
-2C4
+373
  75
 2
  76
@@ -20681,9 +25191,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2C6
+375
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20739,9 +25249,9 @@ AcDbPolyline
   0
 TEXT
   5
-2C7
+376
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20775,9 +25285,9 @@ AcDbText
   0
 TEXT
   5
-2C8
+377
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20785,7 +25295,7 @@ C-2B1D24
 100
 AcDbText
  10
-684.2849790794979
+696.8146861924686
  20
 -1041.3696338912134
  30
@@ -20793,7 +25303,7 @@ AcDbText
  40
 8.28
   1
-conduits, chutes et colonnes par diamètre et
+conduits VMC, chutes, EP et fumées par
   7
 CARTE_NORMAL
  72
@@ -20811,9 +25321,9 @@ AcDbText
   0
 TEXT
   5
-2C9
+378
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20821,7 +25331,7 @@ C-2B1D24
 100
 AcDbText
  10
-740.1201255230126
+708.5273640167364
  20
 -1055.7446338912134
  30
@@ -20829,7 +25339,7 @@ AcDbText
  40
 8.28
   1
-par cage, pour le DPGF
+diamètre et par cage, pour le DPGF
   7
 CARTE_NORMAL
  72
@@ -20847,15 +25357,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2CA
+379
 102
 {ACAD_REACTORS
 330
-2CB
+37A
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20909,9 +25419,9 @@ AcDbPolyline
   0
 HATCH
   5
-2CB
+37A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -20997,7 +25507,7 @@ SOLID
  97
 1
 330
-2CA
+379
  75
 2
  76
@@ -21013,9 +25523,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2CC
+37B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21071,9 +25581,9 @@ AcDbPolyline
   0
 TEXT
   5
-2CD
+37C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21083,7 +25593,7 @@ AcDbText
  10
 1015.1876150627616
  20
--1019.5405962343096
+-1026.7280962343098
  30
 0.0
  40
@@ -21097,7 +25607,7 @@ CARTE_GRAS
  11
 1100.0
  21
--1022.6375
+-1029.825
  31
 0.0
 100
@@ -21107,9 +25617,9 @@ AcDbText
   0
 TEXT
   5
-2CE
+37D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21117,15 +25627,15 @@ C-2B1D24
 100
 AcDbText
  10
-1002.2971548117155
+990.7894560669456
  20
--1034.1821338912134
+-1041.3696338912134
  30
 0.0
  40
 8.28
   1
-par gaine : débits, diamètres, réseaux,
+par gaine : débits, diamètres, dimensions ;
   7
 CARTE_NORMAL
  72
@@ -21133,7 +25643,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--1037.15
+-1044.3375
  31
 0.0
 100
@@ -21143,9 +25653,9 @@ AcDbText
   0
 TEXT
   5
-2CF
+37E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21153,15 +25663,15 @@ C-2B1D24
 100
 AcDbText
  10
-990.5931380753138
+985.517740585774
  20
--1048.5571338912134
+-1055.7446338912134
  30
 0.0
  40
 8.28
   1
-dimensions ; schéma unifilaire, piquages à
+schéma unifilaire, piquages à chaque niveau
   7
 CARTE_NORMAL
  72
@@ -21169,43 +25679,7 @@ CARTE_NORMAL
  11
 1100.0
  21
--1051.525
- 31
-0.0
-100
-AcDbText
- 73
-1
-  0
-TEXT
-  5
-2D0
-330
-13A8
-100
-AcDbEntity
-  8
-C-2B1D24
-100
-AcDbText
- 10
-1039.7967782426779
- 20
--1062.9321338912134
- 30
-0.0
- 40
-8.28
-  1
-chaque niveau, trappes
-  7
-CARTE_NORMAL
- 72
-1
- 11
-1100.0
- 21
--1065.9
+-1058.7125
  31
 0.0
 100
@@ -21215,15 +25689,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D1
+37F
 102
 {ACAD_REACTORS
 330
-2D2
+380
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21277,9 +25751,9 @@ AcDbPolyline
   0
 HATCH
   5
-2D2
+380
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21365,7 +25839,7 @@ SOLID
  97
 1
 330
-2D1
+37F
  75
 2
  76
@@ -21381,9 +25855,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2D3
+381
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21439,9 +25913,9 @@ AcDbPolyline
   0
 TEXT
   5
-2D4
+382
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21475,9 +25949,9 @@ AcDbText
   0
 TEXT
   5
-2D5
+383
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21485,7 +25959,7 @@ C-2B1D24
 100
 AcDbText
  10
-1321.0137656903767
+1289.0225941422593
  20
 -1027.3071338912134
  30
@@ -21493,7 +25967,7 @@ AcDbText
  40
 8.28
   1
-plans cotés à la même échelle,
+plans cotés à la même échelle, conduits en
   7
 CARTE_NORMAL
  72
@@ -21511,9 +25985,9 @@ AcDbText
   0
 TEXT
   5
-2D6
+384
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21521,7 +25995,7 @@ C-2B1D24
 100
 AcDbText
  10
-1292.5851882845188
+1290.590251046025
  20
 -1041.6821338912134
  30
@@ -21529,7 +26003,7 @@ AcDbText
  40
 8.28
   1
-compartiments, face d'accès en magenta,
+biseau, axes des piquages, face d'accès en
   7
 CARTE_NORMAL
  72
@@ -21547,9 +26021,9 @@ AcDbText
   0
 TEXT
   5
-2D7
+385
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21557,7 +26031,7 @@ C-2B1D24
 100
 AcDbText
  10
-1306.5035564853556
+1303.0910878661089
  20
 -1056.0571338912134
  30
@@ -21565,7 +26039,7 @@ AcDbText
  40
 8.28
   1
-trappes ; image PNG et rapport PDF
+magenta ; image PNG et rapport PDF
   7
 CARTE_NORMAL
  72
@@ -21583,9 +26057,9 @@ AcDbText
   0
 TEXT
   5
-2D8
+386
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21619,15 +26093,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D9
+387
 102
 {ACAD_REACTORS
 330
-2DA
+388
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21681,9 +26155,9 @@ AcDbPolyline
   0
 HATCH
   5
-2DA
+388
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21769,7 +26243,7 @@ SOLID
  97
 1
 330
-2D9
+387
  75
 2
  76
@@ -21785,9 +26259,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2DB
+389
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21843,9 +26317,9 @@ AcDbPolyline
   0
 TEXT
   5
-2DC
+38A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21879,9 +26353,9 @@ AcDbText
   0
 TEXT
   5
-2DD
+38B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21915,9 +26389,9 @@ AcDbText
   0
 TEXT
   5
-2DE
+38C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21951,9 +26425,9 @@ AcDbText
   0
 TEXT
   5
-2DF
+38D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -21987,15 +26461,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-2E0
+38E
 102
 {ACAD_REACTORS
 330
-2E1
+38F
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22049,9 +26523,9 @@ AcDbPolyline
   0
 HATCH
   5
-2E1
+38F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22137,7 +26611,7 @@ SOLID
  97
 1
 330
-2E0
+38E
  75
 2
  76
@@ -22153,9 +26627,9 @@ SOLID
   0
 LWPOLYLINE
   5
-2E2
+390
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22187,9 +26661,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E3
+391
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22221,9 +26695,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E4
+392
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22247,9 +26721,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E5
+393
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22273,9 +26747,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E6
+394
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22299,9 +26773,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E7
+395
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22325,9 +26799,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E8
+396
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22351,9 +26825,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E9
+397
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22377,9 +26851,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EA
+398
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22403,9 +26877,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EB
+399
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22429,9 +26903,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EC
+39A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22455,9 +26929,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2ED
+39B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22481,9 +26955,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EE
+39C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22507,9 +26981,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EF
+39D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22533,9 +27007,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F0
+39E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22559,9 +27033,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F1
+39F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22585,9 +27059,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F2
+3A0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22611,9 +27085,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F3
+3A1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22637,9 +27111,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F4
+3A2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22663,9 +27137,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F5
+3A3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22689,9 +27163,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F6
+3A4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22715,9 +27189,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F7
+3A5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22741,9 +27215,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F8
+3A6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22767,9 +27241,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F9
+3A7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22793,9 +27267,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FA
+3A8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22831,9 +27305,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FB
+3A9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22857,9 +27331,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FC
+3AA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22883,9 +27357,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FD
+3AB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22909,9 +27383,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FE
+3AC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22935,9 +27409,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FF
+3AD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22961,9 +27435,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-300
+3AE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -22987,9 +27461,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-301
+3AF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23021,9 +27495,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-302
+3B0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23059,9 +27533,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-303
+3B1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23085,9 +27559,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-304
+3B2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23111,9 +27585,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-305
+3B3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23137,9 +27611,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-306
+3B4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23163,9 +27637,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-307
+3B5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23189,9 +27663,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-308
+3B6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23215,9 +27689,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-309
+3B7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23241,9 +27715,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30A
+3B8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23267,9 +27741,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30B
+3B9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23293,9 +27767,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30C
+3BA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23319,9 +27793,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30D
+3BB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23345,9 +27819,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30E
+3BC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23371,9 +27845,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30F
+3BD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23397,9 +27871,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-310
+3BE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23423,9 +27897,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-311
+3BF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23449,9 +27923,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-312
+3C0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23475,9 +27949,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-313
+3C1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23501,9 +27975,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-314
+3C2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23527,9 +28001,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-315
+3C3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23553,9 +28027,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-316
+3C4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23579,9 +28053,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-317
+3C5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23605,9 +28079,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-318
+3C6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23631,9 +28105,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-319
+3C7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23669,9 +28143,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31A
+3C8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23703,9 +28177,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31B
+3C9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23729,9 +28203,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31C
+3CA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23755,9 +28229,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31D
+3CB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23781,9 +28255,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31E
+3CC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23807,9 +28281,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31F
+3CD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23833,9 +28307,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-320
+3CE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23859,9 +28333,9 @@ AcDbPolyline
   0
 TEXT
   5
-321
+3CF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23895,9 +28369,9 @@ AcDbText
   0
 TEXT
   5
-322
+3D0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23931,9 +28405,9 @@ AcDbText
   0
 TEXT
   5
-323
+3D1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -23967,15 +28441,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-324
+3D2
 102
 {ACAD_REACTORS
 330
-325
+3D3
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24029,9 +28503,9 @@ AcDbPolyline
   0
 HATCH
   5
-325
+3D3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24117,7 +28591,7 @@ SOLID
  97
 1
 330
-324
+3D2
  75
 2
  76
@@ -24133,9 +28607,9 @@ SOLID
   0
 LWPOLYLINE
   5
-326
+3D4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24167,9 +28641,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-327
+3D5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24201,9 +28675,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-328
+3D6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24227,9 +28701,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-329
+3D7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24253,9 +28727,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32A
+3D8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24279,9 +28753,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32B
+3D9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24305,9 +28779,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32C
+3DA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24331,9 +28805,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32D
+3DB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24357,9 +28831,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32E
+3DC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24383,9 +28857,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32F
+3DD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24409,9 +28883,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
+3DE
 330
-330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24435,9 +28909,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-331
+3DF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24461,9 +28935,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-332
+3E0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24487,9 +28961,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-333
+3E1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24513,9 +28987,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-334
+3E2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24539,9 +29013,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-335
+3E3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24565,9 +29039,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-336
+3E4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24591,9 +29065,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-337
+3E5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24617,9 +29091,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-338
+3E6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24643,9 +29117,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-339
+3E7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24669,9 +29143,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33A
+3E8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24695,9 +29169,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33B
+3E9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24721,9 +29195,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33C
+3EA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24747,9 +29221,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33D
+3EB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24773,9 +29247,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33E
+3EC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24811,9 +29285,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33F
+3ED
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24837,9 +29311,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-340
+3EE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24863,9 +29337,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-341
+3EF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24889,9 +29363,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-342
+3F0
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24915,9 +29389,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-343
+3F1
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24941,9 +29415,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-344
+3F2
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -24967,9 +29441,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-345
+3F3
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25001,9 +29475,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-346
+3F4
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25039,9 +29513,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-347
+3F5
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25065,9 +29539,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-348
+3F6
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25091,9 +29565,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-349
+3F7
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25117,9 +29591,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34A
+3F8
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25143,9 +29617,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34B
+3F9
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25169,9 +29643,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34C
+3FA
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25195,9 +29669,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34D
+3FB
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25221,9 +29695,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34E
+3FC
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25247,9 +29721,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34F
+3FD
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25273,9 +29747,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-350
+3FE
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25299,9 +29773,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-351
+3FF
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25325,9 +29799,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-352
+400
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25351,9 +29825,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-353
+401
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25377,9 +29851,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-354
+402
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25403,9 +29877,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-355
+403
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25429,9 +29903,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-356
+404
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25455,9 +29929,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-357
+405
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25481,9 +29955,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-358
+406
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25507,9 +29981,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-359
+407
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25533,9 +30007,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35A
+408
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25559,9 +30033,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35B
+409
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25585,9 +30059,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35C
+40A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25611,9 +30085,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35D
+40B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25649,9 +30123,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35E
+40C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25683,9 +30157,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35F
+40D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25709,9 +30183,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-360
+40E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25735,9 +30209,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-361
+40F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25761,9 +30235,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-362
+410
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25787,9 +30261,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-363
+411
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25813,9 +30287,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-364
+412
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25839,9 +30313,9 @@ AcDbPolyline
   0
 TEXT
   5
-365
+413
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25875,9 +30349,9 @@ AcDbText
   0
 TEXT
   5
-366
+414
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25911,9 +30385,9 @@ AcDbText
   0
 TEXT
   5
-367
+415
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -25947,15 +30421,15 @@ AcDbText
   0
 LWPOLYLINE
   5
-368
+416
 102
 {ACAD_REACTORS
 330
-369
+417
 102
 }
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26009,9 +30483,9 @@ AcDbPolyline
   0
 HATCH
   5
-369
+417
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26097,7 +30571,7 @@ SOLID
  97
 1
 330
-368
+416
  75
 2
  76
@@ -26113,9 +30587,9 @@ SOLID
   0
 LWPOLYLINE
   5
-36A
+418
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26147,9 +30621,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36B
+419
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26181,9 +30655,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36C
+41A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26207,9 +30681,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36D
+41B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26233,9 +30707,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36E
+41C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26259,9 +30733,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36F
+41D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26285,9 +30759,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-370
+41E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26311,9 +30785,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-371
+41F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26337,9 +30811,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-372
+420
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26363,9 +30837,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-373
+421
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26389,9 +30863,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-374
+422
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26415,9 +30889,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-375
+423
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26441,9 +30915,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-376
+424
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26467,9 +30941,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-377
+425
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26493,9 +30967,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-378
+426
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26519,9 +30993,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-379
+427
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26545,9 +31019,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37A
+428
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26571,9 +31045,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37B
+429
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26597,9 +31071,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37C
+42A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26623,9 +31097,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37D
+42B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26649,9 +31123,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37E
+42C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26675,9 +31149,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37F
+42D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26701,9 +31175,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-380
+42E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26739,9 +31213,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-381
+42F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26765,9 +31239,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-382
+430
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26791,9 +31265,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-383
+431
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26817,9 +31291,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-384
+432
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26843,9 +31317,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-385
+433
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26869,9 +31343,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-386
+434
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26895,9 +31369,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-387
+435
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26929,9 +31403,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-388
+436
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26967,9 +31441,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-389
+437
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -26993,9 +31467,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38A
+438
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27019,9 +31493,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38B
+439
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27045,9 +31519,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38C
+43A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27071,9 +31545,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38D
+43B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27097,9 +31571,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38E
+43C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27123,9 +31597,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38F
+43D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27149,9 +31623,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-390
+43E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27175,9 +31649,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-391
+43F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27201,9 +31675,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-392
+440
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27227,9 +31701,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-393
+441
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27253,9 +31727,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-394
+442
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27279,9 +31753,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-395
+443
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27305,9 +31779,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-396
+444
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27331,9 +31805,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-397
+445
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27357,9 +31831,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-398
+446
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27383,9 +31857,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-399
+447
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27409,9 +31883,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39A
+448
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27435,9 +31909,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39B
+449
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27461,9 +31935,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39C
+44A
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27487,9 +31961,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39D
+44B
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27525,9 +31999,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39E
+44C
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27559,9 +32033,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39F
+44D
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27585,9 +32059,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A0
+44E
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27611,9 +32085,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A1
+44F
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27637,9 +32111,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A2
+450
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27663,9 +32137,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A3
+451
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27689,9 +32163,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A4
+452
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27715,9 +32189,9 @@ AcDbPolyline
   0
 TEXT
   5
-3A5
+453
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27751,9 +32225,9 @@ AcDbText
   0
 TEXT
   5
-3A6
+454
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27787,9 +32261,9 @@ AcDbText
   0
 TEXT
   5
-3A7
+455
 330
-13A8
+1456
 100
 AcDbEntity
   8
@@ -27829,7 +32303,7 @@ OBJECTS
   0
 DICTIONARY
   5
-13AF
+145D
 330
 0
 100
@@ -27839,45 +32313,45 @@ AcDbDictionary
   3
 ACAD_GROUP
 350
-13B0
+145E
   3
 ACAD_LAYOUT
 350
-13B1
+145F
   3
 ACAD_MLEADERSTYLE
 350
-13FC
+14AA
   3
 ACAD_MLINESTYLE
 350
-13AB
+1459
   3
 ACAD_PLOTSTYLENAME
 350
-13C7
+1475
   3
 ACAD_TABLESTYLE
 350
-13B2
+1460
   3
 CADCRAFT_HANDSEED
 350
-13B3
+1461
   3
 CADCRAFT_MLEADERSTYLE
 350
-13B4
+1462
   3
 ACAD_SCALELIST
 350
-13B5
+1463
   0
 DICTIONARY
   5
-13B0
+145E
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -27885,9 +32359,9 @@ AcDbDictionary
   0
 DICTIONARY
   5
-13FC
+14AA
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -27895,19 +32369,19 @@ AcDbDictionary
   3
 Standard
 350
-13AE
+145C
   0
 MLEADERSTYLE
   5
-13AE
+145C
 102
 {ACAD_REACTORS
 330
-13FC
+14AA
 102
 }
 330
-13FC
+14AA
 100
 AcDbMLeaderStyle
 179
@@ -27929,7 +32403,7 @@ AcDbMLeaderStyle
  91
 -1056964608
 340
-13CF
+147D
  92
 -2
 290
@@ -27947,7 +32421,7 @@ AcDbMLeaderStyle
 300
 
 342
-13E6
+1494
 174
 1
 178
@@ -27999,9 +32473,9 @@ AcDbMLeaderStyle
   0
 DICTIONARY
   5
-13AB
+1459
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -28009,19 +32483,19 @@ AcDbDictionary
   3
 STANDARD
 350
-13AC
+145A
   0
 MLINESTYLE
   5
-13AC
+145A
 102
 {ACAD_REACTORS
 330
-13AB
+1459
 102
 }
 330
-13AB
+1459
 100
 AcDbMlineStyle
   2
@@ -28053,9 +32527,9 @@ BYLAYER
   0
 DICTIONARY
   5
-13B2
+1460
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -28063,19 +32537,19 @@ AcDbDictionary
   3
 Standard
 350
-13AD
+145B
   0
 TABLESTYLE
   5
-13AD
+145B
 102
 {ACAD_REACTORS
 330
-13B2
+1460
 102
 }
 330
-13B2
+1460
 100
 AcDbTableStyle
   3
@@ -28239,15 +32713,15 @@ Standard
   0
 ACDBDICTIONARYWDFLT
   5
-13C7
+1475
 102
 {ACAD_REACTORS
 330
-13AF
+145D
 102
 }
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -28255,53 +32729,53 @@ AcDbDictionary
   3
 Normal
 350
-13C8
+1476
 100
 AcDbDictionaryWithDefault
 340
-13C8
+1476
   0
 ACDBPLACEHOLDER
   5
-13C8
+1476
 102
 {ACAD_REACTORS
 330
-13C7
+1475
 102
 }
 330
-13C7
+1475
   0
 XRECORD
   5
-13B3
+1461
 102
 {ACAD_REACTORS
 330
-13AF
+145D
 102
 }
 330
-13AF
+145D
 100
 AcDbXrecord
 280
 1
   1
-3A8
+456
   0
 XRECORD
   5
-13B4
+1462
 102
 {ACAD_REACTORS
 330
-13AF
+145D
 102
 }
 330
-13AF
+145D
 100
 AcDbXrecord
 280
@@ -28311,15 +32785,15 @@ Standard
   0
 DICTIONARY
   5
-13B5
+1463
 102
 {ACAD_REACTORS
 330
-13AF
+145D
 102
 }
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -28327,83 +32801,83 @@ AcDbDictionary
   3
 S0
 350
-13B6
+1464
   3
 S1
 350
-13B7
+1465
   3
 S2
 350
-13B8
+1466
   3
 S3
 350
-13B9
+1467
   3
 S4
 350
-13BA
+1468
   3
 S5
 350
-13BB
+1469
   3
 S6
 350
-13BC
+146A
   3
 S7
 350
-13BD
+146B
   3
 S8
 350
-13BE
+146C
   3
 S9
 350
-13BF
+146D
   3
 S10
 350
-13C0
+146E
   3
 S11
 350
-13C1
+146F
   3
 S12
 350
-13C2
+1470
   3
 S13
 350
-13C3
+1471
   3
 S14
 350
-13C4
+1472
   3
 S15
 350
-13C5
+1473
   3
 S16
 350
-13C6
+1474
   0
 SCALE
   5
-13B6
+1464
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28419,15 +32893,15 @@ AcDbScale
   0
 SCALE
   5
-13B7
+1465
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28443,15 +32917,15 @@ AcDbScale
   0
 SCALE
   5
-13B8
+1466
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28467,15 +32941,15 @@ AcDbScale
   0
 SCALE
   5
-13B9
+1467
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28491,15 +32965,15 @@ AcDbScale
   0
 SCALE
   5
-13BA
+1468
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28515,15 +32989,15 @@ AcDbScale
   0
 SCALE
   5
-13BB
+1469
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28539,15 +33013,15 @@ AcDbScale
   0
 SCALE
   5
-13BC
+146A
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28563,15 +33037,15 @@ AcDbScale
   0
 SCALE
   5
-13BD
+146B
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28587,15 +33061,15 @@ AcDbScale
   0
 SCALE
   5
-13BE
+146C
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28611,15 +33085,15 @@ AcDbScale
   0
 SCALE
   5
-13BF
+146D
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28635,15 +33109,15 @@ AcDbScale
   0
 SCALE
   5
-13C0
+146E
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28659,15 +33133,15 @@ AcDbScale
   0
 SCALE
   5
-13C1
+146F
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28683,15 +33157,15 @@ AcDbScale
   0
 SCALE
   5
-13C2
+1470
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28707,15 +33181,15 @@ AcDbScale
   0
 SCALE
   5
-13C3
+1471
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28731,15 +33205,15 @@ AcDbScale
   0
 SCALE
   5
-13C4
+1472
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28755,15 +33229,15 @@ AcDbScale
   0
 SCALE
   5
-13C5
+1473
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28779,15 +33253,15 @@ AcDbScale
   0
 SCALE
   5
-13C6
+1474
 102
 {ACAD_REACTORS
 330
-13B5
+1463
 102
 }
 330
-13B5
+1463
 100
 AcDbScale
  70
@@ -28803,9 +33277,9 @@ AcDbScale
   0
 DICTIONARY
   5
-13B1
+145F
 330
-13AF
+145D
 100
 AcDbDictionary
 281
@@ -28813,21 +33287,21 @@ AcDbDictionary
   3
 Model
 350
-13C9
+1477
   3
 Layout1
 350
-13CA
+1478
   3
 Layout2
 350
-13CB
+1479
   0
 LAYOUT
   5
-13C9
+1477
 330
-13B1
+145F
 100
 AcDbPlotSettings
   1
@@ -28941,13 +33415,13 @@ Model
  76
 0
 330
-13A8
+1456
   0
 LAYOUT
   5
-13CA
+1478
 330
-13B1
+145F
 100
 AcDbPlotSettings
   1
@@ -29061,13 +33535,13 @@ Layout1
  76
 0
 330
-13A9
+1457
   0
 LAYOUT
   5
-13CB
+1479
 330
-13B1
+145F
 100
 AcDbPlotSettings
   1
@@ -29181,7 +33655,7 @@ Layout2
  76
 0
 330
-13AA
+1458
   0
 ENDSEC
   0
