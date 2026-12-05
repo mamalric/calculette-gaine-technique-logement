@@ -126,10 +126,42 @@ for (const at of AT.liste) {
   for (const c of C) for (const x of E.positions.filter(q => q.comp === c.type)) verifier(x.x - x.w / 2 >= c.x0 - 0.1 && x.x + x.w / 2 <= c.x0 + c.l + 0.1 && x.y + x.h / 2 <= c.p + 0.1, `${x.nom} dans le compartiment ${c.type}`);
   // trappes et portes
   const tr = ga.trappes;
-  verifier(tr.some(x => /pied/.test(x.ou) && x.l === 400 && x.h === 600 && x.propose), "trappe au pied VMC, taille proposée");
-  verifier(tr.some(x => /chaque étage/.test(x.ou) && x.l === 400 && x.h === 600 && /60\.1 P1-1-1/.test(x.source)), "trappe 0,40 x 0,60 à chaque étage pour l'eau");
+  verifier(tr.some(x => /pied/.test(x.ou) && x.l >= 400 && x.h === 600 && x.propose), "trappe au pied VMC, taille proposée");
+  const trEau = tr.find(x => /colonnes d'eau/.test(x.ou));
+  verifier(trEau && trEau.l >= 400 && trEau.h === 600 && /60\.1 P1-1-1/.test(trEau.source), "trappe de 0,40 x 0,60 au moins à chaque étage pour l'eau");
   verifier(tr.some(x => x.comp === "gaz" && /parties communes/.test(x.objet)) && tr.some(x => x.comp === "elec" && x.l === 630), "accès gaz et porte électrique de 630 mm");
-  verifier(tr.filter(x => x.l && x.h).every(x => /1\/4 h/.test(x.cf)), "trappes de 0,24 m² coupe-feu 1/4 h en 3e famille");
+  verifier(tr.filter(x => x.l && x.h).every(x => x.l * x.h < 250000 ? /1\/4 h/.test(x.cf) : /1\/2 h/.test(x.cf)), "trappes coupe-feu 1/4 h sous 0,25 m², 1/2 h au-delà, en 3e famille");
+  // colonnes à organes (eau, bouclage, chauffage) au premier rang, couvertes par la trappe, derrière
+  // la bande libre des piquages ; VMC, chutes et EP libres de se ranger derrière ou à côté
+  const flA = C.find(c => c.type === "fluides");
+  const ORGANES = ["ef", "ecs", "bouclage", "chauffage"];
+  verifier(flA.bande === 150, `bande des piquages de 150 mm par défaut (${flA.bande})`);
+  for (const x of E.positions.filter(q => q.comp === "fluides")) {
+    verifier(x.face === ORGANES.includes(x.reseau), `${x.nom} : face à la trappe si et seulement si colonne à organes`);
+    if (x.face) verifier(x.rang === 0 && x.x - x.w / 2 >= flA.x0 + trEau.x - trEau.l / 2 - 0.1 && x.x + x.w / 2 <= flA.x0 + trEau.x + trEau.l / 2 + 0.1, `${x.nom} au premier rang, couvert par la trappe`);
+    verifier(x.y - x.h / 2 >= flA.bande - 0.1, `${x.nom} derrière la bande des piquages`);
+  }
+  const sansBande = G.encombrementGaine(ga.conduits, ga.reseaux, Object.assign({}, p.hypotheses.encombrement, { piquage: 0 }));
+  verifier(sansBande.compartiments[0].bande === 0 && sansBande.compartiments[0].p < flA.p, "piquage à 0 : plus de bande, gaine moins profonde");
+  // sur l'exemple : colonnes à organes au premier rang, largeur de la trappe comptée dans le choix
+  const p0 = G.exemple(), r0 = G.calculer(p0);
+  for (const g of r0.cages[0].gaines) {
+    const fl = g.encombrement.compartiments.find(c => c.type === "fluides");
+    verifier(fl.positions.filter(x => x.face).every(x => x.rang === 0), `gaine ${g.nom} : colonnes à organes au premier rang`);
+    verifier(fl.positions.every(x => x.y - x.h / 2 >= (fl.bande || 0) - 0.1), `gaine ${g.nom} : bande des piquages libre`);
+    if (g.reseaux.ef || g.reseaux.ecs) {
+      const alt = [1, 2, 3].map(n => G.encombrementGaine(g.conduits, g.reseaux, Object.assign({}, p0.hypotheses.encombrement, { rangees: n })));
+      verifier(alt.every(a => g.encombrement.surface <= a.surface + 1e-6) && g.encombrement.l >= 400, `gaine ${g.nom} : plus petite surface, trappe de 400 mm comprise`);
+    }
+  }
+  const g7 = r0.cages[0].gaines.find(g => g.nom === "7");
+  verifier(g7.encombrement.l === 430 && g7.encombrement.p === 430 && g7.encombrement.rangees === 2, `gaine 7 de l'exemple : 430 x 430 en deux rangées, compacte (${g7.encombrement.l} x ${g7.encombrement.p})`);
+  // panneaux d'accès du conduit VMC : 15 m au plus entre deux panneaux, un en tête (NF EN 12097 § 4.4)
+  const ph = G.exemple(), ch = ph.cages[0];
+  ch.etages = Array.from({ length: 12 }, (_, e) => "R+" + e); ch.gaines = [ch.gaines[1]]; const gid = ch.gaines[0].id;
+  ch.cellules = { [gid]: Object.fromEntries(Array.from({ length: 12 }, (_, e) => [e, [{ typo: "T2", pieces: ["cuisine"], alim: false }]])) };
+  const pan = G.calculer(ph).cages[0].gaines[0].trappes.find(x => /panneaux d'accès du conduit VMC/.test(x.ou));
+  verifier(pan && pan.niveaux.join(",") === "5,10,11" && /200 × 100|180 × 80/.test(pan.objet), `panneaux VMC à R+5, R+10 et en tête (${pan && pan.niveaux})`);
   // colonnes posées sur la gaine : les logements raccordés sont alimentés sans case cochée
   const pc = JSON.parse(JSON.stringify(p));
   for (const e of Object.keys(pc.cages[0].cellules.gc)) pc.cages[0].cellules.gc[e].forEach(x => { x.alim = false; });

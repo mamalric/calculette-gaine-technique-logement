@@ -15,7 +15,7 @@
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Pilotage par une IA">
 <link rel="describedby" type="application/json" href="b27-outil.json">
 <link rel="stylesheet" href="src/style.css?v=2">
-<link rel="stylesheet" href="src/gaine.css?v=2">
+<link rel="stylesheet" href="src/gaine.css?v=4">
 <script>try{var t=localStorage.getItem('calculette_ef_theme');document.documentElement.dataset.theme=t||'light';}catch(e){}</script>
 </head>
 <body>
@@ -168,7 +168,7 @@
     </div>
     <div class="panel">
       <h2 data-ico="cadrer">Plans des gaines : <span id="titrePlans"></span><span class="droite"><button type="button" class="btn petit" id="bRapport2" data-ico="cadrer" title="Rapport pour l'architecte, à enregistrer en PDF">Rapport architecte</button></span></h2>
-      <div class="body"><div class="plans-gt" id="plansGT"></div><p class="hint">Vues en plan à la même échelle, face d'accès en bas, en magenta avec sa flèche et la trappe ou la porte à prévoir. Cotes intérieures finies en mm : isolants (hachures ocre) et jeux compris, hors épaisseur des parois. Le gaz et l'électricité ont leur compartiment, séparé par une cloison (hachures grises). Le bouton sous chaque plan l'enregistre en image PNG.</p></div>
+      <div class="body"><div class="plans-gt" id="plansGT"></div><p class="hint">Vues en plan à la même échelle, face d'accès en bas, en magenta ; la trappe ou la porte à prévoir y est dessinée en rectangle barré d'une croix, avec ses dimensions dessous (en pointillé quand aucune dimension n'est fixée). Les colonnes d'eau et de chauffage sont au premier rang, côté trappe, derrière la bande libre réservée à leurs piquages et vannes (tiretés magenta) ; VMC, chutes et descente EP se rangent derrière ou à côté. Cotes intérieures finies en mm : isolants (hachures ocre) et jeux compris, hors épaisseur des parois. Le gaz et l'électricité ont leur compartiment, séparé par une cloison (gris plein). Le bouton sous chaque plan l'enregistre en image PNG.</p></div>
     </div>
     <div class="panel">
       <h2 data-ico="attention">Accès et trappes à reporter sur les plans : <span id="titreTrappes"></span></h2>
@@ -206,16 +206,16 @@
 <script src="src/charte.js?v=2"></script>
 <script src="src/charte_b27.js?v=2"></script>
 <script src="src/note_b27.js?v=2"></script>
-<script src="src/donnees.js?v=2"></script>
+<script src="src/donnees.js?v=5"></script>
 <script src="src/avis_techniques.js?v=2"></script>
 <script src="src/moteurs/dtu6011p2.js?v=2"></script>
 <script src="src/moteurs/dtu6011p3.js?v=2"></script>
 <script src="src/moteurs/dtu6011.js?v=2"></script>
 <script src="src/moteurs/hydraulique.js?v=2"></script>
-<script src="src/gaine.js?v=2"></script>
-<script src="src/plan.js?v=2"></script>
+<script src="src/gaine.js?v=5"></script>
+<script src="src/plan.js?v=5"></script>
 <script src="src/pilotage_ia.js?v=2"></script>
-<script src="src/api_ia.js?v=2"></script>
-<script src="src/page.js?v=2"></script>
+<script src="src/api_ia.js?v=5"></script>
+<script src="src/page.js?v=5"></script>
 </body>
 </html>

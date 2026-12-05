@@ -17,6 +17,14 @@
   const MAGENTA = "#ff00ff", MAGENTA_TXT = "#c400c4";
   const idSvg = s => String(s).replace(/[^A-Za-z0-9_-]/g, "_");
 
+  /* Symbole de la trappe de visite : rectangle barré d'une croix, diagonales d'un coin à l'autre,
+     en magenta et en trait fin ; pointillé pour un accès sans dimension fixée. Le fond reprend celui
+     de la page pour masquer ce qui passe dessous. */
+  function symboleTrappe(x, y, l, h, pointille) {
+    const tir = pointille ? ` stroke-dasharray="3 2"` : "";
+    return `<g fill="none" stroke="${MAGENTA}" stroke-width="1"${tir}><rect x="${x}" y="${y}" width="${l}" height="${h}" fill="var(--papier, #fff)"/><path d="M${x},${y} L${x + l},${y + h} M${x},${y + h} L${x + l},${y}"/></g>`;
+  }
+
   /* Libellé d'un accès : trappe l x h, porte de l, ou accès. */
   function libAcces(t) {
     if (!t) return "accès";
@@ -38,7 +46,7 @@
     const s = opts.echelle || Math.min(((opts.largeur || 320) - 2 * mx) / E.l, 220 / E.p);
     const W = opts.echelle ? largeurPlan(g, s, opts.largeur) : (opts.largeur || 320);
     const lw = E.l * s, ph = E.p * s;
-    const ht = opts.titre ? 20 : 0, hautCote = 30, bas = 62;
+    const ht = opts.titre ? 20 : 0, hautCote = 30, bas = 52, hTrappe = 16;
     const H = ht + hautCote + paroi + ph + bas;
     const x0 = (W - lw) / 2, y0 = ht + hautCote + paroi;
     const X = x => x0 + x * s, Y = y => y0 + ph - y * s;   // y du calcul vers le haut, accès en bas
@@ -48,7 +56,6 @@
     p.push(`<defs>
       <pattern id="hach-${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#9a9a9a" stroke-width="1.4"/></pattern>
       <pattern id="iso-${id}" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="3.5" stroke="#b08a2e" stroke-width="1.1"/></pattern>
-      <marker id="flacc-${id}" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="${MAGENTA}"/></marker>
     </defs>`);
     if (opts.titre) p.push(`<text x="${W / 2}" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="${encre}">Gaine ${esc(g.nom)}</text>`);
     // parois extérieures hachurées sur trois côtés ; cloisons entre compartiments hachurées
@@ -65,6 +72,15 @@
         p.push(`<text x="${X(c.x0 + c.l / 2)}" y="${y0 + ph - c.p * s / 2 + 6}" text-anchor="middle" font-size="9" fill="${encre}">${fmt(c.l)} × ${fmt(c.p)}</text>`);
       }
     }
+    // bande libre devant les colonnes d'eau et de chauffage, pour leurs piquages et vannes à chaque
+    // niveau : voile magenta léger, limite en tiretés
+    for (const c of comps) {
+      if (!(c.bande > 0)) continue;
+      const xa = X(c.x0), lb = c.l * s, hb = c.bande * s, yb = y0 + ph - hb;
+      p.push(`<rect x="${xa}" y="${yb}" width="${lb}" height="${hb}" fill="${MAGENTA}" fill-opacity=".06"/>`);
+      p.push(`<line x1="${xa}" y1="${yb}" x2="${xa + lb}" y2="${yb}" stroke="${MAGENTA}" stroke-width=".8" stroke-dasharray="4 2.5"/>`);
+      if (hb >= 10 && lb >= 70) p.push(`<text x="${xa + lb / 2}" y="${yb + Math.min(hb / 2 + 3, 12)}" text-anchor="middle" font-size="7.5" fill="${MAGENTA_TXT}">piquages et vannes ${fmt(c.bande)}</text>`);
+    }
     // conduits : isolant hachuré, tube plein
     for (const c of E.positions) {
       const cx = X(c.x), cy = Y(c.y), col = couleur(c.reseau);
@@ -73,23 +89,26 @@
         p.push(`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="url(#iso-${id})" stroke="#8a6a1e" stroke-width="1"/>`);
         p.push(`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="#f3dfa6" fill-opacity=".35"/>`);
       }
+      // tube en pastille pleine : un fond opaque arrête la hachure de l'isolant au bord du tube
+      p.push(`<circle cx="${cx}" cy="${cy}" r="${Math.max(r, 1.5)}" fill="var(--papier, #fff)"/>`);
       p.push(`<circle cx="${cx}" cy="${cy}" r="${Math.max(r, 1.5)}" fill="${col}" fill-opacity=".30" stroke="${col}" stroke-width="1.6"/>`);
       const taille = Math.max(6.5, Math.min(11, c.d * s / 3));
       p.push(`<text x="${cx}" y="${cy + taille / 3}" text-anchor="middle" font-size="${taille.toFixed(1)}" font-weight="700" fill="${encre}" stroke="var(--papier, #fff)" stroke-width="2" stroke-opacity=".85" paint-order="stroke">${esc(court(c.reseau))}</text>`);
     }
-    // faces d'accès en magenta, trappe ou porte cotée, flèche d'accès
+    // faces d'accès en magenta ; trappe ou porte dans l'épaisseur de la façade de gaine : rectangle
+    // barré d'une croix (diagonales d'un coin à l'autre), trait fin, cotée dessous. Un accès sans
+    // dimension fixée (gaz, chutes) est en pointillé, sur toute la largeur du compartiment.
     const trappes = g.trappes || [];
     for (const c of comps) {
-      const xa = X(c.x0), xb = X(c.x0 + c.l), yf = y0 + ph;
-      const t = trappes.find(x => x.comp === c.type && x.l) || trappes.find(x => x.comp === c.type);
-      p.push(`<line x1="${xa}" y1="${yf}" x2="${xb}" y2="${yf}" stroke="${MAGENTA}" stroke-width="2.4"/>`);
+      const xa = X(c.x0), xb = X(c.x0 + c.l), yf = y0 + ph, xm = (xa + xb) / 2;
+      // la plus large trappe du compartiment, centrée sur les colonnes d'eau et de chauffage (x, en mm)
+      const t = trappes.filter(x => x.comp === c.type && x.l).sort((a, b) => b.l - a.l)[0] || trappes.find(x => x.comp === c.type);
+      p.push(`<line x1="${xa}" y1="${yf}" x2="${xb}" y2="${yf}" stroke="${MAGENTA}" stroke-width="1.5"/>`);
       if (t && t.l) {
-        const lt = Math.min(t.l, c.l) * s, xm = (xa + xb) / 2;
-        p.push(`<rect x="${xm - lt / 2}" y="${yf - 2.5}" width="${lt}" height="5" fill="${MAGENTA}"/>`);
-      }
-      const xm = (xa + xb) / 2;
-      p.push(`<line x1="${xm}" y1="${yf + 26}" x2="${xm}" y2="${yf + 8}" stroke="${MAGENTA}" stroke-width="2.2" marker-end="url(#flacc-${id})"/>`);
-      p.push(`<text x="${xm}" y="${yf + 38}" text-anchor="middle" font-size="9" font-weight="700" fill="${MAGENTA_TXT}">${esc(libAcces(t))}</text>`);
+        const lt = Math.min(t.l, c.l), cx = t.x == null ? c.l / 2 : Math.min(c.l - lt / 2, Math.max(lt / 2, t.x));
+        p.push(symboleTrappe(X(c.x0 + cx - lt / 2), yf, lt * s, hTrappe, false));
+      } else if (t) p.push(symboleTrappe(xa + 1, yf, xb - xa - 2, hTrappe, true));
+      p.push(`<text x="${xm}" y="${yf + hTrappe + 13}" text-anchor="middle" font-size="9" font-weight="600" fill="${MAGENTA_TXT}">${esc(libAcces(t))}</text>`);
     }
     // cotes : largeur totale, largeur de chaque compartiment s'il y en a plusieurs, profondeur
     const cy = y0 - paroi - 14, cx = x0 - paroi - 14;
@@ -208,9 +227,11 @@
       // trappes en magenta : au pied pour la VMC, à chaque étage desservi pour l'eau
       const tr = r.trappes || [];
       // à cheval sur la paroi gauche, sous les piquages qui partent à gauche
-      const trappe = (e, lib) => p.push(`<rect x="${x0 - 6}" y="${ye(e) + rh - 14}" width="12" height="11" fill="var(--papier, #fff)" stroke="${MAGENTA}" stroke-width="1.8"><title>${esc(lib)}</title></rect>`);
-      if (tr.some(t => /pied/.test(t.ou))) trappe(0, "trappe au pied de la gaine (VMC)");
-      if (tr.some(t => /chaque étage/.test(t.ou)) && R.ef && R.ef.sections) R.ef.sections.forEach((s, e) => { if (s && e > 0) trappe(e, "trappe d'accès aux raccords et vannes d'eau"); });
+      const trappe = (e, lib) => p.push(`<g><title>${esc(lib)}</title>${symboleTrappe(x0 - 6, ye(e) + rh - 14, 12, 11)}</g>`);
+      // un symbole par niveau où un accès est à prévoir (pied VMC, panneaux VMC, colonnes d'eau, purgeur)
+      const niv = new Map();
+      for (const t of tr) for (const e of t.niveaux || []) if (!niv.has(e)) niv.set(e, t.objet.split(" ; ")[0]);
+      for (const [e, lib] of niv) trappe(e, lib);
       // dévoiement
       if (d && g.devoiement && idx[g.devoiement.vers] != null) {
         const j = idx[g.devoiement.vers], xv = xs[j] + largeurs[j] / 2, yv = ye(d.indice) + rh - 8;
@@ -234,7 +255,7 @@
     }
     p.push(`<circle cx="${lx + 4}" cy="${ly - 3}" r="2.3" fill="${encre}"/><text x="${lx + 10}" y="${ly}" font-size="9" fill="${encre}">piquage</text>`);
     lx += 62;
-    p.push(`<rect x="${lx}" y="${ly - 9}" width="11" height="10" fill="none" stroke="${MAGENTA}" stroke-width="1.8"/><text x="${lx + 15}" y="${ly}" font-size="9" fill="${encre}">trappe</text>`);
+    p.push(`${symboleTrappe(lx, ly - 9, 12, 10)}<text x="${lx + 16}" y="${ly}" font-size="9" fill="${encre}">trappe</text>`);
     lx += 56;
     p.push(`<text x="${lx}" y="${ly}" font-size="9" fill="${encre}" opacity=".75">* logement alimenté par la gaine ; flèche rouge : dévoiement ; largeurs de gaine représentatives, pas à l'échelle</text>`);
     p.push("</svg>");

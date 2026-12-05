@@ -67,7 +67,7 @@
       ecs: { materiau: "cuivre", bouclage: true, classe: 4, tDepart: 60, chute: 5, tAmbiance: 20 },
       chauffage: { materiau: "acier", depart: 70, retour: 50 },
       batiment: { famille: "3A", hauteurEtage: 2.8 },
-      encombrement: { ecart: E.ecart, jeu: E.jeu, isolantVmc: E.isolantVmc, isolantEcs: E.isolantEcs, isolantBouclage: E.isolantBouclage, isolantChauffage: E.isolantChauffage, isolantEf: E.isolantEf, cloison: E.cloison, rangees: 0, profondeurMax: 0, largeurMax: 0 }
+      encombrement: { ecart: E.ecart, jeu: E.jeu, piquage: E.piquage, isolantVmc: E.isolantVmc, isolantEcs: E.isolantEcs, isolantBouclage: E.isolantBouclage, isolantChauffage: E.isolantChauffage, isolantEf: E.isolantEf, cloison: E.cloison, rangees: 0, profondeurMax: 0, largeurMax: 0 }
     };
   }
   function typologiesParDefaut() {
@@ -536,7 +536,7 @@
     if (g.cf && num(g.cf.l, 0) > 0 && num(g.cf.p, 0) > 0) R.cf = { l: num(g.cf.l, 0), p: num(g.cf.p, 0), regle: "réservation saisie (aucun texte lu sur les dimensions)" };
 
     const enc = encombrementGaine(conduits, R, H.encombrement);
-    const trappes = trappesGaine(R, enc, H);
+    const trappes = trappesGaine(R, enc, H, et);
     // dimensions imposées de la gaine
     let controleDim = null;
     if (g.dimensions && num(g.dimensions.l, 0) > 0 && num(g.dimensions.p, 0) > 0 && enc) {
@@ -570,22 +570,27 @@
      gaz (NF DTU 61.1 P3 § 4.3.1.2.1 et P5 § 7.2.1), la gaine de colonne électrique séparée par une
      cloison EI60 (NF C 14-100 § 7.2.1), les courants faibles. Avec des colonnes d'eau, la face
      d'accès des fluides mesure au moins 400 mm pour la trappe de 0,40 m x 0,60 m (NF DTU 60.1
-     P1-1-1 § 5.6). Dimensions intérieures finies, isolants compris, hors épaisseur des parois
-     extérieures ; les cloisons entre compartiments sont comptées. */
+     P1-1-1 § 5.6) ; cette largeur entre dans la comparaison des rangements. Dimensions intérieures
+     finies, isolants compris, hors épaisseur des parois extérieures ; les cloisons entre
+     compartiments sont comptées. */
   function encombrementGaine(conduits, R, E) {
     const cloison = Math.max(0, num(E.cloison, 50)), jeu = num(E.jeu, 20);
     const comps = [];
-    const fl = encombrement(conduits, E);
+    const eau = !!(R.ef || R.ecs);
+    const fl = encombrement(conduits, E, { lMin: eau ? DON.TRAPPE.l : 0 });
     if (fl) {
-      const eau = !!(R.ef || R.ecs);
-      const decal = eau && fl.l < DON.TRAPPE.l ? (DON.TRAPPE.l - fl.l) / 2 : 0;
-      comps.push({ type: "fluides", nom: "Fluides", l: fl.l + 2 * decal, p: fl.p, rangees: fl.rangees, elargi: decal > 0, horsLimites: fl.horsLimites,
-        positions: fl.positions.map(c => Object.assign({}, c, { x: c.x + decal })) });
+      // trappe des fluides : 400 mm au moins avec de l'eau, et assez large pour découvrir tous
+      // les colonnes à organes (eau, chauffage), centrée sur elles
+      const besoin = fl.acces ? Math.ceil((fl.acces.l + 2 * jeu) / 10) * 10 : 0;
+      const tl = Math.min(fl.l, Math.max(DON.TRAPPE.l, besoin));
+      const tx = fl.acces ? Math.min(fl.l - tl / 2, Math.max(tl / 2, fl.acces.x)) : fl.l / 2;
+      comps.push({ type: "fluides", nom: "Fluides", l: fl.l, p: fl.p, rangees: fl.rangees, horsLimites: fl.horsLimites, bande: fl.bande,
+        trappe: { l: tl, x: tx, elargie: tl > DON.TRAPPE.l }, positions: fl.positions });
     }
     if (R.gaz) {
       const d = R.gaz.de, c = Math.ceil((d + 2 * jeu) / 10) * 10;
       comps.push({ type: "gaz", nom: "Gaz (gaine réservée)", l: c, p: c, cloison: Math.max(cloison, DON.ENCOMBREMENT.cloisonGazMin), minimum: true,
-        positions: [{ x: c / 2, y: c / 2, w: d, h: d, d, isolant: 0, reseau: "gaz", nom: `Gaz Ø ${fmt(d)}` }] });
+        positions: [{ x: c / 2, y: c / 2, w: d, h: d, d, isolant: 0, reseau: "gaz", nom: `Gaz Ø ${fmt(d)}`, face: true }] });
     }
     if (R.elec) comps.push({ type: "elec", nom: "Électricité", l: R.elec.l, p: R.elec.p, positions: [] });
     if (R.cf) comps.push({ type: "cf", nom: "Courants faibles", l: R.cf.l, p: R.cf.p, positions: [] });
@@ -603,72 +608,127 @@
 
   /* ------------------------------------------------------------------ accès et trappes
      Ce que l'architecte doit dessiner : où, quelle taille, pour quoi, et le texte. Dimensions en mm
-     (largeur x hauteur). */
-  function trappesGaine(R, enc, H) {
+     (largeur x hauteur). niveaux : indices des étages où l'accès est à prévoir (schéma). */
+  function trappesGaine(R, enc, H, et) {
     if (!enc) return [];
-    const T = DON.TRAPPE, L = [];
+    const T = DON.TRAPPE, A = DON.ACCES, L = [];
+    const nomE = e => (et && et[e]) || `niveau ${e}`;
     const cfReq = ["2", "3A", "3B", "4"].includes(String(H.batiment.famille));
     const cfTxt = (l, h) => cfReq && l && h ? (l * h < 250000 ? "coupe-feu 1/4 h si la gaine est coupe-feu (arrêté du 31 janvier 1986, art. 48 : moins de 0,25 m²)" : "coupe-feu 1/2 h si la gaine est coupe-feu (arrêté du 31 janvier 1986, art. 48 : 0,25 m² ou plus)") : "";
+    const etendue = sec => { const i = (sec || []).map((s, e) => s ? e : -1).filter(e => e >= 0); return i.length ? i : null; };
     const fl = enc.compartiments.find(c => c.type === "fluides");
     if (fl) {
-      const lt = Math.min(fl.l, T.l);
-      if (R.vmc) L.push({ comp: "fluides", ou: "au pied de la gaine", l: lt, h: T.h, objet: "accès au bouchon de pied du collecteur VMC, trappe munie de joints, depuis les parties communes ou à défaut privatives", source: "NF DTU 68.3 P1-1-2 § 7.4.5.1 ; taille proposée par l'outil, aucun texte ne la fixe", propose: true, cf: cfTxt(lt, T.h) });
-      if (R.ef || R.ecs) L.push({ comp: "fluides", ou: "à chaque étage desservi", l: T.l, h: T.h, objet: "raccords démontables et vannes d'arrêt des colonnes d'eau (trappe ou panneau démontable)",source: "NF DTU 60.1 P1-1-1 § 5.6 et 6.4.1", cf: cfTxt(T.l, T.h) });
-      if (R.bouclage) L.push({ comp: "fluides", ou: "au point haut de la colonne ECS", l: T.l, h: T.h, objet: "purgeur d'air du bouclage", source: "NF DTU 60.1 P1-1-1 § 6.4.3 ; taille proposée par l'outil", propose: true, cf: cfTxt(T.l, T.h) });
-      if (R.eu || R.ev) L.push({ comp: "fluides", ou: "au droit de chaque raccord démontable ou té de visite des chutes", l: null, h: null, objet: "raccords démontables et tés de visite des chutes ; pas de trappe si les chutes sont en PVC assemblé par collage seulement",source: "NF DTU 60.1 P1-1-2 § 5.3 ; NF DTU 60.33 P1-1 § 4.3.2.2" });
+      const tl = fl.trappe.l, tx = fl.trappe.x;
+      const face = [...new Set(fl.positions.filter(c => c.face).map(c => RESEAUX[c.reseau] ? RESEAUX[c.reseau].court : c.reseau))].join(", ");
+      const fond = [...new Set(fl.positions.filter(c => !c.face && ["eu", "ev", "ep"].includes(c.reseau)).map(c => RESEAUX[c.reseau].court))].join(", ");
+      const vmcDerriere = fl.positions.some(c => c.reseau === "vmc" && c.rang > 0);
+      const largeur = fl.trappe.elargie ? `, élargie par l'outil à ${fmt(tl)} mm pour couvrir toutes les colonnes d'eau et de chauffage` : "";
+      // étages desservis : là où une colonne d'eau ou de chauffage a un piquage (sa charge y
+      // augmente en descendant), donc des vannes et des raccords
+      const piq = new Set();
+      for (const [k, cle] of [["ef", "x"], ["ecs", "x"], ["chauffage", "P"]]) {
+        const sec = (R[k] && R[k].sections) || [];
+        sec.forEach((s, e) => { if (s && (s[cle] || 0) > ((sec[e + 1] && sec[e + 1][cle]) || 0) + 1e-9) piq.add(e); });
+      }
+      const eauNiv = [...piq].sort((a, b) => a - b);
+      if (R.ef || R.ecs) L.push({ comp: "fluides", ou: `à chaque étage desservi par les colonnes d'eau et de chauffage${eauNiv.length ? ` (${eauNiv.map(nomE).join(", ")})` : ""}`, l: tl, h: T.h, x: tx, niveaux: eauNiv,
+        objet: `piquages, vannes d'arrêt et raccords démontables des colonnes (trappe ou panneau démontable), dans la bande de ${fmt(fl.bande || 0)} mm réservée devant ${face}${largeur} ; démontables sans dépose des canalisations`,
+        source: "NF DTU 60.1 P1-1-1 § 4.1, 5.6 et 6.4.1 ; NF EN 806-2 § 7.1 et 7.2 ; NF EN 14336 § 4.5.5 ; profondeur de la bande : valeur de l'outil", propose: fl.trappe.elargie, cf: cfTxt(tl, T.h) });
+      if (R.vmc) {
+        const niv = etendue(R.vmc.sections);
+        if (niv) {
+          const bas = niv[0], haut = niv[niv.length - 1], h = num(H.batiment.hauteurEtage, 2.8);
+          const pas = Math.max(1, Math.floor(2 * A.panneauxVmc.distance / h));
+          // obligatoires : aucun point à plus de 7,5 m d'un panneau ; en tête : recommandé par la
+          // note du § 4.4, obligatoire si le dernier panneau en est à plus de 7,5 m
+          const panneaux = [];
+          for (let e = bas; e <= haut; e += pas) panneaux.push(e);
+          const dernier = panneaux[panneaux.length - 1];
+          const teteExigee = (haut - dernier) * h > A.panneauxVmc.distance;
+          if (dernier !== haut) panneaux.push(haut);
+          const ouv = A.panneauxVmc.ouvertures.find(o => (R.vmc.d || 0) <= o.dMax) || A.panneauxVmc.ouvertures[0];
+          const lv = tl;
+          L.push({ comp: "fluides", ou: `au pied du collecteur VMC (${nomE(bas)})`, l: lv, h: T.h, x: tx, niveaux: [bas], objet: "accès au bouchon de pied du collecteur VMC, trappe munie de joints, depuis les parties communes ou à défaut privatives", source: "NF DTU 68.3 P1-1-2 § 7.4.5.1 ; taille proposée par l'outil, aucun texte ne la fixe", propose: true, cf: cfTxt(lv, T.h) });
+          const autres = [...new Set(panneaux)].filter(e => e !== bas);
+          const libNiv = e => e === haut && dernier !== haut && !teteExigee ? `${nomE(e)} en tête (recommandé)` : e === haut ? `${nomE(e)} en tête` : nomE(e);
+          if (autres.length) L.push({ comp: "fluides", ou: `au droit des panneaux d'accès du conduit VMC : ${autres.map(libNiv).join(", ")} (${fmt(2 * A.panneauxVmc.distance, 0)} m au plus entre deux panneaux)`, l: lv, h: T.h, x: tx, niveaux: autres,
+            objet: `panneau d'accès du conduit VMC Ø ${fmt(R.vmc.d)}, ouverture de ${fmt(ouv.a)} × ${fmt(ouv.b)} mm au moins dans sa paroi, à libre accès${vmcDerriere ? " : conduit derrière les colonnes, garder le panneau dégagé à ces niveaux" : ""}`, source: `${A.panneauxVmc.source} ; taille de trappe proposée par l'outil`, propose: true, cf: cfTxt(lv, T.h) });
+        }
+      }
+      if (R.bouclage) { const n = etendue((R.ecs || {}).sections); L.push({ comp: "fluides", ou: "au point haut de la colonne ECS", l: tl, h: T.h, x: tx, niveaux: n ? [n[n.length - 1]] : [], objet: "purgeur d'air du bouclage", source: "NF DTU 60.1 P1-1-1 § 6.4.3 ; taille proposée par l'outil", propose: true, cf: cfTxt(tl, T.h) }); }
+      if (R.fumees) L.push({ comp: "fluides", ou: "au pied du conduit de fumée", l: tl, h: T.h, x: tx, niveaux: [0], objet: "trappe ou tampon de ramonage du conduit de fumée", source: "NF DTU 24.1 P1-1-1 § 5.4.4.1.2 ; taille proposée par l'outil", propose: true, cf: cfTxt(tl, T.h) });
+      if (fond) L.push({ comp: "fluides", ou: "chutes et descentes, sans accès", l: null, h: null, niveaux: [], objet: `${fond} : en PVC, assemblages collés et manchons de dilatation seulement (en fonte, comme en apparent) ; tout raccord démontable ou té de visite doit rester accessible`, source: "NF DTU 60.33 P1-1 § 4.3.2.2 ; NF DTU 60.2 P1-1 § 5.3.2.2 ; NF DTU 60.1 P1-1-2 § 5.3" });
     }
-    if (R.gaz) L.push({ comp: "gaz", ou: "à chaque niveau où la gaine contient des accessoires", l: null, h: null, objet: "porte ou trappe depuis les parties communes, verrouillage automatique à clé amovible ; ventilation de 100 cm² en bas et à chaque plancher, 150 cm² en toiture", source: "NF DTU 61.1 P5 § 7.1.4 et 7.2.3.1" });
-    if (R.elec) L.push({ comp: "elec", ou: "à chaque niveau, depuis les parties communes", l: R.elec.porte, h: null, objet: "porte dédiée (passage libre), 70 cm libres devant, seuil de 5 à 10 cm", source: "NF C 14-100 § 7.3.2.2 et tableau 18" });
-    if (R.cf) L.push({ comp: "cf", ou: "selon les équipements", l: null, h: null, objet: "accès à définir avec le lot courants faibles", source: "aucun texte lu" });
+    if (R.gaz) L.push({ comp: "gaz", ou: "à chaque niveau où la gaine contient des accessoires", l: null, h: null, niveaux: [], objet: "porte ou trappe depuis les parties communes, verrouillage automatique à clé amovible ; ventilation de 100 cm² en bas et à chaque plancher, 150 cm² en toiture", source: "NF DTU 61.1 P5 § 7.1.4 et 7.2.3.1" });
+    if (R.elec) L.push({ comp: "elec", ou: "à chaque niveau, depuis les parties communes", l: R.elec.porte, h: null, niveaux: [], objet: "porte dédiée (passage libre), 70 cm libres devant, seuil de 5 à 10 cm", source: "NF C 14-100 § 7.3.2.2 et tableau 18" });
+    if (R.cf) L.push({ comp: "cf", ou: "selon les équipements", l: null, h: null, niveaux: [], objet: "accès à définir avec le lot courants faibles", source: "aucun texte lu" });
     return L;
   }
 
   /* ------------------------------------------------------------------ encombrement des fluides
      Conduits ronds (diamètre extérieur + 2 épaisseurs d'isolant), rangés en rangées parallèles à la
-     face d'accès : écart entre conduits, jeu aux parois. On essaie 1 à 3 rangées (ou le nombre
-     imposé) et on retient la plus petite surface qui respecte les limites saisies ; à surface égale,
-     le moins de rangées (tout reste visible depuis la trappe). */
-  function encombrement(conduits, E) {
+     face d'accès : écart entre conduits, jeu aux parois. Les colonnes qui portent des organes à leurs
+     piquages (DON.ACCES : eau, bouclage, chauffage) sont au premier rang, côté trappe, groupées et
+     centrées ; devant elles, une bande de profondeur E.piquage reste libre pour leurs piquages,
+     vannes et raccords, face à la trappe. VMC, fumées, chutes et EP vont derrière ou à côté. On
+     essaie 1 à 3 rangées (ou le nombre imposé), avec la largeur minimale lMin de la trappe, et on
+     retient la plus petite surface qui respecte les limites saisies ; à surface égale, le moins de
+     rangées. */
+  function encombrement(conduits, E, opts) {
     if (!conduits.length) return null;
-    const ecart = num(E.ecart, 20), jeu = num(E.jeu, 20);
+    const ecart = num(E.ecart, 20), jeu = num(E.jeu, 20), lMin = num(opts && opts.lMin, 0);
+    const avecOrganes = conduits.some(c => DON.ACCES.reseaux[c.reseau] && DON.ACCES.reseaux[c.reseau].face);
+    const bande = avecOrganes ? Math.max(jeu, num(E.piquage, 0)) : jeu;   // devant le premier rang
+    const faceDe = r => !!(DON.ACCES.reseaux[r] && DON.ACCES.reseaux[r].face);
     const items = conduits.map((c, i) => {
       const w = c.rect ? c.l : c.d + 2 * num(c.isolant, 0);
       const h = c.rect ? c.p : w;
-      return Object.assign({ i, w, h }, c);
+      return Object.assign({ i, w, h, face: faceDe(c.reseau) }, c);
     });
-    const ecartEntre = () => ecart;
+    const larg = r => r.reduce((s, x, j) => s + x.w + (j ? ecart : 0), 0);
+    const parTaille = (a, b) => b.w - a.w;
     const disposer = nR => {
-      const tri = items.slice().sort((a, b) => b.w - a.w);
+      const devant = items.filter(x => x.face).sort(parTaille);
+      const fond = items.filter(x => !x.face).sort(parTaille);
       const rangs = Array.from({ length: nR }, () => []);
-      const largeur = r => r.reduce((s, x, j) => s + x.w + (j ? ecartEntre(r[j - 1], x) : 0), 0);
-      for (const it of tri) {
-        let best = 0;
-        for (let r = 1; r < nR; r++) if (largeur(rangs[r]) < largeur(rangs[best])) best = r;
-        rangs[best].push(it);
+      const cotes = [[], []];                 // réseaux sans accès posés au premier rang, à gauche et à droite
+      const largeur0 = () => larg([...cotes[0], ...devant, ...cotes[1]]);
+      for (const it of fond) {
+        let best = -1, w0 = devant.length || cotes[0].length || cotes[1].length ? largeur0() : 0;
+        let bw = nR === 1 ? -1 : Infinity;
+        if (nR === 1) best = 0;
+        else {
+          best = 0; bw = w0;
+          for (let r = 1; r < nR; r++) if (larg(rangs[r]) < bw) { best = r; bw = larg(rangs[r]); }
+        }
+        if (best === 0) (cotes[0].length <= cotes[1].length ? cotes[0] : cotes[1]).push(it);
+        else rangs[best].push(it);
       }
+      rangs[0] = [...cotes[0].reverse(), ...devant, ...cotes[1]];
       const pleins = rangs.filter(r => r.length);
-      const L = Math.max(...pleins.map(largeur));
+      const L = Math.max(...pleins.map(larg));
       const prof = pleins.map(r => Math.max(...r.map(x => x.h)));
-      const entreRangs = pleins.slice(1).map(() => ecart);
-      const P = prof.reduce((s, x) => s + x, 0) + entreRangs.reduce((s, x) => s + x, 0);
-      const l = Math.ceil((L + 2 * jeu) / 10) * 10, p = Math.ceil((P + 2 * jeu) / 10) * 10;
+      const P = prof.reduce((s, x) => s + x, 0) + ecart * (pleins.length - 1);
+      const l = Math.max(Math.ceil((L + 2 * jeu) / 10) * 10, lMin), p = Math.ceil((P + bande + jeu) / 10) * 10;
+      const Li = l - 2 * jeu;                 // largeur intérieure utile : les rangées y sont centrées
       // positions (mm), origine en bas à gauche du plan, rangée 0 côté accès (en bas)
       const pos = [];
-      let y = jeu;
+      let y = bande, acces = null;
       pleins.forEach((r, j) => {
-        let x = jeu + (L - largeur(r)) / 2;
+        let x = jeu + (Li - larg(r)) / 2;
         r.forEach((it, k) => {
-          if (k) x += ecartEntre(r[k - 1], it);
-          pos.push({ i: it.i, x: x + it.w / 2, y: y + prof[j] / 2, w: it.w, h: it.h, rect: !!it.rect, d: it.d, isolant: it.isolant || 0, reseau: it.reseau, nom: it.nom });
+          if (k) x += ecart;
+          pos.push({ i: it.i, x: x + it.w / 2, y: y + prof[j] / 2, w: it.w, h: it.h, rect: !!it.rect, d: it.d, isolant: it.isolant || 0, reseau: it.reseau, nom: it.nom, face: it.face, rang: j });
+          if (it.face) acces = acces ? { g: Math.min(acces.g, x), d: Math.max(acces.d, x + it.w) } : { g: x, d: x + it.w };
           x += it.w;
         });
-        y += prof[j] + (entreRangs[j] || 0);
+        y += prof[j] + ecart;
       });
-      return { rangees: pleins.length, l, p, surface: l * p, positions: pos };
+      return { rangees: pleins.length, l, p, surface: l * p, positions: pos, bande: bande > jeu ? bande : 0, acces: acces ? { l: acces.d - acces.g, x: (acces.g + acces.d) / 2 } : null };
     };
     const imposees = Math.round(num(E.rangees, 0));
     const essais = imposees > 0 ? [Math.min(imposees, items.length)] : [1, 2, 3].filter(x => x <= items.length);
-    let sol = essais.map(disposer);
+    const sol = essais.map(disposer);
     const pMax = num(E.profondeurMax, 0), lMax = num(E.largeurMax, 0);
     const dansLimites = sol.filter(s => (!pMax || s.p <= pMax) && (!lMax || s.l <= lMax));
     const retenues = dansLimites.length ? dansLimites : sol;
@@ -696,7 +756,8 @@
     }
     hyp.add(`Fuites du réseau VMC : ${fmt((DON.VMC.fuites[H.vmc.fuites] || 0.12) * 100)} % du débit foisonné de chaque bouche (NF DTU 68.3 P1-1-2 § 5.1.5.1 ; CPT 3827_V1 § 3.3.4.1).`);
     hyp.add("Colonnes VMC : foisonnement colonne par colonne, une gaine étant une colonne ; une gaine dévoyée garde son propre coefficient k (CPT 3827_V1 § 3.3.3.1.3).");
-    hyp.add(`Encombrement : dimensions intérieures finies, isolants compris. Écart de ${fmt(num(H.encombrement.ecart, 20))} mm entre conduits, jeu de ${fmt(num(H.encombrement.jeu, 20))} mm aux parois, isolant VMC ${fmt(num(H.encombrement.isolantVmc, 0))} mm, ECS ${fmt(num(H.encombrement.isolantEcs, 0))} mm, bouclage ${fmt(num(H.encombrement.isolantBouclage, 0))} mm, chauffage ${fmt(num(H.encombrement.isolantChauffage, 0))} mm, EF ${fmt(num(H.encombrement.isolantEf, 0))} mm, cloisons entre compartiments ${fmt(num(H.encombrement.cloison, 50))} mm : valeurs de l'outil sans texte, à confirmer. Aucun texte n'impose d'isoler le collecteur VMC dans une gaine en volume chauffé (NF DTU 68.3 P1-1-2 § 7.6.2.1 : obligatoire hors volume chauffé, en maison individuelle). Cloison de 5 cm au moins autour du gaz (NF DTU 61.1 P5 § 7.1.3). Face d'accès des fluides de 400 mm au moins quand la gaine porte des colonnes d'eau (trappe de 0,40 m x 0,60 m, NF DTU 60.1 P1-1-1 § 5.6).`);
+    hyp.add(`Encombrement : dimensions intérieures finies, isolants compris. Écart de ${fmt(num(H.encombrement.ecart, 20))} mm entre conduits, jeu de ${fmt(num(H.encombrement.jeu, 20))} mm aux parois, isolant VMC ${fmt(num(H.encombrement.isolantVmc, 0))} mm, ECS ${fmt(num(H.encombrement.isolantEcs, 0))} mm, bouclage ${fmt(num(H.encombrement.isolantBouclage, 0))} mm, chauffage ${fmt(num(H.encombrement.isolantChauffage, 0))} mm, EF ${fmt(num(H.encombrement.isolantEf, 0))} mm, cloisons entre compartiments ${fmt(num(H.encombrement.cloison, 50))} mm : valeurs de l'outil sans texte, à confirmer. Aucun texte n'impose d'isoler le collecteur VMC dans une gaine en volume chauffé (NF DTU 68.3 P1-1-2 § 7.6.2.1 : obligatoire hors volume chauffé, en maison individuelle). Cloison de 5 cm au moins autour du gaz (NF DTU 61.1 P5 § 7.1.3). Face d'accès des fluides de 400 mm au moins quand la gaine porte des colonnes d'eau (trappe de 0,40 m x 0,60 m, NF DTU 60.1 P1-1-1 § 5.6), comptée dans le choix du rangement.`);
+    hyp.add(`Accès : aucun texte lu ne définit une gaine accessible ni de distance d'intervention ; le critère retenu est celui des textes, fonctionnel : pouvoir manoeuvrer et remplacer les organes sans déposer les canalisations, y compris après calorifugeage. Les colonnes qui portent des organes à leurs piquages (eau froide, ECS, bouclage, chauffage) sont au premier rang, côté trappe, et une bande de ${fmt(num(H.encombrement.piquage, 150))} mm reste libre devant elles pour les piquages, vannes et raccords démontables de chaque niveau (NF DTU 60.1 P1-1-1 § 4.1, 5.6, 6.4.1 et 6.4.3 ; NF EN 806-2 § 7.1 et 7.2 ; NF EN 14336 § 4.5.3 et 4.5.5) ; la trappe, de 0,40 m x 0,60 m au moins, est élargie s'il le faut pour couvrir ces colonnes. Profondeur de la bande : valeur de l'outil, à confirmer. Les conduits VMC et de fumées peuvent être derrière ou à côté : leurs accès se font à des niveaux donnés, à garder dégagés (pied du collecteur ; panneaux d'accès à libre accès, 7,5 m au plus d'un panneau, NF EN 12097 § 4.2.2 et 4.4 par le NF DTU 68.3 P1-1-1 § 6.4.2 ; ramonage, NF DTU 24.1 P1-1-1 § 5.4.4.1.2). Les chutes et la descente EP sont admises en gaine sans accès (NF DTU 60.33 P1-1 § 4.3.2.2 en PVC collé ; NF DTU 60.2 P1-1 § 5.3.2.2 en fonte).`);
     hyp.add("Équipement des pièces humides et des typologies, puissance de chauffage des logements : hypothèses du projet, modifiables.");
     const contr = [];
     const toutes = cages.flatMap(c => c.gaines);

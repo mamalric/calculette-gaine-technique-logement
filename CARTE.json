@@ -234,7 +234,7 @@
    "texte": [
     "dimensions intérieures finies, isolants compris, à partir de tout ce que la gaine contient ; variantes de forme pour la profondeur ou la largeur que propose l'architecte"
    ],
-   "note": "écarts, jeux et isolants à confirmer ; variantes de forme à faire"
+   "note": "écarts, jeux, isolants et bande des piquages à confirmer ; variantes de forme à faire"
   },
   {
    "id": "c7",
@@ -258,7 +258,7 @@
    "etat": "fait",
    "titre": "Accès et trappes",
    "texte": [
-    "trappe au pied VMC, raccords et vannes EF ECS (0,40 × 0,60 m), purgeur, chutes, portes gaz et électricité ; tableau à reporter"
+    "colonnes d'eau et de chauffage côté trappe, bande des piquages ; trappe d'eau 0,40 × 0,60 m au moins ; panneaux VMC ; chutes sans accès"
    ],
    "note": ""
   },

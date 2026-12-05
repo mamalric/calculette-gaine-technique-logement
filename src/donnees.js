@@ -98,7 +98,7 @@
      (NF DTU 61.1 P5 § 7.1.3) ; EI60 autour de l'électricité (NF C 14-100 § 7.2.1), épaisseur selon
      le produit, 50 mm par défaut. */
   D.ENCOMBREMENT = {
-    defauts: { ecart: 20, jeu: 20, isolantVmc: 25, isolantEcs: 20, isolantBouclage: 20, isolantChauffage: 20, isolantEf: 0, cloison: 50 },
+    defauts: { ecart: 20, jeu: 20, piquage: 150, isolantVmc: 25, isolantEcs: 20, isolantBouclage: 20, isolantChauffage: 20, isolantEf: 0, cloison: 50 },
     cloisonGazMin: 50,
     sources: {
       hypothese: "valeur par défaut de l'outil, aucun texte trouvé : à confirmer par l'équipe",
@@ -112,6 +112,34 @@
      P1-1-2 § 7.4.5.1 : elle doit donner accès au bouchon de pied) : l'outil propose la même. */
   D.TRAPPE = { l: 400, h: 600, surface: 0.24,
     source: "NF DTU 60.1 P1-1-1 (décembre 2012), § 5.6 : trappes ou panneaux démontables d'ouverture minimale 0,40 m x 0,60 m" };
+
+  /* Accès. Aucun texte lu ne définit "accessible" pour une gaine : le NF DTU 60.1 P1-1-1 demande
+     des organes de manoeuvre facilement accessibles pour leur manipulation et leur remplacement,
+     démontables sans dépose des canalisations (§ 4.1), atteints par une trappe ou un panneau d'au
+     moins 0,40 m x 0,60 m (§ 5.6) ; il ne chiffre l'accessibilité que pour un vide sanitaire
+     (§ 5.5). L'outil la traduit ainsi : les colonnes qui portent des organes à leurs piquages (eau,
+     bouclage, chauffage) sont au premier rang, côté trappe, et leurs piquages, vannes et raccords
+     tiennent dans une bande réservée entre elles et la façade, face à la trappe (profondeur saisie,
+     sans texte). VMC et fumées ne s'entretiennent qu'à des niveaux donnés (pied, panneaux,
+     ramonage) ; chutes et EP sont admises en gaine sans accès. */
+  D.ACCES = {
+    reseaux: {
+      ef: { face: true, source: "NF DTU 60.1 P1-1-1 (décembre 2012), § 5.6 et 6.4.1 ; NF EN 806-2 (novembre 2005), § 7.1 et 7.2 : raccords démontables accessibles, vannes d'arrêt facilement accessibles, chaque étage et chaque logement isolable" },
+      ecs: { face: true, source: "NF DTU 60.1 P1-1-1, § 5.6 et 6.4.1 ; NF EN 806-2, § 7.1 et 7.2" },
+      bouclage: { face: true, source: "NF DTU 60.1 P1-1-1, § 5.6 et 6.4.3 : raccords démontables et purgeurs facilement accessibles" },
+      chauffage: { face: true, source: "NF EN 14336 (juin 2025), § 4.5.3 : un composant inaccessible ne doit demander aucune maintenance ; § 4.5.5 : organes de régulation et instruments de mesure accessibles" },
+      vmc: { face: false, source: "NF DTU 68.3 P1-1-1 (juin 2013), § 6.4.2, et NF EN 12097 (2006), § 4.2.2 et 4.4 : panneaux d'accès sur le conduit, à libre accès, aux niveaux voulus ; NF DTU 68.3 P1-1-2, § 7.4.5.1 : trappe au pied" },
+      fumees: { face: false, source: "NF DTU 24.1 P1-1-1 (septembre 2020), § 5.4.4.1.2 : trappe ou tampon de ramonage au pied du conduit" },
+      eu: { face: false, source: "NF DTU 60.33 P1-1 (octobre 2007), § 4.3.2.2 : PVC en gaine sans accès, assemblé par collage avec manchons de dilatation ; NF DTU 60.2 P1-1 (octobre 2007), § 5.3.2.2 : fonte en gaine inaccessible" },
+      ev: { face: false, source: "NF DTU 60.33 P1-1, § 4.3.2.2 ; NF DTU 60.2 P1-1, § 5.3.2.2" },
+      ep: { face: false, source: "NF DTU 60.33 P1-1, § 4.3.2.2 ; NF DTU 60.2 P1-1, § 5.3.2.2" }
+    },
+    // panneaux d'accès du conduit VMC : aucun point à plus de 7,5 m de conduit d'un panneau
+    // (donc 15 m au plus entre deux panneaux), un en tête de colonne montante (note) ; ouverture
+    // ovale ou rectangulaire minimale selon le diamètre (tableau 1)
+    panneauxVmc: { distance: 7.5, ouvertures: [{ dMax: 199, a: 180, b: 80 }, { dMax: 315, a: 200, b: 100 }, { dMax: 500, a: 300, b: 200 }, { dMax: 1e9, a: 400, b: 300 }],
+      source: "NF EN 12097 (2006), § 4.4 et tableau 1, rendue obligatoire en habitat collectif par le NF DTU 68.3 P1-1-1 (juin 2013), § 6.4.2" }
+  };
 
   /* Gaine de colonne électrique : NF C 14-100 (juillet 2021), § 7.3.2.3 et tableau 18. l = largeur
      utile minimale L1 (mm), porte = largeur minimale de la porte (mm) ; profondeur utile 300 mm au

@@ -155,7 +155,9 @@ const NOMS = ["gaine_technique_catalogue", "gaine_technique_exemple", "gaine_tec
     const r = IA.calculer(IA.exemple()).resume;
     const g1 = r.cages[0].gaines.find(g => g.id === "g1");
     assert.ok(g1.acces.length && g1.encombrement_mm.interieur_fini && g1.colonnes === true, "accès, dimensions finies et colonnes dans le résumé");
-    assert.ok(g1.acces.some(t => t.largeur_mm === 400 && t.hauteur_mm === 600), "trappe de 400 × 600 des colonnes d'eau");
+    assert.ok(g1.acces.some(t => /colonnes d'eau/.test(t.ou) && t.largeur_mm >= 400 && t.hauteur_mm === 600), "trappe de 400 × 600 au moins pour les colonnes d'eau");
+    assert.ok(g1.encombrement_mm.face_trappe.length && g1.encombrement_mm.face_trappe.every(n => /^(EF|ECS|BCL|CH)/.test(n)) && g1.encombrement_mm.derriere_ou_a_cote.every(n => /^(VMC|EU|EV|EP)/.test(n)), "colonnes d'eau et de chauffage face à la trappe, VMC et chutes derrière ou à côté");
+    assert.strictEqual(g1.encombrement_mm.bande_piquages, 150, "bande des piquages de 150 mm");
   });
   console.log(`${n} tests passés`);
 })().catch(e => { console.error(e); process.exit(1); });

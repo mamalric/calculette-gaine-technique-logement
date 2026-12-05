@@ -90,7 +90,7 @@
   {
    "name": "gaine_technique_calculer",
    "title": "Dimensionner les gaines techniques",
-   "description": "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis les dimensions intérieures finies par compartiment, les accès et trappes à reporter sur les plans, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
+   "description": "Calcule chaque gaine de chaque cage : débits VMC maximal et minimal de la colonne et diamètre (NF DTU 68.3, CPT 3827_V1 ou arrêté de 1982), chutes EU et EV, descente EP, colonnes EF et ECS, retour de bouclage, chauffage, puis les dimensions intérieures finies par compartiment (colonnes d'eau et de chauffage au premier rang, côté trappe, derrière une bande libre pour leurs piquages et vannes ; VMC, fumées, chutes et EP derrière ou à côté), les accès et trappes à reporter sur les plans, le contrôle de la gaine prévue et le métré vertical par réseau et par diamètre. Rend conforme, verdict, valeurs en unités explicites, alertes, hypothèses, prescriptions à reporter et valeurs prises par défaut. Ne modifie rien.",
    "inputSchema": {
     "type": "object",
     "required": [
@@ -270,6 +270,10 @@
            "jeu": {
             "type": "number",
             "description": "mm aux parois"
+           },
+           "piquage": {
+            "type": "number",
+            "description": "mm laissés libres devant les colonnes d'eau et de chauffage pour leurs piquages, vannes et raccords (150 par défaut, valeur de l'outil, aucun texte ne la chiffre ; 0 : jeu aux parois seul)"
            },
            "isolantVmc": {
             "type": "number",
@@ -706,6 +710,10 @@
            "jeu": {
             "type": "number",
             "description": "mm aux parois"
+           },
+           "piquage": {
+            "type": "number",
+            "description": "mm laissés libres devant les colonnes d'eau et de chauffage pour leurs piquages, vannes et raccords (150 par défaut, valeur de l'outil, aucun texte ne la chiffre ; 0 : jeu aux parois seul)"
            },
            "isolantVmc": {
             "type": "number",
