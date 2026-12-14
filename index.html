@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#7da32f">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Pilotage par une IA">
 <link rel="describedby" type="application/json" href="b27-outil.json">
-<link rel="stylesheet" href="src/style.css?v=2">
+<link rel="stylesheet" href="src/style.css?v=3">
 <link rel="stylesheet" href="src/gaine.css?v=7">
 <script>try{var t=localStorage.getItem('calculette_ef_theme');document.documentElement.dataset.theme=t||'light';}catch(e){}</script>
 </head>
@@ -28,11 +28,11 @@
   </div>
   <span class="espace"></span>
   <div class="actions noprint">
-    <button type="button" class="btn sec" id="bOuvrir" data-ico="ouvrir" title="Ouvrir un projet enregistré (.json)">Ouvrir</button>
-    <button type="button" class="btn sec" id="bEnregistrer" data-ico="telecharger" title="Enregistrer le projet dans un fichier .json">Enregistrer</button>
-    <button type="button" class="btn sec" id="btnSynthese" data-ico="copier" title="Synthèse en texte, à coller dans un mail ou une note">Synthèse</button>
+    <button type="button" class="btn sec icone" id="bOuvrir" data-ico="ouvrir" title="Ouvrir un projet enregistré (.json)" aria-label="Ouvrir"></button>
+    <button type="button" class="btn sec icone" id="bEnregistrer" data-ico="telecharger" title="Enregistrer le projet dans un fichier .json" aria-label="Enregistrer"></button>
+    <button type="button" class="btn sec icone" id="btnSynthese" data-ico="copier" title="Synthèse : texte à coller dans un mail ou une note" aria-label="Synthèse"></button>
     <button type="button" class="btn" id="bRapport" data-ico="cadrer" title="Rapport pour l'architecte : dimensions des gaines, plans cotés et schéma de colonne, à enregistrer en PDF">Rapport architecte</button>
-    <button type="button" class="btn sec" id="bNote" data-ico="imprimante" title="Ouvrir la note de calcul à la charte B27, à enregistrer en PDF">Note de calcul</button>
+    <button type="button" class="btn sec icone" id="bNote" data-ico="imprimante" title="Note de calcul : à la charte B27, à enregistrer en PDF" aria-label="Note de calcul"></button>
     <input type="file" id="fichier" accept=".json,application/json" hidden>
     <button type="button" class="bouton-icone" id="btnTheme" aria-label="Changer de thème"></button>
     <button type="button" class="bouton-icone" id="btnApropos" data-ico="engrenage" aria-label="À propos et sources" title="À propos de l'outil"></button>
@@ -215,7 +215,7 @@
   <div class="noprint">Pilotable par une IA (calcul, contrôle et note) : <a href="llms.txt">llms.txt</a>.</div>
 </footer>
 
-<script src="src/charte.js?v=2"></script>
+<script src="src/charte.js?v=3"></script>
 <script src="src/charte_b27.js?v=2"></script>
 <script src="src/note_b27.js?v=2"></script>
 <script src="src/donnees.js?v=7"></script>
@@ -224,8 +224,8 @@
 <script src="src/moteurs/dtu6011p3.js?v=2"></script>
 <script src="src/gaine.js?v=7"></script>
 <script src="src/plan.js?v=7"></script>
-<script src="src/pilotage_ia.js?v=3"></script>
+<script src="src/pilotage_ia.js?v=4"></script>
 <script src="src/api_ia.js?v=7"></script>
-<script src="src/page.js?v=7"></script>
+<script src="src/page.js?v=8"></script>
 </body>
 </html>
