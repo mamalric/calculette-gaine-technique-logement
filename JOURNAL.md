@@ -2,6 +2,12 @@
 
 <!-- Dernière entrée en haut. Une entrée par session de travail ou par décision. Date au format AAAA-MM-JJ. -->
 
+## 2026-12-14 (partie commune du pilotage par une IA)
+
+- Correction : le serveur MCP annonçait `cacheScope` "global", valeur que Claude Code refuse, et aucun outil ne se chargeait. Passé à "public".
+- La copie commune `src/pilotage_ia.js` porte aussi le pilotage de la page ouverte, construit pour les Gaines de ventilation ; il reste inactif ici (ni bouton ni connexion).
+- Tests passés ; commité et mis en ligne à la demande de Marius.
+
 ## 2026-12-05 (biseau et isolants réglables dans l'onglet Réunion)
 - À la demande de Marius ("Rends le biseau et l'épaisseur d'isolant paramétrables") : l'onglet Réunion reçoit une ligne "Réglages de la gaine" avec le jeu en biseau, l'isolant VMC et un nouvel isolant des chutes et de la descente EP (phonique ou anti-condensation, 0 par défaut, valeur à saisir selon l'isolant prescrit) ; ces réglages sont ceux du projet, l'onglet Projet les montre aussi et les deux restent en phase. L'isolant des chutes est compté dans l'encombrement et hachuré sur les plans ; le conduit de fumée n'en reçoit pas. API : `hypotheses.encombrement.isolantChutes` ; `b27-outil.json` régénéré ; scripts en `?v=7`.
 - Exemple de la gaine type de 5 étages (T3 : cuisine, SdB, WC) : 540 × 540 par défaut ; 580 × 580 avec 20 mm d'isolant sur les chutes ; 520 × 520 avec en plus un biseau de 20 mm ; 490 × 470 sans isolant VMC.

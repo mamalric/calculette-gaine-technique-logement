@@ -5,7 +5,7 @@ type: application
 statut: actif
 pitch: Gaines techniques de logements collectifs : débits VMC, conduits, chutes, colonnes, encombrement et plan des gaines.
 cree: 2026-12-04
-maj: 2026-12-05
+maj: 2026-12-14
 tags: [vmc, gaines-techniques, logement, chutes, plomberie, calculette]
 stack: HTML + CSS + JS vanilla, une seule page, sans build (trame des autres calculettes B27)
 lancer: start.bat (port 8796) ou index.html ouvert dans le navigateur
