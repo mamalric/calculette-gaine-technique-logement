@@ -642,7 +642,9 @@
     ["Arrêté du 31 janvier 1986 modifié", "protection contre l'incendie des bâtiments d'habitation, art. 47 et 48 (coffrages et gaines)"]
   ];
   const APROPOS = {
-    versions: [{ v: "4", date: "2026-12-14", titre: "Boutons en icônes",
+    versions: [{ v: "5", date: "2026-12-14", titre: "Passage jour / nuit animé",
+        texte: "Le passage du thème clair au thème sombre s'ouvre en cercle depuis le bouton et le soleil et la lune se remplacent, comme dans la Bible technique. Le choix est désormais commun à tous les outils." },
+      { v: "4", date: "2026-12-14", titre: "Boutons en icônes",
         texte: "En haut de la page, Ouvrir, Enregistrer, Synthèse et Note de calcul ne montrent plus que leur icône (le nom s'affiche au survol), le pilotage par une IA a sa propre icône, dont la couleur et la pastille disent l'état, et les boutons ne tournent plus au survol." },
       { v: "3", date: "2026-12-05", titre: "Recentrée sur la gaine de logement", texte: "La gaine de logement ne porte plus que la VMC et les chutes EU et EV, et en option la descente EP et le conduit de fumée ; colonnes d'eau et de chauffage, gaz et électricité restent en gaine palière, hors de l'outil ; les trappes sortent de l'outil. Conduits rangés en biseau pour que les piquages partent de part et d'autre. Mode réunion : une gaine type en quelques clics, dimensions et plan tout de suite, contrôle de la gaine proposée par l'architecte." },
       { v: "2", date: "2026-12-05", titre: "Pour l'architecte", texte: "Gaines en compartiments (fluides, gaz, électricité, courants faibles), dimensions intérieures finies isolants compris, face d'accès en magenta avec trappes et portes cotées, tableau des accès, colonnes d'eau et de chauffage portées par la gaine choisie, schéma de colonne en unifilaire avec piquages, images PNG et rapport pour l'architecte." },
